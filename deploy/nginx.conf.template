@@ -6,6 +6,13 @@ map $http_upgrade $connection_upgrade {
     ''      '';
 }
 
+# The client address for Source Graph: Fly's edge sets Fly-Client-IP on every
+# request it forwards (replacing any client value); local runs use the peer.
+map $http_fly_client_ip $client_ip {
+    ''      $remote_addr;
+    default $http_fly_client_ip;
+}
+
 # Source Graph sets its own caching; an empty value makes add_header skip it.
 map $uri $cache_control {
     ~^/sourcegraph/            "";
@@ -86,8 +93,9 @@ server {
         proxy_set_header Connection $connection_upgrade;
         proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
         proxy_set_header X-Forwarded-Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Real-IP $remote_addr;
+        # One hop: Source Graph trusts this proxy (Fly private network) and reads it as the client.
+        proxy_set_header X-Forwarded-For $client_ip;
+        proxy_set_header X-Real-IP $client_ip;
         proxy_buffering off;
         proxy_request_buffering off;
         proxy_connect_timeout 10s;
