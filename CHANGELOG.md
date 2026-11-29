@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.8 — 2026-11-29
+
+### Context SDK upgraded to 0.7.107
+
+- Context SDK and CLI upgraded to 0.7.107 (knowledge can be updated without cloning when repositories are registered on a Sourcegraph site: CONTEXT\_SOURCE\_MODE defaults to local; auto/remote read the registered commits remotely after authorizing a temporary read-only token through MCP); knowledge content unchanged.
+
+Trigger: dist: upgrade with the Context 0.7.107 release
+User: qiansc (git)
+
 ## 0.17.7 — 2026-11-28
 
 ### Context SDK upgraded to 0.7.106
