@@ -32,7 +32,20 @@ await writeFile(join(out, "intro/index.html"), home);
 await writeFile(join(out, "zh/index.html"), renderZhRedirect());
 await writeFile(join(out, "favicon.svg"), faviconSvg());
 await writeFile(join(out, "favicon.ico"), faviconIco(data => deflateSync(data)));
-await writeFile(join(out, "robots.txt"), "User-agent: *\nAllow: /\n");
+// Source Graph code views, search results, repository pages and APIs are
+// per-commit and endless for a crawler; its landing pages stay crawlable.
+await writeFile(join(out, "robots.txt"), [
+  "User-agent: *",
+  "Disallow: /sourcegraph/code",
+  "Disallow: /sourcegraph/?",
+  "Disallow: /sourcegraph/v1/",
+  "Disallow: /sourcegraph/api/",
+  "Disallow: /sourcegraph/auth/",
+  "Disallow: /sourcegraph/mcp",
+  "Disallow: /sourcegraph/repo?",
+  "Allow: /",
+  "",
+].join("\n"));
 await writeFile(join(out, "404.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found · Context for AI</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${assets.css}"></head>
 <body><main class="stage"><div class="copy"><h1 class="name">404</h1><p class="slogan">This page does not exist. · 页面不存在。</p>
 <div class="ctas"><a class="btn btn-main" href="/">Home · 首页</a><a class="btn" href="/context/">Docs · 文档</a></div></div></main></body></html>\n`);
