@@ -4,7 +4,7 @@ description: When a Context task counts as large, how the Agent researches it
   and splits it into stages, what to check in the PLAN report, how big a stage
   may be, and how to steer, resume and finish.
 type: Guide
-timestamp: 2026-11-24T21:42:41.958Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Planning Large Projects in Stages
 
@@ -87,6 +87,7 @@ To change it, say so — *"split S03 into references and guides"*, *"drop the le
 <!-- /context:section -->
 
 <!-- context:section id="limits" -->
+
 ## Stage size and large scopes
 
 This is the one place these limits are kept:
@@ -94,12 +95,13 @@ This is the one place these limits are kept:
 | Boundary | Default |
 | --- | --- |
 | Source documents per stage | Recommended 30; never more than 50, with the reason recorded in the PLAN for groups above 30 |
-| New repository investigation | One repository per stage; repositories studied earlier may support later stages |
+| New repository investigation | One repository per stage; repositories studied earlier may support later stages. Refreshing repositories that are already registered is not new investigation: it is batched by requirement, with only a large repository in a batch of its own, as [Updating Knowledge](../updates-and-versions/updating-knowledge.md) describes |
 | Revision stage | At most 30 target articles |
 | More than 100 documents | The Agent checks with you whether bounded research can establish a useful scope |
 | More than 500 documents | The whole task pauses until a person narrows the scope or explicitly keeps all of it |
 
 These are planning boundaries the Agent follows, not hard stops in the tool. Filters you may be offered include selected directories or domains, excluding archives, a recent-update cutoff with its date, or durable documentation only. Nothing is excluded silently. The 500-document pause cannot be lifted by delegation, fully managed mode or a scheduled trigger.
+
 <!-- /context:section -->
 
 <!-- context:section id="review" -->

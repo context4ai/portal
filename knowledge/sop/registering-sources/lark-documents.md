@@ -4,7 +4,7 @@ description: Add Lark documents and Wiki pages as sources, choose the read
   identity, know how embedded resources are captured, and choose image handling
   for larger tasks.
 type: Guide
-timestamp: 2026-11-15T02:10:58.658Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Lark Documents
 
@@ -77,7 +77,11 @@ Once the body is read, every resource uses the same identity. A failed image or 
 | Bookmark, sub-document, chat, embed | A stable navigation reference |
 | Video | A reference; downloaded only when you ask to bundle videos |
 
-A required resource that cannot be obtained stops capture. Two cases are recorded and capture continues with a warning: a whiteboard or diagram that Lark confirms was deleted, an explicit permission denial for one embedded resource, and a synced block whose source document the reading identity cannot open. Each leaves a visible "unavailable resource" notice and is listed in the capture result; none is reported as downloaded, and a gap cannot be cited, although the captured text around it can. To close a permission gap, request the missing app scope at https://open.larkoffice.com/app or ask the document's owner to share it, then capture again.
+Capture retries a resource by itself after a timeout, a gateway error or a dropped connection, up to three times, without stopping the other resources; throttling still pauses the whole capture. When a required resource still cannot be obtained, the snapshot is saved with a failure report and the Agent runs the retry the workflow returns: it keeps the images and files already saved for the same revision, downloads only the missing ones and completes the snapshot. If resources keep failing, the Agent tells you which kinds failed and asks whether to keep them as references instead.
+
+While some registered documents still wait for capture, for example for read permission, a production stage that does not need them goes ahead; status lists them as deferred.
+
+Some cases are recorded and capture continues with a warning: a whiteboard or diagram that Lark confirms was deleted, an explicit permission denial for one embedded resource, and a synced block whose source document the reading identity cannot open. Each leaves a visible "unavailable resource" notice and is listed in the capture result; none is reported as downloaded, and a gap cannot be cited, although the captured text around it can. To close a permission gap, request the missing app scope at https://open.larkoffice.com/app or ask the document's owner to share it, then capture again.
 
 Refreshing a document whose revision has not changed saves the new snapshot even when a resource captured before has become such a gap or a preview, and the result lists each downgrade. A failure that blocks capture keeps the old snapshot, and a body that cannot be read never replaces it.
 
@@ -86,6 +90,7 @@ Captured resources are part of the evidence and are kept with the knowledge work
 <!-- /context:section -->
 
 <!-- context:section id="images" -->
+
 ## Image choices for larger tasks
 
 Image handling is decided once for the whole task, not per document. You can tell the Agent to include images, to keep image references only, or to switch based on how many documents the task covers. By default the switch is at 10 documents: up to 10, images are included; above that, documents are captured with image references only.
@@ -93,4 +98,7 @@ Image handling is decided once for the whole task, not per document. You can tel
 The number of images matters separately. When a task would bring in more than 30 distinct images and you have not made a choice, the [work-start report](../planning-and-production/start-reports.md) asks you to pick one: intelligent conversion and inclusion (recommended), including all images, or placeholders only.
 
 If the same choice should hold for every task in a knowledge workspace, ask the Agent to set it for the project, for example "keep image and GIF references only for the handbook".
+
+Attachments and whiteboards, including diagrams that are not inline, are downloaded by default. If you ask not to download them, the Agent keeps them as references in the captured document instead; it asks you before excluding a resource type on its own. Switching a type to references for a document that was captured before saves it with placeholders and lists the change as a degraded resource.
+
 <!-- /context:section -->

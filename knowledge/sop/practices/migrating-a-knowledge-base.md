@@ -4,7 +4,7 @@ description: How to move an existing LLM Wiki, Skills collection or similar
   knowledge base into Context without losing what it already does well, usually
   through a staged plan.
 type: Guide
-timestamp: 2026-11-25T02:35:51.926Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Migrating an Existing Knowledge Base
 
@@ -47,6 +47,7 @@ The research report opens with the conclusions: the recommendation per collectio
 <!-- /context:section -->
 
 <!-- context:section id="sources" -->
+
 ## Choosing how each collection comes in
 
 Each collection, or each part of one, gets its own approach, scored against your answers with feasibility, effort and risk shown next to the score:
@@ -61,7 +62,7 @@ Each collection, or each part of one, gets its own approach, scored against your
 
 For each collection you also choose between **following** the upstream — registered with fixed versions, so routine updates track it — and **absorbing it once**: the files come in as a document source that keeps its folders, the author's judgments become notes, and the source is frozen when the original is archived.
 
-Packages and navigation are independent. A package selects its articles by path or by explicit list, so it needs no top-level section of its own. Content that belongs only in a package goes under a hidden group in the knowledge map: it stays out of the website menus but remains in the package and LLM Docs. See [Knowledge Packages](../outputs-and-sites/knowledge-packages.md).
+Packages and navigation are independent. A package selects its articles by path or by explicit list, so it needs no top-level section of its own. Content that belongs only in a package goes under a hidden group in the knowledge map, which the Agent sets with `context task adjust`: it stays out of the website menus but remains in the package and LLM Docs. See [Knowledge Packages](../outputs-and-sites/knowledge-packages.md).
 
 Material that stays where it is can still be connected:
 
@@ -70,6 +71,7 @@ Material that stays where it is can still be connected:
 - **External entrances** — content elsewhere that pages should link to, declared without downloading or capturing it. See [External Entrances](../registering-sources/external-entrances.md).
 
 Skills, agents and scripts a collection carries are not knowledge; publish them through your Agent host's Skill distribution instead of packaging them.
+
 <!-- /context:section -->
 
 <!-- context:section id="validate" -->

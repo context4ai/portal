@@ -4,8 +4,8 @@ description: Context 知识包包含哪些内容，如何选择产出，要告�
 translation:
   locale: zh-CN
   artifact_ref: dd3c374a-bcf7-4e9c-ba89-e83008198efa
-  source_digest: 139b1f1a7b4f0e11eaa1d16071c18321b9197d3e9bbee9b2b7617ce2da93923f
-  translated_at: 2026-11-25T03:52:09.880Z
+  source_digest: 3e6ec50da94e693daa3f4796e246eef9f9cc0ab5c0255c29a15d1425dddea78e
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 知识包
@@ -75,6 +75,28 @@ dist/<package-name>/
 知识包名称已经是文件夹名，所以内部的根目录是扁平的：`wikis/`、`guides/`、`rules/`、`feats/`。每个页面都放在其所属集合对应的根目录下，例如 `sop` 页面放在 `guides/sop/`，`codeindex` 页面放在 `wikis/codeindex/`，具体对应关系见 [知识分类](../../product/reference/context/knowledge-collections.md)。`wikis/` 是结构化的实体与关系层；`guides/` 和 `rules/` 则对其进行解释、落地为操作或加以约束。
 
 知识包中的页面是写给使用者的：它们保留面向读者的 frontmatter，去掉内部标记，并在末尾附上一个根据页面引用生成的可读来源章节：仓库链接带有文件和行范围，文档链接带有采集时记录的来源归属。精确到章节的证据仍保留在知识工作区中。
+<!-- /context:section -->
+
+<!-- context:section id="rules" -->
+## 给 Agent 工具的规则
+
+`standards` 和 `test` 知识分类中的页面放在 `rules/` 下交付。有些安装知识包的 AI 工具会把 `rules/` 复制到自己的规则目录，并在每次会话中加载这些文件，所以规则要简短、有约束力。配置字典、枚举表或方法论这类参考资料应放在 `product` 或 `architecture`，或改为放到 `guides/` 下交付。
+
+某个规则文件或整个 `rules/` 目录超过知识包允许的大小时（默认每个文件 16 KB、合计 64 KB），构建照常成功，汇总中附带一份规则报告，列出这些文件。Agent 会阅读这些文章，提出哪些是有约束力的规则——保持简短，并把每次会话都需要的标为始终生效——哪些是参考资料，改放到 `guides/` 下。它只在你同意后才修改知识包声明，然后重新构建：
+
+```ts
+kbPackage({
+  name: "team-kb",
+  template: "src/package-templates/kb",
+  rules: {
+    exclude: ["standards/config-keys.md", "standards/metrics/**"], // shipped under guides/standards/
+    alwaysApply: ["standards/red-lines.md"],                     // marked alwaysApply: true
+    limits: { fileKb: 16, totalKb: 64 },                          // the defaults
+  },
+})
+```
+
+路径是带 `*` 和 `**` 通配的知识路径。确实需要更大的规则时可以调高限制；构建从不因为大小而移动、丢弃或阻止规则。比命令行旧的工作区 SDK 会忽略这项设置，此时报告会要求先升级 SDK。字段说明见 [Project API](../../product/reference/context/project-api.md)。
 <!-- /context:section -->
 
 <!-- context:section id="query" -->

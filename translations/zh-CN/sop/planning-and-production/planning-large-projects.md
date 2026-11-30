@@ -4,8 +4,8 @@ description: 什么样的 Context 任务算大型任务，Agent 怎样调研并�
 translation:
   locale: zh-CN
   artifact_ref: a68b141a-1f2f-449b-97e2-7942fecaf71d
-  source_digest: b562a42e4dc04aab911dd7720296b67187ee660e835d9b712650ea0a18788315
-  translated_at: 2026-11-25T03:52:09.880Z
+  source_digest: 4c4f6c8f2f492a5590af58b85480ea23fc054397eaed5a6070725e7ec5ca4cb1
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 分阶段规划大型项目
@@ -95,7 +95,7 @@ PLAN 本身是放在项目 Git 根目录的普通 Markdown 文件。可以按下
 | 范围 | 默认值 |
 | --- | --- |
 | 每个阶段的来源文档数 | 建议 30 份，最多 50 份；超过 30 份的分组要在 PLAN 中写明原因 |
-| 新仓库调研 | 每个阶段一个仓库；之前调研过的仓库可以供后续阶段使用 |
+| 新仓库调研 | 每个阶段一个仓库；之前调研过的仓库可以供后续阶段使用。刷新已登记的仓库不算新调研：按需求分批，只有大仓库单独成批，见[更新知识](../updates-and-versions/updating-knowledge.md) |
 | 修订阶段 | 最多 30 篇目标文章 |
 | 超过 100 份文档 | Agent 会和你确认，有限范围的调研能否框定一个有用的范围 |
 | 超过 500 份文档 | 整个任务暂停，直到有人缩小范围或明确保留全部内容 |

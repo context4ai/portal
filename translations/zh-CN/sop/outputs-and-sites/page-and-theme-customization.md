@@ -4,8 +4,8 @@ description: 面向站点作者——如何替换首页区块、添加 Logo 或�
 translation:
   locale: zh-CN
   artifact_ref: 2ff9d5b0-528c-4222-beac-85e3ea3cda8c
-  source_digest: 1b7e4a803ab5fa78027cb57b94f714c9e74d15d9a925afac2f50e58c7eee02a6
-  translated_at: 2026-10-20T06:16:49.422Z
+  source_digest: cdabe73b00688b4e480e240927bd9c7af8c3c3fb34dbc1b48fed2875fc16e1e7
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 页面与主题定制
@@ -84,7 +84,11 @@ import SupportPanel from '../components/SupportPanel.vue'
 <SupportPanel />
 ```
 
-要把它放进导航，请添加一个普通的知识地图条目，其目标为 `artifact_ref: "site:support"`，并像其他条目一样设置 `parent`、`title` 和 `order`。没有条目的页面仍然可以直接访问，多个条目也可以指向同一个页面。自定义页面只属于网站：它们不是已批准的页面，也不会进入知识包或 LLM Docs。修改正式页面请通过 [修订](../review-and-revision/revising-a-page.md)，而不是用自定义页面。
+要把它放进导航，请添加一个普通的知识地图条目，其目标为 `artifact_ref: "site:support"`，并像其他条目一样设置 `parent`、`title` 和 `order`。让 Agent 来放置：知识地图通过 `context task adjust` 修改，绝不直接编辑 `src/knowledge-map.yaml` 或它的修订值，也不要为这些页面另建菜单（例如 `site.nav` 条目）。没有条目的页面仍然可以直接访问，多个条目也可以指向同一个页面。
+
+自定义页面只属于网站，用于展示，例如支持页、介绍页或工具入口：它们不是已批准的页面，也不会进入知识包或 LLM Docs。知识应写在页面里——来自其他团队的材料，例如已发布的知识包或 wiki，应登记为[带版本的来源](../registering-sources/versioned-external-content.md)，而不是复制到自定义页面中。修改正式页面请通过 [修订](../review-and-revision/revising-a-page.md)，而不是用自定义页面。
+
+网站构建会检查自定义页面中的内部链接和锚点；某个链接没有目标时构建失败，并逐一列出。指向标题的链接使用网站的标题 ID：转为小写，空格以及 `.`、`_` 等标点变为 `-`，以数字开头的 ID 前面加 `_`（`3V架构` 变为 `_3v架构`）。
 <!-- /context:section -->
 
 <!-- context:section id="theme" -->

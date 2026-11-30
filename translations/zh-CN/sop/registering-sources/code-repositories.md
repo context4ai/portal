@@ -4,8 +4,8 @@ description: 将一个仓库或 monorepo 中选定的包添加为固定到某个
 translation:
   locale: zh-CN
   artifact_ref: d929e5f1-7f84-4525-93f8-4bfd5729453d
-  source_digest: 8e338376d66411ffc23472418199e4747db70ec2b9866aa9658d6d4ad39d05b0
-  translated_at: 2026-11-15T02:13:04.336Z
+  source_digest: 958069af7277e4ae1c45ee4a1d62addbb5eccb50a215d8527b53e69e2c61e843
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 代码仓库
@@ -59,6 +59,8 @@ Context 从不自行依据当前目录、包名或 Git 远程来扩大边界。�
 - 指向本地检出中的包目录，由 Context 据此推断仓库、当前提交和目录；
 - 指向检出的根目录，并给出相对该根目录的包目录；或
 - 只给出仓库的远程地址和要固定的提交，以及包目录，这样在任何人检出之前就可以登记这个包。
+
+Context 在写入登记之前会先检查固定的提交。从检出读取时，检出中必须有这个提交；只有 origin 有的提交会拉取一次，两边都没有的（例如输错的 SHA）会被拒绝。通过 Source Graph 读取仓库时（见[更新知识](../updates-and-versions/updating-knowledge.md)），Source Graph 必须能读取这个提交，或远端有分支或标签指向它——这种情况下更新时再准备它。否则登记会被拒绝，Source Graph 无法访问或仍需授权时也一样。没有分支或标签指向的较旧提交，可以按你的要求带警告登记。
 
 该目录始终相对于仓库根目录，`.` 表示整个仓库。Context 会拒绝位于仓库之外的目录。当本地路径已经指向某个包内部时，由这个路径决定范围：如果再指定另一个不同的目录，会被直接拒绝，而不是悄悄选择其中一个。同一仓库的多个包可以共用一个检出。每种方式对应的选项见 [CLI 命令](../../product/reference/context/cli-commands.md) 参考。
 <!-- /context:section -->

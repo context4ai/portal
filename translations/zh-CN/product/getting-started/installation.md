@@ -4,8 +4,8 @@ description: 为 Claude Code、Codex 或 Cursor 安装 Context CLI 和 Agent 插
 translation:
   locale: zh-CN
   artifact_ref: 8b33d042-c5e4-45aa-9a23-a99f9cf50caa
-  source_digest: c81973e9fecc607447b768e161d4b6b6f36808b2ff1d7d43bb7952e3e9f9ecb4
-  translated_at: 2026-11-15T02:13:04.336Z
+  source_digest: 633c36725d7a443b5e1630d2c52868d0594d7867ce2c0611416a3b80759ef3fa
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 安装
@@ -106,7 +106,7 @@ context plugin status
 
 - 命令行安装为这个确切版本；
 - 用 `context plugin install` 安装的技能会被刷新；由宿主提供的技能保持原样并报告出来，以便宿主的维护者更新；
-- 工作区 SDK 提升并安装，这一变化随你的下一次交付一起提交，不单独提交；
+- 工作区 SDK 提升并安装，`package.json` 与它的锁文件一起随你的下一次交付提交，不单独提交；如果一次例行更新没有知识变化，这次升级会单独作为一个补丁版本交付，避免工作区落后。`context status` 和 `context version inspect` 会报告比命令行旧的工作区 SDK；
 - 工作区同时固定了 `@c4a/context-cli` 时，它的 `./node_modules/.bin/context` 就是该工作区的命令行：Agent 用它运行所有工作流命令，并与 SDK 一起对齐版本。
 
 出现更新的主版本时，Agent 不会自行升级过去。它会给你看当前主版本和新主版本各自的最新版、两者之间的变化、对你的工作区的预计影响以及建议，然后等你选择。任何部分都不会降级；如果读不到发布列表，Agent 会报告一次，并继续使用现有版本。

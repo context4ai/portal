@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.17.9 — 2026-11-30
+
+### Context 0.7.102 to 0.7.108
+
+- Updating Knowledge explains refreshing several sources in batches that record one version, and updating without a checkout by reading registered repositories through Source Graph (CONTEXT\_SOURCE\_MODE, authorize\_cli); Routine Updates, Planning Large Projects and Evidence for Context follow the same rules.
+- Registering a repository commit is checked first (Code Repositories, CLI Commands with --source-mode, update --schema, source sourcegraph-auth and --allow-unverified-ref).
+- Knowledge Packages, Project API and Knowledge Collections describe kbPackage.rules for Agent rule folders; Documentation Sites and Customizing Pages and Themes cover link and anchor checks on custom pages and map changes through task adjust.
+- Lark Documents covers resource retries, reuse of saved resources and reference-only attachments and whiteboards; Installation covers committing the SDK with its lock file; Release Notes add Context 0.7.102 to 0.7.108; other pages cite the moved source lines.
+
+Trigger: module: Context source moved from 0.7.101 (b319dd2) to 0.7.108 (faab591)
+User: qiansc (git)
+
 ## 0.17.8 — 2026-11-29
 
 ### Context SDK upgraded to 0.7.107

@@ -4,7 +4,7 @@ description: For site authors — how to replace homepage sections, add a logo o
   chat widget, publish custom pages, change site colors, and how light and dark
   mode behave.
 type: Guide
-timestamp: 2026-10-19T18:50:25.454Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Customizing Pages and Themes
 
@@ -68,6 +68,7 @@ The `floating` component owns its button, panel and open/close behavior. Keep th
 <!-- /context:section -->
 
 <!-- context:section id="pages" -->
+
 ## Custom pages
 
 Each `pages` key becomes `/custom/<key>.html` under the site's address prefix. A page is trusted Markdown and may import Vue components:
@@ -82,7 +83,12 @@ import SupportPanel from '../components/SupportPanel.vue'
 <SupportPanel />
 ```
 
-Place it in navigation with an ordinary knowledge-map entry whose target is `artifact_ref: "site:support"`, setting `parent`, `title` and `order` as for any entry. Pages without an entry are still reachable directly, and several entries can point to one page. Custom pages are website-only: they are not approved pages and do not enter the knowledge package or LLM Docs. Change formal pages through [revision](../review-and-revision/revising-a-page.md), not with a custom page.
+Place it in navigation with an ordinary knowledge-map entry whose target is `artifact_ref: "site:support"`, setting `parent`, `title` and `order` as for any entry. Ask the Agent to place it: the map is changed with `context task adjust`, never by editing `src/knowledge-map.yaml` or its revision, and there is no second menu such as `site.nav` entries for these pages. Pages without an entry are still reachable directly, and several entries can point to one page.
+
+Custom pages are website-only and meant for presentation, such as a support page, an introduction or an entry to a tool: they are not approved pages and do not enter the knowledge package or LLM Docs. Knowledge belongs in pages — material from another team, such as a released knowledge package or a wiki, is registered as a [versioned source](../registering-sources/versioned-external-content.md) rather than copied into a custom page. Change formal pages through [revision](../review-and-revision/revising-a-page.md), not with a custom page.
+
+The website build checks the internal links and anchors in custom pages and fails, listing them, when one has no target. A link to a heading uses the website's heading ID: lower case, with spaces and punctuation such as `.` or `_` turned into `-`, and a leading `_` when the ID starts with a digit (`3V架构` becomes `_3v架构`).
+
 <!-- /context:section -->
 
 <!-- context:section id="theme" -->
