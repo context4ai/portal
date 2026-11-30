@@ -4,7 +4,7 @@ description: Register a GitHub or custom Git repository with its branches,
   retention window, visibility and sync interval, supply tokens for private
   repositories, and split a monorepo into path groups.
 type: Guide
-timestamp: 2026-11-09T00:57:46.373Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Registering and Managing Repositories
 
@@ -24,6 +24,8 @@ On the website, open **Repositories** and choose **Register a repository**. The 
   "sync_interval_minutes": 180
 }
 ```
+
+Before anything is stored, the service checks that the repository can be fetched: it lists the remote with the credentials the registration will use — your own code-source token, then the site-wide one, then anonymous access where the source allows it — and waits at most 20 seconds. A failed check stores nothing and names the cause (for example `GIT_AUTH_FAILED`, or a retryable `ACCESS_CHECK_TIMEOUT`); the website keeps your input and offers to open your code-source token settings and check again.
 
 The request returns `202 Accepted` and queues the first sync; the repository page's jobs tab shows progress. If the name is already registered, the request returns `409 REPOSITORY_EXISTS` and the website shows who registered it, so you can ask them to add you as a manager.
 
@@ -47,6 +49,8 @@ Administrators manage every repository. A repository registered by a signed-in u
 | `policy.branches` | Exact branch names to monitor |
 | `policy.default_branch` | Also follow the remote's default branch, discovered on each sync |
 | `policy.days` or `policy.count` | Retention for ordinary snapshots — exactly one of days since first observation (1–365) or the number of most recently observed snapshots to keep (1–4096). Omit both to use the site's repository defaults (initially 30 days) |
+| `tags` | Labels for the repository, used to filter the repository list and to narrow personal tokens to tagged repositories |
+| `manual_updates` | `true` registers the repository without automatic updates: no scheduled syncs; run a sync when you want fresh content |
 | `sync_interval_minutes` | 1, 3, 5, 10, 30, 60, 180, 360, 720 or 1440; default 180 for new registrations |
 | `git_timeout_minutes` | Git fetch and hydration timeout: 0 or omitted inherits the site default (initially 15 minutes); 15, 30, 45 or 60 override it |
 
@@ -131,7 +135,7 @@ Once registered, a repository runs on its own:
 2. Each branch head that is not yet indexed is queued for indexing; a head that fails three times is not retried until the next change.
 3. A scanner checks every minute and queues the next sync when the interval has elapsed.
 
-Any other commit — an older snapshot, a commit that was never a synchronized head, the tip of an unmonitored branch or a tag — is prepared by its full 40-character SHA: from the repository page with **Create index**, with `POST /sourcegraph/api/admin/v1/repo/prepare`, or with the MCP `prepare` tool for authorized callers. For a branch or tag name, find its commit first with `refs` or `resolve`, as described in [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md#query-routes). A SHA that has not been synchronized is fetched directly from the code source, without deepening the history; the server must allow fetching that SHA, and a refused request fails rather than using another commit. The prepared commit is kept as an ordinary snapshot, not a pinned one; see [Snapshots and storage](#snapshots-and-storage). Preparation is asynchronous; accepted does not mean ready. Manual requests are paced per repository, as described in [Ops: Day-to-Day Operations](operations.md#rate-limits).
+Any other commit — an older snapshot, a commit that was never a synchronized head, the tip of an unmonitored branch or a tag — is prepared by its full 40-character SHA: from the repository page with **Create index**, with `POST /sourcegraph/api/admin/v1/repo/prepare`, or with the MCP `prepare` tool for authorized callers. To make a commit readable without indexing it, prepare only its contents (`kind: "content"`, or MCP `prepare` with `content_only`); while the site allows it, any signed-in reader who can see the repository may do this for one full SHA, within per-user and per-repository limits, and search then scans its files. For a branch or tag name, find its commit first with `refs` or `resolve`, as described in [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md#query-routes). A SHA that has not been synchronized is fetched directly from the code source, without deepening the history; the server must allow fetching that SHA, and a refused request fails rather than using another commit. The prepared commit is kept as an ordinary snapshot, not a pinned one; see [Snapshots and storage](#snapshots-and-storage). Preparation is asynchronous; accepted does not mean ready. Manual requests are paced per repository, as described in [Ops: Day-to-Day Operations](operations.md#rate-limits).
 
 Editing a repository's branches or retention cancels its queued and running work; the edited retention applies at the next successful sync, preparation or index task, and pinned snapshots and branch heads stay available. Changing path groups additionally clears the observed heads and versions and waits for a fresh sync. Disabling and deleting keep the data; a deleted, disabled repository can be purged permanently after one minute. [Ops: Day-to-Day Operations](operations.md) covers cleanup and maintenance.
 

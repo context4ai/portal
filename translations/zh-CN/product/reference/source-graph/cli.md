@@ -4,8 +4,8 @@ description: sourcegraph-cli 的命令、参数、环境变量、输出与退出
 translation:
   locale: zh-CN
   artifact_ref: 524c7555-fd52-4e08-82d0-93f68236b71d
-  source_digest: 8222e9aa833ee1671015534bc8e4dcec72f54397ebc2ec794e41a35cc5530486
-  translated_at: 2026-11-09T01:07:08.071Z
+  source_digest: 45902f460e8d1743b706f469539678d31177e2dc9bd373a88fe7068eca83a72b
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # CLI
@@ -16,6 +16,34 @@ translation:
 ```text
 sourcegraph-cli <command> [flags] [arguments]
 ```
+<!-- /context:section -->
+
+<!-- context:section id="npm-client" -->
+## `sourcegraph` 客户端
+
+日常使用请从 npm 安装功能更全的客户端。它调用与网站相同的 HTTP API，因此能做网站能做的事，权限也相同——搜索和读取、登记和管理仓库、修改个人和站点设置：
+
+```bash
+npm i -g @c4a/sourcegraph
+sourcegraph login            # approve in the browser; a 90-day token is saved
+sourcegraph search -r context4ai/sourcegraph -g '*.go' 'func main'
+```
+
+`sourcegraph login` 把个人 API Token 按站点保存在 `~/.config/sourcegraph/config.json`（权限 0600）；`sourcegraph login --token sgk_…` 保存在用户设置中创建的 Token，`SOURCEGRAPH_API_TOKEN` 会覆盖已保存的 Token，`sourcegraph logout` 撤销它。默认站点是公共实例；用 `--url <address>`、`SOURCEGRAPH_URL` 或 `sourcegraph config set site <url>` 选择其他站点。Token 代表其所有者：读取你能读取的内容，管理你管理的仓库，你是站点管理员时还能管理站点。
+
+| 范围 | 命令 |
+| --- | --- |
+| 查询 | `repos`、`search`、`read`、`read-many`、`list`、`diff`、`resolve`、`refs`、`status` |
+| 仓库 | `repo add`、`show`、`set`、`enable`、`disable`、`delete`、`purge`、`resume`、`managers` |
+| 任务 | `jobs <repo>`，配合 `list`、`cancel`、`sync`、`retry` 或 `index` |
+| 个人设置 | `tokens`，配合 `create`、`scope` 或 `delete`；`credentials` |
+| 标签 | `tags`、`tags rename <old> <new>` |
+| 站点管理 | `admin`，配合 `settings`、`users`、`role`、`credentials`、`query-errors`、`clear-jobs`、`cluster`、`instances`、`statistics` 或 `logs` |
+| MCP | `mcp` 输出客户端配置 |
+
+运行 `sourcegraph <command> --help` 查看参数；`--json` 输出 API 的原始结果，`--yes` 跳过确认。仓库设置使用 `key=value`，例如 `sourcegraph repo set org/repo sync_interval_minutes=60 public_read=false`；`manual_updates=true` 关闭定时更新，`tags=a,b` 替换标签。`sourcegraph repo add <repo> [--tag T]... [--manual]` 为新仓库加标签，并可在不自动更新的情况下登记。
+
+本页其余部分介绍随服务一起构建的轻量客户端 `sourcegraph-cli`。
 <!-- /context:section -->
 
 <!-- context:section id="env" -->
@@ -67,7 +95,7 @@ sourcegraph-cli <command> [flags] [arguments]
 | `-after` | — | 上一页返回的游标 |
 | `-base`、`-head` | — | `diff` 比较的两个版本 |
 | `-key` | — | `prepare` 的幂等键，以 `Idempotency-Key` 发送 |
-| `-kind` | `index` | `prepare` 的类型：`index` 或 `sync` |
+| `-kind` | `index` | `prepare` 的类型：`index`、`content`（只下载某个完整 SHA 的内容而不建索引）或 `sync` |
 
 搜索模式之后的参数是限定搜索范围的目录，类似 `rg` 的 `PATH` 参数。
 <!-- /context:section -->

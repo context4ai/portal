@@ -4,8 +4,8 @@ description: 一处汇总 Source Graph 的全部设置：环境变量、构建�
 translation:
   locale: zh-CN
   artifact_ref: f9fdba75-0059-4d7d-8e58-17859b4cfea0
-  source_digest: bb43230033c3bbc72e2b5e3b6b73dfb529ca96cba71f812289a7594d32077f42
-  translated_at: 2026-11-09T02:46:51.575Z
+  source_digest: 328862e4dd07e07bbd2ad3e3e244d2a67688b289b0a4d08d5bd6b02a982fd5e3
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # 配置
@@ -34,7 +34,7 @@ Source Graph 的配置分为四层，每层的负责人和生效周期各不相�
 | `SOURCEGRAPH_ORIGIN` | `http://localhost:8080` | 公开源地址，用于登录回调和链接 |
 | `SOURCEGRAPH_DATA_ROOT` | `/data` | 存放 Git 镜像、索引和清单的数据目录；必须是绝对路径 |
 | `SOURCEGRAPH_DATABASE` | `sqlite` | `sqlite`、`postgres` 或 `mongodb` |
-| `DATABASE_URL` | SQLite 为 `<data root>/sourcegraph.db` | 数据库位置或连接字符串 |
+| `DATABASE_URL` | SQLite 为 `<data root>/sourcegraph.db` | 数据库位置或连接字符串：SQLite 绝对路径、PostgreSQL DSN，或 `mongodb://` / `mongodb+srv://` URI，其路径指定数据库名（默认 `c4a`） |
 | `SOURCEGRAPH_MIN_FREE_BYTES` | `1073741824`（1 GiB） | 剩余空间下限，低于该值时拉取和建索引会停止，并返回 `INSUFFICIENT_STORAGE` |
 | `SOURCEGRAPH_API_TOKEN` | 缺省时自动生成 | 首次启动时作为服务凭据的初始值（至少 32 个字符）；之后使用保存在数据库中的值。匹配的 Bearer 令牌拥有完整的 HTTP API 访问权限，但站点设置除外，站点设置需要浏览器会话。CLI 也读取同一变量 |
 | `SOURCEGRAPH_CREDENTIAL_KEY` | 未设置 | 32 字节的 Base64，在升级一个用它加密过代码令牌的实例时读取一次；否则导入已有的 `code-credentials.key`，全新数据库则生成自己的密钥。此后密钥保存在数据库中 |
@@ -43,6 +43,8 @@ Source Graph 的配置分为四层，每层的负责人和生效周期各不相�
 | `SOURCEGRAPH_CONFIG_FILE` | 未设置 | 覆盖代码源的 JSON 启动文件路径，见 [代码源](#code-sources) |
 | `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET` | 未设置 | Google 登录，首次配置时一并导入数据库 |
 | `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET` | 未设置 | GitHub 登录，首次配置时一并导入数据库 |
+| `SOURCEGRAPH_GIT_READER_POOL` | 开启 | 设为 `off` 时每次读取运行一条 Git 命令，不使用常驻的 `git cat-file` 进程；已安装的 Git 缺少所需的 `cat-file` 选项时也不使用这些进程 |
+| `SOURCEGRAPH_TRUSTED_PROXIES` | 未设置 | 以逗号分隔的 CIDR 前缀，来自这些代理的 `X-Forwarded-For` 会被信任为客户端地址，例如同域的门户（Fly.io 上为 `fdaa::/16`） |
 | `SOURCEGRAPH_SEED_DEMO` | 未设置 | 设为 `true` 时，若 `context4ai/context` 和 `context4ai/sourcegraph` 尚未登记，会在启动时登记它们 |
 
 这些密钥以数据库为准：一旦保存，修改对应的环境变量不会轮换它，替换主机时只需要数据库和非机密配置。请完整备份数据库，包括其中的密钥。升级方法见 [自部署与数据库选择](../../../sop/source-graph/self-hosting.md)。使用 PostgreSQL 或 MongoDB 时，多个实例可以共享同一个数据库，同时各自保留自己的数据目录。
@@ -59,6 +61,8 @@ Source Graph 的配置分为四层，每层的负责人和生效周期各不相�
 | `example_repo` | `context4ai/context` | 界面示例中使用的仓库 |
 | `public_url` | `https://context4ai.org/sourcegraph` | 在链接和连接代码片段中显示的公开地址 |
 | `source_repository` | `https://github.com/context4ai/sourcegraph` | 界面中显示的源码链接 |
+| `sites`、`default_site` | 位于 `https://context4ai.org/sourcegraph` 的公共实例 | 提供给 CLI、技能和接入示例的地址，以及它们的标签和说明 |
+| `cli`、`skill`、`mcp_server_name`、`docs` | `@c4a/sourcegraph`、`sourcegraph` 技能、`sourcegraph` | CLI 包名、技能名称和安装命令、示例中使用的 MCP 服务名，以及文档链接 |
 | `sso` | Google 签发方和端点，客户端 ID 为空 | 登录提供方元数据，另含 `registration_url`，即运维人员创建 OAuth 客户端的提供方控制台；不含任何机密 |
 
 以自己的名称或地址部署的 fork 需要修改此文件并重新构建；登录所用的客户端 ID 和密钥仍来自环境变量。
@@ -94,7 +98,7 @@ Source Graph 的配置分为四层，每层的负责人和生效周期各不相�
 <!-- context:section id="site" -->
 ## 站点设置
 
-管理员可以在 **Settings** 页面或通过 `/api/admin/settings` 编辑三个分区。每次保存都会携带该分区的当前版本；过期的版本会被拒绝，避免两位管理员在不知情的情况下互相覆盖。
+管理员可以在 **Settings** 页面或通过 `/api/admin/settings` 编辑以下分区。每次保存都会携带该分区的当前版本；过期的版本会被拒绝，避免两位管理员在不知情的情况下互相覆盖。
 
 | 分区 | 字段 | 默认值 | 含义 |
 | --- | --- | --- | --- |
@@ -107,6 +111,10 @@ Source Graph 的配置分为四层，每层的负责人和生效周期各不相�
 | | `registration_notice_zh`、`registration_notice_en` | 内置提示 | 向无法注册的人显示的文本 |
 | | `allow_user_repositories` | `false` | 是否允许已登录用户登记仓库；登记者成为该仓库的管理者 |
 | `code_source` | `name`、`host`、`username` | 空，即沿用部署中的值 | 自定义 Git 代码源，见 [代码源](#code-sources) |
+| `appearance` | `site_name` | 空，显示“Sourcegraph” | 页头显示的站点名称 |
+| `github_proxy` | `enabled`、`env` | 关闭 | GitHub 仓库 Git 命令使用的代理环境，用于无法直连 GitHub 的站点 |
+| `storage` | `capacity_gib` | 10,000 | 分配给本服务的存储容量，显示在运维页，并作为全局写入上限 |
+| `reader_prepare` | `enabled`、`user_per_hour`、`user_active`、`repository_per_hour`、`repository_active`、`snapshots`、`retention_days` | 开启；50 和 5；10 和 10；50；7 | 不管理仓库的读者能否为完整 SHA 准备内容；每个用户和每个仓库每小时的新任务数和排队或运行中的任务数；每个路径组保留的读者准备版本数；以及一个版本在最后一次请求后保留的天数 |
 
 对 `/api/admin/settings` 的请求必须使用浏览器会话；携带 `Authorization` 请求头的请求会被拒绝。全局代码令牌在同一页面单独保存。**Storage**（存储）页面另外负责迁移 Git 镜像的存放位置；见 [运维](../../../sop/source-graph/operations.md)。
 <!-- /context:section -->

@@ -5,7 +5,7 @@ description: For administrators of a self-hosted Source Graph — set up Google 
   may sign in, and decide what anonymous visitors, API keys and the service
   token can do.
 type: Guide
-timestamp: 2026-11-07T13:27:05.988Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Ops: Sign-in and Permissions
 
@@ -18,6 +18,7 @@ This page is for the administrators of a Source Graph instance. Every request is
 - **Administrator**: a signed-in user with the administrator role. Can read every repository, register and maintain every repository and manage site settings, users and global credentials.
 - **Repository manager**: a signed-in user listed as a manager of a repository. Can read and maintain that repository, as described in [Who may register repositories](#who-may-sign-in).
 - **Personal API key** (`sgk_…`): for scripts and Agents acting as its owner; covered under [Sessions and API keys](#sessions-and-api-keys).
+- **Temporary read-only token**: issued to a command line through the MCP tool `authorize_cli`; it can only search, read and prepare contents.
 - **Service token**: the instance's service credential, seeded from `SOURCEGRAPH_API_TOKEN` on first start and then kept in the database, for automation you control. Grants every HTTP and MCP operation on every repository.
 
 Which repositories each caller can see is described in [Public and private repositories](#public-and-private-repositories). Any other `Authorization` value is rejected with `401 AUTHENTICATION_REQUIRED`; an invalid credential never silently becomes anonymous access. For how callers obtain and send each credential, see [Choose a credential](connecting.md#choose-a-credential) in Connecting.
@@ -93,7 +94,11 @@ A browser session lasts 90 days in an HTTP-only, same-site cookie scoped to `/so
 
 Personal API keys are for scripts and Agents acting as you. Create them in your user settings with a name and an optional expiry; each key starts with `sgk_` and can be copied later from the same page. Keys stop working when they expire, when you delete them, when your account is disabled, or when registration is closed and you are not an administrator.
 
-A key reads what its owner can read as a signed-in user, except that an administrator's key does not see every repository: it sees public repositories and the private ones its owner created or manages. Besides reading, a key can call only index preparation, over MCP `prepare` or `POST /sourcegraph/api/admin/v1/repo/prepare`. It may prepare repositories its owner manages, or any repository it can see when its owner is currently an administrator; this is checked on every call. MCP lists the `prepare` tool only for keys whose owner is an administrator or manages at least one repository, refreshed within a minute. Keys are limited to 10 prepare calls a minute, as listed in [Ops: Day-to-Day Operations](operations.md#rate-limits); every other management route returns `403 ACCESS_DENIED`.
+A key acts as its owner: it passes the same checks as the owner's session, so it manages the repositories its owner manages and, while the owner is an administrator, the administrator routes; site settings still need a browser session. For reading, an administrator's key does not see every repository: it sees public repositories and the private ones its owner created or manages. The key, its owner's status and role are checked on every request, so deleting a key, disabling the account or changing the role applies at once; retrieval requests may reuse a recent check for a short time. MCP lists the `prepare` tool only for keys whose owner is an administrator or manages at least one repository, refreshed within a minute, and keys are limited to 10 prepare calls a minute, as listed in [Ops: Day-to-Day Operations](operations.md#rate-limits).
+
+A key can also be narrowed to repositories with given tags and, optionally, to non-public repositories only; a repository outside that scope answers `403 REPOSITORY_OUTSIDE_TOKEN_SCOPE`. A key with a scope cannot create, change or delete keys (`TOKEN_SCOPE_LOCKED`); change scopes on the website or with an unscoped key.
+
+An Agent that has only MCP configured can give a command line next to it a temporary read-only token through the MCP tool `authorize_cli`. The token keeps its parent key's scope, expires after 3 idle hours and at most 24 hours after it was issued, never carries administrator rights, and is deleted with its parent key. It can search, read and prepare contents only; any other request answers `403 TOKEN_READ_ONLY`. Each user may hold 20 unexpired temporary tokens.
 
 The service token, set with `SOURCEGRAPH_API_TOKEN` and at least 32 characters long, is compared in constant time and grants full access. Treat it like a root credential and keep it out of shared configuration.
 
@@ -108,7 +113,10 @@ These codes are specific to authentication and permissions. For rate limits and 
 | Code | Status | Meaning |
 | --- | --- | --- |
 | `AUTHENTICATION_REQUIRED` | 401 | No usable credential, or an invalid, expired or disabled one |
-| `ACCESS_DENIED` | 403 | The credential is valid but not allowed here, for example a personal key on a management route other than prepare |
+| `ACCESS_DENIED` | 403 | The credential is valid but not allowed here, for example a key whose owner is not an administrator on an administrator route |
+| `TOKEN_READ_ONLY` | 403 | A temporary read-only token was used for anything other than searching, reading or preparing contents |
+| `REPOSITORY_OUTSIDE_TOKEN_SCOPE` | 403 | The repository is outside the key's tag or public-repository scope |
+| `TOKEN_SCOPE_LOCKED` | 403 | A key with a scope tried to create, change or delete keys |
 | `REGISTRATION_CLOSED` | 403 | Sign-in is restricted to administrators |
 | `REGISTRATION_DISABLED` | 403 | A non-administrator tried to register a repository while user repositories are off |
 | `REPOSITORY_MANAGEMENT_DENIED` | 403 | The caller is neither a manager of this repository nor an administrator |

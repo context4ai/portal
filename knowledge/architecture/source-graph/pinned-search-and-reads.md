@@ -4,7 +4,7 @@ description: How Source Graph resolves every request to one commit, keeps a
   window of indexed versions, bounds each search and read, and why that beats
   scanning a checkout.
 type: Guide
-timestamp: 2026-11-09T00:57:46.373Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Pinned Search and Reads
 
@@ -61,21 +61,26 @@ Every version is either protected or ordinary. Current branch heads, pinned snap
 
 A released version answers `REVISION_NOT_ELIGIBLE` until it is prepared again. Only when protected versions alone fill the 4096 slots or the budget does work fail, with `SNAPSHOT_LIMIT` or `REPOSITORY_STORAGE_LIMIT`.
 
-Indexing is separate from eligibility. After a successful sync, the service queues an index job for each branch head that is not yet indexed, and stops retrying a head after three failures. Older retained snapshots stay readable from Git but are searchable only after someone with permission asks for them with `prepare`; searching an unindexed commit returns `INDEX_NOT_READY`, and `resolve` reports `indexed: false` with a hint about who can prepare it. Each index is stored as a separate generation. Generations that no retained snapshot references are collected in background rounds that work repository by repository, and a separate background pass finishes the Git collection of released snapshots, so their space is recovered even if the job that released them was interrupted.
+Indexing is separate from eligibility. After a successful sync, the service queues an index job for each branch head that is not yet indexed, and stops retrying a head after three failures. Older retained snapshots stay readable from Git without an index, and are still searched (see below); someone with permission can ask for an index with `prepare`, and `resolve` reports `indexed: false` with a hint about who can prepare it. `prepare` can also download only a commit's contents, without building an index: reads, lists, diffs and raw reads then work and search scans its files. Repository managers and administrators may do this for any commit; while the site allows it, a reader who can see the repository may do it for one full SHA. Each index is stored as a separate generation. Generations that no retained snapshot references are collected in background rounds that work repository by repository, and a separate background pass finishes the Git collection of released snapshots, so their space is recovered even if the job that released them was interrupted.
 
 <!-- /context:section -->
 
 <!-- context:section id="search" -->
+
 ## What bounds a search
 
 Callers never send engine syntax. A search is a set of structured, `rg`-like fields — a line-oriented regular expression or literal, case folding, globs and directory paths — that the service compiles into an engine query at the resolved commit. The [Query Syntax](../../product/reference/source-graph/query-syntax.md) reference lists every field.
+
+A commit that has no index of its own is still searched. The service answers, in order, from the commit's own index; from a nearby indexed commit plus the files that differ between the two, with the same result as an index of the commit; for a branch, from the branch's last indexed head; or by scanning the commit's files. Only when none of these is possible does it return `REVISION_NOT_SEARCHABLE`.
 
 Results are a bounded first page. The first attempt returns up to 100 files and 1,000 matches with two lines of context; if the response would exceed its 2 MiB budget, the service retries with smaller pages and finally a file-only listing, all within a five-second deadline. The response metadata tells the caller what it got:
 
 - `Commit` and `Repository` identify the snapshot.
 - `Partial` means the engine stopped early, for example at its 10,000-match cap.
 - `Truncated` means more files or matches existed than were displayed.
+- `Hybrid` and `Unindexed` say that the answer came from a nearby index plus changed files, or from a scan, instead of the commit's own index.
 - `Coverage` describes what was indexed — text only, no symbol index, the registered paths and groups — so a zero-hit result is not proof that something is absent from the repository.
+
 <!-- /context:section -->
 
 <!-- context:section id="read" -->

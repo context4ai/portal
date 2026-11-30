@@ -3,7 +3,7 @@ title: CLI
 description: Commands, flags, environment variables, output and exit codes of
   sourcegraph-cli, and what the Git credential helper does.
 type: Wiki
-timestamp: 2026-11-09T00:57:46.373Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # CLI
 
@@ -13,6 +13,34 @@ timestamp: 2026-11-09T00:57:46.373Z
 ```text
 sourcegraph-cli <command> [flags] [arguments]
 ```
+<!-- /context:section -->
+
+<!-- context:section id="npm-client" -->
+## The `sourcegraph` client
+
+For day-to-day use, install the fuller client from npm. It calls the same HTTP API as the website, so it can do what the website does with the same permissions — search and read, register and manage repositories, and change personal and site settings:
+
+```bash
+npm i -g @c4a/sourcegraph
+sourcegraph login            # approve in the browser; a 90-day token is saved
+sourcegraph search -r context4ai/sourcegraph -g '*.go' 'func main'
+```
+
+`sourcegraph login` stores a personal API token in `~/.config/sourcegraph/config.json` (mode 0600), kept per site; `sourcegraph login --token sgk_…` stores a token created in User settings, `SOURCEGRAPH_API_TOKEN` overrides the stored token, and `sourcegraph logout` revokes it. The default site is the public instance; choose another with `--url <address>`, `SOURCEGRAPH_URL` or `sourcegraph config set site <url>`. A token acts as its owner: it reads what you can read, manages the repositories you manage and, while you are a site administrator, administers the site.
+
+| Area | Commands |
+| --- | --- |
+| Query | `repos`, `search`, `read`, `read-many`, `list`, `diff`, `resolve`, `refs`, `status` |
+| Repositories | `repo add`, `show`, `set`, `enable`, `disable`, `delete`, `purge`, `resume`, `managers` |
+| Jobs | `jobs <repo>` with `list`, `cancel`, `sync`, `retry` or `index` |
+| Personal settings | `tokens` with `create`, `scope` or `delete`; `credentials` |
+| Tags | `tags`, `tags rename <old> <new>` |
+| Site administration | `admin` with `settings`, `users`, `role`, `credentials`, `query-errors`, `clear-jobs`, `cluster`, `instances`, `statistics` or `logs` |
+| MCP | `mcp` prints a client configuration |
+
+Run `sourcegraph <command> --help` for flags; `--json` prints the API's raw output and `--yes` skips confirmations. Repository settings use `key=value`, for example `sourcegraph repo set org/repo sync_interval_minutes=60 public_read=false`; `manual_updates=true` turns off scheduled updates and `tags=a,b` replaces the tags. `sourcegraph repo add <repo> [--tag T]... [--manual]` labels a new repository and can register it without automatic updates.
+
+The rest of this page describes `sourcegraph-cli`, the thin client built with the service.
 <!-- /context:section -->
 
 <!-- context:section id="env" -->
@@ -67,7 +95,7 @@ Flags use Go syntax: one or two leading dashes both work (`-repo` or `--repo`), 
 | `-after` | — | Cursor from the previous page |
 | `-base`, `-head` | — | The two revisions for `diff` |
 | `-key` | — | Idempotency key sent as `Idempotency-Key` for `prepare` |
-| `-kind` | `index` | `index` or `sync`, for `prepare` |
+| `-kind` | `index` | `index`, `content` (download a full SHA's contents without indexing it) or `sync`, for `prepare` |
 
 Search arguments after the pattern are directories to search within, like `rg`'s `PATH` arguments.
 

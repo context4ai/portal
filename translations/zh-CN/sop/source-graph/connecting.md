@@ -5,8 +5,8 @@ description: 把你的 Agent 接入 Source Graph，让 Context
 translation:
   locale: zh-CN
   artifact_ref: 154d582d-953d-40e3-afd5-f214c2c17909
-  source_digest: f8ad13dcd3440a205cd0b003d2897ca6f236a2b976e78e083e31c022baa18190
-  translated_at: 2026-11-09T01:07:08.071Z
+  source_digest: 174c1da4577418d55a1abbc7afed153fc1be5f48b2b11bf846ded2bf0f20d70a
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # 连接 Agent、脚本和命令行使用 Source Graph
@@ -14,14 +14,14 @@ translation:
 <!-- context:section id="goal" -->
 接入后，你的 Agent、脚本或终端无需先克隆仓库，就能在固定提交上搜索和阅读代码。大多数 Context 用户只需要做一件事：按下一节所述通过 MCP 接入自己的 Agent，让 Agent 能远程读取回答背后的代码。为什么这很重要、什么时候需要它，以及如何试用在线演示，见 [Source Graph 是什么](introduction.md)。
 
-每个 Source Graph 实例都在其源站的 `/sourcegraph/` 路径下提供四个入口。按调用方选择合适的入口即可；它们执行相同的操作，遵循相同的规则，只是一次调用读取多段代码仅 MCP 支持，而 CLI 没有列出分支和标签的命令。
+每个 Source Graph 实例都在其源站的 `/sourcegraph/` 路径下提供四个入口。按调用方选择合适的入口即可；它们执行相同的操作，遵循相同的规则，只是 HTTP API 没有一次读取多段代码的调用，而轻量的 `sourcegraph-cli` 没有列出分支和标签的命令。
 
 | 调用方 | 入口 |
 | --- | --- |
 | 人 | 位于 `/sourcegraph/` 的网站：搜索、代码阅读、仓库以及 **Connect**（接入）页面 |
 | AI Agent 或 MCP 客户端 | `/sourcegraph/mcp`：Streamable HTTP，无状态，返回 JSON |
 | 脚本或服务 | HTTP API：仓库读取使用 `/sourcegraph/v1/…`，搜索使用 `/sourcegraph/api/search` |
-| 终端 | `sourcegraph-cli`，一个调用相同路由的小型 HTTP 客户端 |
+| 终端 | 用 `npm i -g @c4a/sourcegraph` 安装的 `sourcegraph`，或随服务构建的轻量 `sourcegraph-cli` |
 
 网站的 **Connect** 页面始终会展示当前实例可直接复制的配置，包括正确的地址以及是否需要令牌。当它与手写示例不一致时，以该页面为准。
 <!-- /context:section -->
@@ -46,7 +46,9 @@ translation:
 }
 ```
 
-如果实例需要凭据，添加 `"headers": { "Authorization": "Bearer <token>" }`。可选的 `plugins` 查询参数控制整个连接使用的仓库插件：`auto`（默认选择）、`off`，或最多 16 个以逗号分隔的插件名称。匿名连接只能获得只读工具。个人 Key 的所有者是管理员或至少管理一个仓库时，该 Key 还能获得 `prepare`；服务令牌可以使用所有工具。当前的输入 schema 请通过 MCP 工具发现获取，[HTTP 与 MCP 接口](../../product/reference/source-graph/http-and-mcp.md) 参考文档中列出了这些工具。
+如果实例需要凭据，添加 `"headers": { "Authorization": "Bearer <token>" }`。可选的 `plugins` 查询参数控制整个连接使用的仓库插件：`auto`（默认选择）、`off`，或最多 16 个以逗号分隔的插件名称。匿名连接只能获得只读工具。个人 Key 的所有者是管理员或至少管理一个仓库时，该 Key 还能获得 `prepare`；个人 Key 还能获得 `authorize_cli`，用它给 Agent 身边的命令行一个临时只读 Token，Key 不经过对话；服务令牌可以使用所有工具。当前的输入 schema 请通过 MCP 工具发现获取，[HTTP 与 MCP 接口](../../product/reference/source-graph/http-and-mcp.md) 参考文档中列出了这些工具。
+
+要让 Agent 知道何时用 MCP、何时用 CLI，请安装 Sourcegraph 技能：`npx skills add context4ai/sourcegraph --skill sourcegraph` 适用于 Claude Code、Codex、Cursor 等；在 Claude Code 中，该仓库也是一个插件市场（`/plugin install sourcegraph --marketplace context4ai/sourcegraph`）。
 <!-- /context:section -->
 
 <!-- context:section id="evidence" -->
@@ -69,7 +71,8 @@ translation:
 | 凭据 | 获取方式 | 允许的操作 |
 | --- | --- | --- |
 | 无（匿名） | — | 当站点允许公开读取时，只读访问公开仓库；按客户端限流 |
-| 个人 API Key（`sgk_…`） | 登录后打开用户设置，创建 API 令牌 | 通过 HTTP 或 MCP 读取公开仓库以及你创建或管理的私有仓库；管理员的 Key 不会扩展到所有仓库。它还可以为你管理的仓库请求建索引；当你是管理员时，可以为它能看到的任何仓库请求建索引 |
+| 个人 API Key（`sgk_…`） | 登录后打开用户设置，创建 API 令牌 | 代表你：读取公开仓库以及你创建或管理的私有仓库（管理员的 Key 不会扩展到所有仓库），管理你管理的仓库，你是管理员时还能管理站点。可以收窄到带指定标签的仓库或仅非公开仓库 |
+| 临时只读 Token | Agent 调用 MCP 工具 `authorize_cli`，命令行用返回的授权码换取；`sourcegraph` 和 Context 会替你完成 | 以 Key 所有者的身份、在 Key 的范围内搜索、读取和准备内容；空闲 3 小时过期，最长 24 小时 |
 | 服务令牌 | 实例的服务凭据，至少 32 个字符。`SOURCEGRAPH_API_TOKEN` 在首次启动时提供初始值（未设置时自动生成）；之后使用保存在数据库中的值 | 对所有仓库执行所有 HTTP 和 MCP 操作，包括登记和建索引，适用于你自己掌控的自动化流程 |
 
 以 `Authorization: Bearer <value>` 的形式发送 Key 和令牌。无效凭据会被拒绝并返回 `AUTHENTICATION_REQUIRED`，绝不会回退为匿名访问。请将凭据保存在客户端的密钥存储或环境变量中，不要放进共享的配置文件。各模式的详细说明见 [运维：登录与权限](authentication-and-access-control.md)。
@@ -120,7 +123,15 @@ curl -s -X POST 'https://context4ai.org/sourcegraph/v1/repo/resolve?repo=context
 <!-- context:section id="cli" -->
 ## 使用命令行客户端
 
-`sourcegraph-cli` 随服务一同构建，读取两个环境变量：`SOURCEGRAPH_URL` 是实例的 `/sourcegraph` 基础地址（默认 `https://context4ai.org/sourcegraph`，必须是 HTTPS）；`SOURCEGRAPH_API_TOKEN` 可选。搜索参数沿用 `rg` 的风格：
+日常使用请从 npm 安装 `sourcegraph` 并登录一次；它按站点保存一个 90 天的个人 Token，支持搜索、读取、`refs`、`read-many` 以及仓库和 Token 管理：
+
+```bash
+npm i -g @c4a/sourcegraph
+sourcegraph login
+sourcegraph search -r context4ai/context -g '*.ts' 'OnboardingVersion' packages
+```
+
+轻量的 `sourcegraph-cli` 随服务一同构建，读取两个环境变量：`SOURCEGRAPH_URL` 是实例的 `/sourcegraph` 基础地址（默认 `https://context4ai.org/sourcegraph`，必须是 HTTPS）；`SOURCEGRAPH_API_TOKEN` 可选。搜索参数沿用 `rg` 的风格：
 
 ```bash
 export SOURCEGRAPH_URL="https://context4ai.org/sourcegraph"
@@ -142,5 +153,5 @@ Agent 用一个简短的循环就能充分利用 Source Graph：
 3. 在该提交上**读取**关键范围：已知文件时直接读取，需要多处时用 `read_many` 一次读取。每个范围都要同时保留仓库、完整提交 SHA 和路径，使用 search 或 list 返回的路径，并按仓库和提交对 `read_many` 调用分组；`end_line` 是绝对行号，而不是行数。
 4. 如果文件还有后续内容，从返回的下一行**继续**读取；将 `Partial`、`Truncated` 和覆盖范围标记视为限制，而不是内容不存在的证明。
 
-无需在每次查询前都列出仓库、查找分支和标签或解析 revision；只有在仓库或版本未知、或请求失败时才这样做。如果请求失败——例如某个提交尚未建好索引时返回 `409 INDEX_NOT_READY`——请在 [运维：日常运维与排障](operations.md#common-errors) 中查找该错误码的含义和处理方法。
+无需在每次查询前都列出仓库、查找分支和标签或解析 revision；只有在仓库或版本未知、或请求失败时才这样做。没有自己索引的提交也照样能搜索——结果会用 `Hybrid` 或 `Unindexed` 说明——所以搜索很少需要等待。如果请求失败——例如某个提交既无法用索引搜索也无法扫描时返回 `409 REVISION_NOT_SEARCHABLE`——请在 [运维：日常运维与排障](operations.md#common-errors) 中查找该错误码的含义和处理方法。
 <!-- /context:section -->

@@ -5,8 +5,8 @@ description: Context Source Graph 是什么、为 AI Agent 读代码解决什么
 translation:
   locale: zh-CN
   artifact_ref: 21b1ee4b-5485-4486-8e5c-60598d6e8dea
-  source_digest: 3d77d5d7024d184e037ccd1053dd7cb0aff9188b94367bb4df10e06cbd687ba1
-  translated_at: 2026-11-09T01:07:08.071Z
+  source_digest: 28eca8c871dbd849bb8f3a60cc71e450c24da30687369a1835a61b7639d8543a
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # Source Graph 是什么
@@ -31,6 +31,9 @@ Source Graph 把这部分工作挪到提问之前：它在后台为每个已登�
 - **快速搜索。** 服务端的索引搜索通常在 5 ms 内完成；与调用方部署在同一区域时，含网络在内的完整请求也远低于 100 ms。在演示实例上，一次在本地检出目录里 `rg` 约需 61 ms 的字面量搜索，大约 1 ms 就能返回。速度从何而来，见 [固定版本的搜索与阅读](../../architecture/source-graph/pinned-search-and-reads.md)。
 - **可复现的读取。** 已登记仓库的任何分支或标签，在读取任何内容之前都先解析为一个完整提交，因此搜索命中、它指向的文件和之后的差异，描述的是同一个快照。分支和标签可以按名称、作者、标题或日期列出和搜索，最新的在前，Agent 因此能找到问题所涉及的版本。
 - **为 Agent 而生。** 同样的操作（列出仓库、查找分支和标签、解析版本、搜索、读取一段或多段代码、列出目录、比较两个提交）在网站、HTTP API、MCP 服务器和命令行客户端上都可用。任何支持 Streamable HTTP 的 MCP 客户端都能接入；匿名访问为只读，且仅限公开仓库。仓库也可以设为私有，只对其创建者、管理者和管理员可见。
+- **无需等待索引即可搜索。** 还没有索引的提交也照样能搜索——用最近的索引加上之后变化的文件，或者扫描它的文件——并在答案中说明。
+- **不检出代码就能更新。** 只含元数据的 diff、原始文件读取、递归目录清单以及按提交和路径的可用性检查，让 Context 等工具无需克隆就能保持知识最新。
+- **标签、Token 范围和手动更新。** 为仓库加标签，把个人 Token 收窄到带标签的仓库或非公开仓库，并可登记只在请求时更新的仓库。
 - **快照保留。** 只浅层同步分支最新提交、按需准备任意提交的快照，并为每个仓库设置存储预算，让磁盘占用可预期。仓库用满容量时，最旧的快照会最先被释放，而当前的分支最新提交和在仓库设置中固定的版本会被保留。
 - **占用小。** 一个进程同时管理 Git 镜像、搜索引擎和后台建索引。默认数据库为 SQLite，也支持 PostgreSQL 和 MongoDB。
 <!-- /context:section -->
@@ -55,7 +58,7 @@ Source Graph 是一个在固定版本上做文本搜索与阅读的服务。每�
 ## 三步开始
 
 1. **试用在线演示。** 打开 [https://context4ai.org/sourcegraph/](https://context4ai.org/sourcegraph/)，直接在浏览器中搜索和阅读代码，无需账号。
-2. **接入你的 Agent。** 打开站点的 **Connect**（接入）页面，复制适用于你的 Agent 宿主的配置。MCP、HTTP、CLI 和凭据的用法见 [连接 Agent、脚本和命令行使用 Source Graph](connecting.md)。想马上向本站的知识提问，按 [在 Agent 中通过 MCP 查询](../querying-knowledge/querying-via-mcp.md) 操作即可。
+2. **接入你的 Agent。** 打开站点的 **Connect**（接入）页面，复制适用于你的 Agent 宿主的配置。MCP、HTTP、CLI 和凭据的用法见 [连接 Agent、脚本和命令行使用 Source Graph](connecting.md)；`npm i -g @c4a/sourcegraph` 安装 CLI，`npx skills add context4ai/sourcegraph --skill sourcegraph` 安装 Agent 技能。想马上向本站的知识提问，按 [在 Agent 中通过 MCP 查询](../querying-knowledge/querying-via-mcp.md) 操作即可。
 3. **为自己的仓库运行实例。** 用 Docker 启动，配置 Google 或 GitHub 登录，第一个完成验证的用户会成为管理员并登记仓库。具体步骤见 [运维：自行部署 Source Graph](self-hosting.md) 和 [登记和管理仓库](registering-repositories.md)。
 <!-- /context:section -->
 

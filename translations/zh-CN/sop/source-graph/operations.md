@@ -4,8 +4,8 @@ description: 日常运行 Source Graph 实例——健康检查、后台任务�
 translation:
   locale: zh-CN
   artifact_ref: 6faa0fa3-30db-4bd1-b53c-ade0e7d6e75f
-  source_digest: 9365dc03137725bd346a8e74c3eb4608b5ab4181892de42cad97934eee82ec3e
-  translated_at: 2026-11-09T02:46:51.575Z
+  source_digest: fa8fe8504f419c67ffe2a99d86b42f936f16059131937f55711b562db80c7f33
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # 运维：日常运维与排障
@@ -22,9 +22,12 @@ Source Graph 实例基本可以自行运转：后台 worker 会同步仓库、�
 | `GET /sourcegraph/healthz` | 存活检查——返回 `{"status":"alive"}`；适合用作平台健康检查 |
 | `GET /sourcegraph/readyz` | 就绪检查——仅当仓库目录可读时成功，否则返回 `503` |
 | `GET /sourcegraph/access-policy` | 是否开启了公开阅读和登录 |
+| `GET /robots.txt` | 只允许爬虫读取首页，不允许读取代码页、搜索结果、仓库页或 API；同域的门户应提供相同的规则 |
 | **Operations** 页面 | 服务状态；search、read 和 `read_many` 的请求数、平均与最长耗时及错误率；活跃任务；以及各实例的心跳 |
 
 设置中的 **Query errors** 页面保留最近 1,000 条失败查询及其请求详情；管理员可以查看或清空。每条记录对应一次请求。`read_many` 请求还会记录批量计数——总条目数、成功数、失败数和返回内容的条目数——因此部分失败的批次也能看出还读到了多少：空文件算作成功，返回了部分文件内容同时带有错误的条目算作失败但有内容。没有计数的旧记录显示为未知。
+
+文件读取使用常驻的 `git cat-file` 进程。设置 `SOURCEGRAPH_GIT_READER_POOL=off` 可在不重新构建的情况下改为每次读取运行一条 Git 命令；已安装的 Git 缺少所需的 `cat-file` 选项时，也不会使用这些进程。
 <!-- /context:section -->
 
 <!-- context:section id="jobs" -->
@@ -74,7 +77,7 @@ Source Graph 实例基本可以自行运转：后台 worker 会同步仓库、�
 | 匿名请求 | 每个客户端每分钟 1,200 次，总计每分钟 3,000 次 |
 | 使用个人 API Key 调用 MCP `prepare` | 每个 Key 每分钟 10 次，总计每分钟 60 次 |
 
-匿名客户端按其连接地址识别，不信任 forwarded-for 类请求头。因此在反向代理之后，所有匿名请求都来自代理的地址，共享同一个单客户端额度。触发限制时返回 `429 RATE_LIMITED`，并带有 `Retry-After: 60`。已登录会话、其他个人 Key 流量和服务令牌都不受限流约束，所以请为调用量大的自动化程序分配独立凭据，而不要依赖匿名访问。单请求的上限——分页大小、行数和字节数限制——仍对所有人生效；参见 [HTTP 与 MCP 接口](../../product/reference/source-graph/http-and-mcp.md)。
+匿名客户端按其连接地址识别。只有来自 `SOURCEGRAPH_TRUSTED_PROXIES` 所列代理的 `X-Forwarded-For` 才被信任；在其他反向代理之后，所有匿名请求都来自代理的地址，共享同一个单客户端额度。触发限制时返回 `429 RATE_LIMITED`，并带有 `Retry-After: 60`。已登录会话、其他个人 Key 流量和服务令牌都不受限流约束，所以请为调用量大的自动化程序分配独立凭据，而不要依赖匿名访问。单请求的上限——分页大小、行数和字节数限制——仍对所有人生效；参见 [HTTP 与 MCP 接口](../../product/reference/source-graph/http-and-mcp.md)。
 
 手动准备还会按仓库统一限速，无论由谁发起、通过哪个入口——网站、HTTP 或 MCP。与已排队或正在运行的任务完全相同（同一路径组、类型和版本）的请求会直接返回该任务，不增加负载。距该仓库上一次被接受的请求不足 30 秒的其他新手动请求，会返回 `429 RATE_LIMITED`，并把 `Retry-After` 设为剩余的秒数。一次为 Monorepo 所有路径组排队的请求只计一次，定时同步和建索引不受限速。
 <!-- /context:section -->
@@ -118,7 +121,8 @@ Source Graph 实例基本可以自行运转：后台 worker 会同步仓库、�
 
 | 错误码 | 状态码 | 含义 | 处理方式 |
 | --- | --- | --- | --- |
-| `INDEX_NOT_READY` | 409 | 提交符合条件，但尚未建索引 | 等待分支最新提交的索引，或对该提交执行 prepare |
+| `REVISION_NOT_SEARCHABLE` | 409 | 搜索无法作答：该提交没有索引，附近也没有覆盖它的已建索引提交，且其文件不在本实例上。仅仅没有索引的提交仍会用附近的索引或扫描其文件来搜索 | 搜索消息中列出的某个提交，或改用分支；或者对该提交执行 prepare |
+| `INDEX_NOT_READY` | 409 | 需要索引但尚未建好，例如要求整个提交就绪时 | 等待分支最新提交的索引，或对该提交执行 prepare |
 | `CONTENT_NOT_READY`、`SCOPE_NOT_READY` | 409 | Monorepo 的某个路径组在该提交上尚未准备或同步 | 为该路径组准备该提交 |
 | `REVISION_NOT_ELIGIBLE` | 404 | 该提交不在仓库保留的快照中：它从未被观察到或准备过，或者已被保留策略或容量限制释放 | 先把仓库和完整 SHA 一起核对；要使用某个特定提交，就对它的完整 SHA 执行 prepare。不要用其他提交代替 |
 | `REPOSITORY_NOT_FOUND` | 404 | 仓库未登记，或者是私有仓库且你的凭据看不到它 | 核对名称，或向其创建者、管理者或管理员申请访问权限 |

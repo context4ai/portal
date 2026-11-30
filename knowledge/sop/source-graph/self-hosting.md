@@ -4,7 +4,7 @@ description: Run your own Source Graph instance with Docker or from source,
   choose between one instance and sharded instances, pick a database, deploy on
   Fly.io and back up what cannot be rebuilt.
 type: Guide
-timestamp: 2026-11-09T00:57:46.373Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Ops: Self-Hosting Source Graph
 
@@ -108,7 +108,7 @@ flowchart TB
 | PostgreSQL | `postgres` | Shared state for sharded instances, or an existing managed database. Uses serializable transactions |
 | MongoDB | `mongodb` | Shared state on MongoDB. Sign-in admission needs transactions, so use a replica set or a managed cluster |
 
-Pass the connection in `DATABASE_URL`: a SQLite file path, a PostgreSQL DSN or a MongoDB URI. Changing the database does not migrate data, so start with an empty destination or run a separately reviewed export and import. An external database never replaces the instance's persistent volume, which still holds Git mirrors and indexes.
+Pass the connection in `DATABASE_URL`: a SQLite file path, a PostgreSQL DSN or a `mongodb://` or `mongodb+srv://` URI, whose path names the database (default `c4a`). Changing the database does not migrate data, so start with an empty destination or run a separately reviewed export and import. An external database never replaces the instance's persistent volume, which still holds Git mirrors and indexes.
 
 ### Application secrets
 
@@ -121,6 +121,7 @@ The database also stores the instance's application secrets, encrypted with AES-
 <!-- /context:section -->
 
 <!-- context:section id="fly" -->
+
 ## Example: Fly.io and the public demo
 
 The repository's `fly.toml` deploys one instance with a `sourcegraph_data` volume mounted at `/data` and a platform health check on the liveness endpoint. To deploy your own, create the App and a volume of at least 20 GB, then deploy once:
@@ -155,6 +156,9 @@ The MCP endpoint is `/sourcegraph/mcp` under every entrance. The demo serves fou
 Because `context4ai/portal` is this site's knowledge workspace, the demo serves the knowledge and the code it cites side by side: Agents can read both remotely, including through a plain MCP client as described in [Querying Through MCP in Your Agent](../querying-knowledge/querying-via-mcp.md). The demo repository's own pipeline deploys to Fly after a successful build of `main`.
 
 If you put Source Graph behind another site, proxy the whole prefix while preserving query strings, cookies and authorization, keep the configured external origin fixed, and do not cache sign-in, API or MCP responses.
+
+The Portal forwards each client's address as a single `X-Forwarded-For` hop, and the Source Graph App's `fly.toml` sets `SOURCEGRAPH_TRUSTED_PROXIES = 'fdaa::/16'` so the instance trusts it: anonymous rate limits and the query error log then see each client rather than the Portal. Source Graph answers `/robots.txt` and `/sourcegraph/robots.txt`, keeping crawlers to the landing pages; a portal on the same domain should serve the same rules at its own `/robots.txt`.
+
 <!-- /context:section -->
 
 <!-- context:section id="backup" -->

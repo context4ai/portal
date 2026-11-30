@@ -4,7 +4,7 @@ description: "How Context Source Graph works: one contract across the website,
   HTTP, MCP and CLI, how a self-hosted instance is put together from Git
   mirrors, a Zoekt index and its application database, and who can do what."
 type: Guide
-timestamp: 2026-11-09T00:57:46.373Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Architecture Overview
 
@@ -36,14 +36,14 @@ The website, HTTP, MCP and the CLI share these operations; `read_many` is availa
 | `availability` | Show a repository's retained versions and indexing status |
 | `refs` | Find a repository's branches and tags, with each one's commit, time, author and title and whether that commit is indexed |
 | `resolve` | Turn a branch, a tag or an eligible full SHA into the fixed commit to use next, without downloading code |
-| `search` | Search file contents at one commit, shaped like `rg` |
+| `search` | Search file contents at one commit, shaped like `rg`; a commit without its own index is still searched, and the result says how |
 | `read` | Read a line range of one file at one commit |
 | `read_many` | Read up to ten known ranges from one repository at one commit in a single MCP call |
 | `list` | List one directory at one commit |
 | `diff` | Compare two eligible commits |
-| `prepare` | Ask for a commit to be synchronized and indexed (authorized callers only) |
+| `prepare` | Ask for a commit to be synchronized and indexed, or only its contents downloaded (authorized callers; a reader may prepare the contents of a full SHA) |
 
-Operations that read code take a monitored branch or a full SHA; only `resolve` also accepts other branches and tags, so a caller working from one of those resolves it first and carries the returned SHA. The website lives under `/sourcegraph/`, the MCP endpoint at `/sourcegraph/mcp`, and the HTTP API under `/sourcegraph/v1/` and `/sourcegraph/api/`. The command-line client `sourcegraph-cli` calls the same HTTP routes. Exact routes, tool inputs and limits are in the [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md) and [CLI](../../product/reference/source-graph/cli.md) references.
+Operations that read code take a monitored branch or a full SHA; only `resolve` also accepts other branches and tags, so a caller working from one of those resolves it first and carries the returned SHA. The website lives under `/sourcegraph/`, the MCP endpoint at `/sourcegraph/mcp`, and the HTTP API under `/sourcegraph/v1/` and `/sourcegraph/api/`. For clients that update knowledge without a checkout, HTTP also offers metadata-only diffs, raw file reads one at a time or in batches, an availability check for a commit and paths, and recursive directory listings; `GET /sourcegraph/v1/capabilities` lists the operations a site supports. The command-line clients — `sourcegraph`, installed from npm, and the thin `sourcegraph-cli` — call the same HTTP routes. Exact routes, tool inputs and limits are in the [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md) and [CLI](../../product/reference/source-graph/cli.md) references.
 
 <!-- /context:section -->
 
@@ -65,7 +65,7 @@ Repositories can also ship WebAssembly plugins named `<name>.sourcegraph.wasm` t
 
 ## Who can do what
 
-Without any sign-in provider configured, an instance is an anonymous, read-only site: visitors can search and read public repositories, subject to per-minute rate limits. Adding Google or GitHub sign-in enables administration, and the first verified user becomes the administrator. Each repository is public or private: a private repository is visible only to its creator, its managers, administrators signed in on the website and the service token, and to everyone else it looks unregistered. Signed-in users can create personal API keys for scripts and Agents, which read as their owner, and a service token covers automation. Registering repositories, indexing older commits and other changes require an administrator or the service token, unless the site lets signed-in users register repositories: each such user then manages the repositories they register and can add other managers. [Ops: Sign-in and Permissions](../../sop/source-graph/authentication-and-access-control.md) lists the full matrix.
+Without any sign-in provider configured, an instance is an anonymous, read-only site: visitors can search and read public repositories, subject to per-minute rate limits. Adding Google or GitHub sign-in enables administration, and the first verified user becomes the administrator. Each repository is public or private: a private repository is visible only to its creator, its managers, administrators signed in on the website and the service token, and to everyone else it looks unregistered. Signed-in users can create personal API keys for scripts and Agents. A key acts as its owner — it reads the public repositories and the private ones its owner created or manages, and manages what its owner manages — and can be narrowed to repositories with given tags or to non-public ones. An Agent that has only MCP configured can give a command line next to it a temporary read-only key through the MCP tool `authorize_cli`, so the key never passes through the conversation. A service token covers automation. Registering repositories, indexing older commits and other changes require an administrator or the service token, unless the site lets signed-in users register repositories: each such user then manages the repositories they register and can add other managers. [Ops: Sign-in and Permissions](../../sop/source-graph/authentication-and-access-control.md) lists the full matrix.
 
 <!-- /context:section -->
 

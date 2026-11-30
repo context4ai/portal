@@ -4,7 +4,7 @@ description: How Source Graph searches are written — rg-style patterns, litera
   and case options, globs and paths — and how the website, HTTP, MCP and CLI
   spell the same request.
 type: Wiki
-timestamp: 2026-10-14T02:46:15.240Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Query Syntax
 
@@ -60,6 +60,7 @@ Globs follow `rg -g` and gitignore conventions:
 <!-- /context:section -->
 
 <!-- context:section id="results" -->
+
 ## Reading the results
 
 Each result names its `Repository` and `Commit`; read surrounding code at that same commit. Results are a bounded first page — up to 100 files and 1,000 matches with two context lines, reduced automatically if the response would exceed 2 MiB — so check the metadata before drawing conclusions:
@@ -68,9 +69,11 @@ Each result names its `Repository` and `Commit`; read surrounding code at that s
 | --- | --- |
 | `Partial` | The engine stopped early, for example at its 10,000-match cap or because shards were skipped |
 | `Truncated` | More files or matches existed than were returned |
+| `Hybrid`, `Unindexed` | The commit had no index of its own: the answer came from a nearby indexed commit plus the files changed since, or from a scan of the commit's files |
 | `Coverage` | What the index covers: index mode, registered paths and groups, text-only profile without symbols, and skipped unsupported paths |
 
 A search with no hits is not proof of absence outside that coverage or beyond the limits. Text files the index skipped, such as generated or very large files, can still be read directly at that commit within the read limits.
+
 <!-- /context:section -->
 
 <!-- context:section id="web" -->

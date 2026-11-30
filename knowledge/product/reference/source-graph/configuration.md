@@ -4,7 +4,7 @@ description: Every Source Graph setting in one place — environment variables,
   build-time deployment settings, code sources, runtime site settings,
   repository policies, plugin limits and the data directory layout.
 type: Wiki
-timestamp: 2026-11-09T02:42:52.164Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Configuration
 
@@ -35,7 +35,7 @@ Secrets — GitHub and custom Git tokens, OAuth client secrets, the service toke
 | `SOURCEGRAPH_ORIGIN` | `http://localhost:8080` | Public origin, used for sign-in callbacks and links |
 | `SOURCEGRAPH_DATA_ROOT` | `/data` | Data directory for Git mirrors, indexes and manifests; must be absolute |
 | `SOURCEGRAPH_DATABASE` | `sqlite` | `sqlite`, `postgres` or `mongodb` |
-| `DATABASE_URL` | `<data root>/sourcegraph.db` for SQLite | Database location or connection string |
+| `DATABASE_URL` | `<data root>/sourcegraph.db` for SQLite | Database location or connection string: an absolute SQLite path, a PostgreSQL DSN or a `mongodb://` / `mongodb+srv://` URI whose path names the database (default `c4a`) |
 | `SOURCEGRAPH_MIN_FREE_BYTES` | `1073741824` (1 GiB) | Free-space floor below which fetching and indexing stop with `INSUFFICIENT_STORAGE` |
 | `SOURCEGRAPH_API_TOKEN` | Generated if absent | Seeds the service credential on first start (at least 32 characters); after that the value saved in the database is used. A matching bearer token gets full HTTP API access, except site settings, which require a browser session. The CLI reads the same variable |
 | `SOURCEGRAPH_CREDENTIAL_KEY` | Unset | Base64 of 32 bytes, read once when upgrading an instance whose code tokens were encrypted with it; otherwise an existing `code-credentials.key` is imported, and a fresh database generates its own key. The key then lives in the database |
@@ -44,6 +44,8 @@ Secrets — GitHub and custom Git tokens, OAuth client secrets, the service toke
 | `SOURCEGRAPH_CONFIG_FILE` | Unset | Path of a JSON startup file that overrides code sources; see [Code sources](#code-sources) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Unset | Google sign-in, imported together into the database on first configuration |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Unset | GitHub sign-in, imported together into the database on first configuration |
+| `SOURCEGRAPH_GIT_READER_POOL` | On | `off` reads files with one Git command per read instead of long-lived `git cat-file` processes; the processes are also skipped when the installed Git lacks the needed `cat-file` options |
+| `SOURCEGRAPH_TRUSTED_PROXIES` | Unset | Comma-separated CIDR prefixes of proxies whose `X-Forwarded-For` is trusted as the client address, for example a portal on the same domain (`fdaa::/16` on Fly.io) |
 | `SOURCEGRAPH_SEED_DEMO` | Unset | `true` registers `context4ai/context` and `context4ai/sourcegraph` at startup if they are missing |
 
 The database is authoritative for these secrets: once a value is saved, changing its environment variable does not rotate it, and a replacement host needs only the database and non-secret configuration. Back up the whole database, secrets included. See [Self-Hosting](../../../sop/source-graph/self-hosting.md) for upgrades. With PostgreSQL or MongoDB, several instances can share one database while each keeps its own data directory.
@@ -51,6 +53,7 @@ The database is authoritative for these secrets: once a value is saved, changing
 <!-- /context:section -->
 
 <!-- context:section id="deployment" -->
+
 ## Deployment settings
 
 `config/deployment.json` is compiled into the binaries and describes what this deployment is, not how it is secured:
@@ -61,9 +64,12 @@ The database is authoritative for these secrets: once a value is saved, changing
 | `example_repo` | `context4ai/context` | Repository used in interface examples |
 | `public_url` | `https://context4ai.org/sourcegraph` | Public address shown in links and connection snippets |
 | `source_repository` | `https://github.com/context4ai/sourcegraph` | Source link shown in the interface |
+| `sites`, `default_site` | The public instance at `https://context4ai.org/sourcegraph` | The addresses offered to the CLI, the Skill and connection snippets, with their labels and notes |
+| `cli`, `skill`, `mcp_server_name`, `docs` | `@c4a/sourcegraph`, the `sourcegraph` Skill, `sourcegraph` | The CLI package, the Skill's name and install command, the MCP server name used in snippets, and documentation links |
 | `sso` | Google issuer and endpoints, empty client ID | Sign-in provider metadata, plus `registration_url`, the provider console where an operator creates the OAuth client; no secrets |
 
 A fork that deploys under its own name or address edits this file and rebuilds; sign-in client IDs and secrets still come from the environment.
+
 <!-- /context:section -->
 
 <!-- context:section id="code-sources" -->
@@ -97,7 +103,7 @@ Each instance offers exactly two code sources: GitHub, then a custom Git host su
 
 ## Site settings
 
-Administrators edit three sections on the **Settings** page or through `/api/admin/settings`. Each save carries the section's current revision; a stale revision is rejected so two administrators cannot silently overwrite each other.
+Administrators edit these sections on the **Settings** page or through `/api/admin/settings`. Each save carries the section's current revision; a stale revision is rejected so two administrators cannot silently overwrite each other.
 
 | Section | Field | Default | Meaning |
 | --- | --- | --- | --- |
@@ -110,6 +116,10 @@ Administrators edit three sections on the **Settings** page or through `/api/adm
 | | `registration_notice_zh`, `registration_notice_en` | A built-in notice | Text shown to people who cannot register |
 | | `allow_user_repositories` | `false` | Whether signed-in users can register repositories; each registrant becomes the repository's manager |
 | `code_source` | `name`, `host`, `username` | Empty, so the deployment values apply | The custom Git source; see [Code sources](#code-sources) |
+| `appearance` | `site_name` | Empty, which shows "Sourcegraph" | Site name in the page header |
+| `github_proxy` | `enabled`, `env` | Off | Proxy environment for the Git commands of GitHub repositories, for sites that cannot reach GitHub directly |
+| `storage` | `capacity_gib` | 10,000 | Capacity allocated to the service on its storage, shown on the operations page and used as the global write limit |
+| `reader_prepare` | `enabled`, `user_per_hour`, `user_active`, `repository_per_hour`, `repository_active`, `snapshots`, `retention_days` | On; 50 and 5; 10 and 10; 50; 7 | Whether readers who do not manage a repository may prepare a full SHA's contents, the new tasks per hour and the queued or running tasks per user and per repository, the reader-prepared versions each path group keeps, and the days one is kept after its last request |
 
 Requests to `/api/admin/settings` must use a browser session; requests carrying an `Authorization` header are refused. Global code tokens are saved separately on the same page. The **Storage** page separately moves where Git mirrors are kept; see [Operations](../../../sop/source-graph/operations.md).
 

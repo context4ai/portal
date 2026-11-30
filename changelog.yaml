@@ -1,4 +1,29 @@
 entries:
+  - version: 0.17.10
+    date: 2026-11-30T05:49:03.587Z
+    title: Source Graph remote reads, tokens and the npm CLI
+    changes:
+      - Search answers commits without their own index (nearby index plus
+        changed files, the branch's last indexed head, or a scan; Meta.Hybrid /
+        Meta.Unindexed), and contents-only preparation, also by readers, is
+        described in Pinned Search and Reads, Query Syntax, Operations and
+        Registering Repositories.
+      - HTTP and MCP add the remote-read routes (names-only diff, raw blob and
+        batches, scope availability, directories), prepare kind content,
+        authorize_cli with temporary read-only tokens and the updated toolsets;
+        Sign-in and Permissions states that keys act as their owner, with tag
+        scopes.
+      - The sourcegraph CLI from npm and the agent Skill are covered in CLI,
+        Connecting and What Is Source Graph; Configuration and Self-Hosting add
+        new settings, the Git reader pool, trusted proxies, the MongoDB database
+        name and robots.txt; registration checks that a repository can be
+        fetched.
+    triggers:
+      - kind: module
+        description: Source Graph source moved from e670b1c to 386f416
+    actor:
+      name: qiansc
+      kind: git
   - version: 0.17.9
     date: 2026-11-30T05:22:10.209Z
     title: Context 0.7.102 to 0.7.108
