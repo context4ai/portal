@@ -4,8 +4,8 @@ description: 把现有的 LLM Wiki、Skill 集合或类似知识库迁到 Contex
 translation:
   locale: zh-CN
   artifact_ref: f38982c1-617a-487a-b0bd-13a6a28d01cd
-  source_digest: 5f7b95a72868b2e7333c7ffa7bd56c23c285f817d35393e2e6eb3d5fa29e70dd
-  translated_at: 2026-11-25T03:52:09.880Z
+  source_digest: 867b7d5ce7db4620b757093c4f5706b708b5b1633970e57c3527d1e27574d547
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 迁移已有知识库
@@ -62,7 +62,7 @@ translation:
 
 对每个资料集，你还要决定是**持续跟进**上游（按固定版本登记，由例行更新跟上新版本），还是**一次性吸收**（把文件作为保留文件夹结构的文档来源接入，作者的判断整理成笔记，原资料归档后冻结这个来源）。
 
-知识包和导航互不依赖。知识包按路径或明确列出的清单挑选文章，所以不需要单独的顶层目录。只放在知识包里的内容，挂在知识地图的隐藏分组下：网站菜单里看不到，但知识包和 LLM Docs 里都有。参见[知识包](../outputs-and-sites/knowledge-packages.md)。
+知识包和导航互不依赖。知识包按路径或明确列出的清单挑选文章，所以不需要单独的顶层目录。只放在知识包里的内容，挂在知识地图的隐藏分组下（由 Agent 用 `context task adjust` 设置）：网站菜单里看不到，但知识包和 LLM Docs 里都有。参见[知识包](../outputs-and-sites/knowledge-packages.md)。
 
 留在原处的资料也可以接入：
 

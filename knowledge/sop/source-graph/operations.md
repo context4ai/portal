@@ -4,7 +4,7 @@ description: Run a Source Graph instance day to day — health checks, backgroun
   jobs, data retention, rate limits, disk and storage, repository maintenance,
   and what common errors mean.
 type: Guide
-timestamp: 2026-11-09T02:42:52.164Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Ops: Day-to-Day Operations
 
@@ -21,9 +21,12 @@ A Source Graph instance mostly runs itself: background workers synchronize repos
 | `GET /sourcegraph/healthz` | Liveness — returns `{"status":"alive"}`; suitable for platform health checks |
 | `GET /sourcegraph/readyz` | Readiness — succeeds only when the repository catalog can be read; `503` otherwise |
 | `GET /sourcegraph/access-policy` | Whether public reading and sign-in are enabled |
+| `GET /robots.txt` | Lets crawlers read the landing pages only, not code views, search results, repository pages or the APIs; a portal on the same domain should serve the same rules |
 | **Operations** page | Service status, request counts, mean and maximum time and error rate for search, read and `read_many`, active jobs, and per-instance heartbeats |
 
 The **Query errors** page in settings keeps the most recent 1,000 failed queries with their request details; administrators can inspect or clear it. One entry represents one request. A `read_many` request also records batch counters — total items, succeeded, failed and returned content items — so a partly failed batch shows how much was still read: an empty file counts as a success, and an item that returned part of a file together with an error counts as failed with content. Older entries without counters are shown as unknown.
+
+File reads use long-lived `git cat-file` processes. Set `SOURCEGRAPH_GIT_READER_POOL=off` to fall back to one Git command per read without rebuilding; the processes are also skipped when the installed Git lacks the needed `cat-file` options.
 
 <!-- /context:section -->
 
@@ -79,7 +82,7 @@ Two kinds of traffic are rate-limited in one-minute windows:
 | Anonymous requests | 1,200 per client and 3,000 in total per minute |
 | MCP `prepare` with a personal API key | 10 per key and 60 in total per minute |
 
-An anonymous client is identified by its connection address; forwarded-for headers are not trusted. Behind a reverse proxy every anonymous request therefore arrives from the proxy's address and shares one per-client allowance. When a limit is reached the response is `429 RATE_LIMITED` with `Retry-After: 60`. Signed-in sessions, other personal-key traffic and the service token are not rate-limited, so give heavy automated callers their own credential rather than relying on anonymous access. Per-request bounds — page sizes, line and byte limits — still apply to everyone; see [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md).
+An anonymous client is identified by its connection address. `X-Forwarded-For` is trusted only from proxies listed in `SOURCEGRAPH_TRUSTED_PROXIES`; behind any other reverse proxy every anonymous request arrives from the proxy's address and shares one per-client allowance. When a limit is reached the response is `429 RATE_LIMITED` with `Retry-After: 60`. Signed-in sessions, other personal-key traffic and the service token are not rate-limited, so give heavy automated callers their own credential rather than relying on anonymous access. Per-request bounds — page sizes, line and byte limits — still apply to everyone; see [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md).
 
 Manual preparation is also paced per repository, whoever asks and through whichever surface — the website, HTTP or MCP. A request identical to a queued or running job (same path group, kind and revision) simply returns that job and adds no load. Any other new manual request within 30 seconds of the repository's last accepted one returns `429 RATE_LIMITED` with `Retry-After` set to the remaining seconds. One request that queues every monorepo group counts once, and scheduled syncs and indexing are not paced.
 
@@ -129,7 +132,8 @@ Stop running jobs before maintenance; otherwise it returns `REPOSITORY_BUSY`. A 
 
 | Code | Status | What it means | What to do |
 | --- | --- | --- | --- |
-| `INDEX_NOT_READY` | 409 | The commit is eligible but not indexed | Wait for the head index, or prepare that commit |
+| `REVISION_NOT_SEARCHABLE` | 409 | Search could not answer: the commit has no index, no nearby indexed commit covers it and its files are not on this instance. A commit that is merely unindexed is still searched from a nearby index or by scanning its files | Search one of the commits the message lists, or a branch; or prepare the commit |
+| `INDEX_NOT_READY` | 409 | An index was required but is not built yet, for example when a whole commit must be ready | Wait for the head index, or prepare that commit |
 | `CONTENT_NOT_READY`, `SCOPE_NOT_READY` | 409 | A monorepo path group is not prepared or synchronized at that commit | Prepare the commit for that group |
 | `REVISION_NOT_ELIGIBLE` | 404 | The commit is not among the repository's retained snapshots: it was never observed or prepared, or retention or capacity released it | Check the repository and full SHA together; to use a specific commit, prepare its full SHA. Never substitute another commit |
 | `REPOSITORY_NOT_FOUND` | 404 | The repository is not registered, or it is private and your credential cannot see it | Check the name, or ask its creator, a manager or an administrator for access |

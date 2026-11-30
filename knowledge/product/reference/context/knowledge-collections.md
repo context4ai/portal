@@ -3,7 +3,7 @@ title: Knowledge Collections
 description: The collections approved knowledge is filed under, what each holds,
   and where each lands in a knowledge package.
 type: Wiki
-timestamp: 2026-10-12T17:02:32.263Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Knowledge Collections
 
@@ -50,6 +50,7 @@ A package can choose roots with `select.okfRoots` as well as collections; see [P
 <!-- /context:section -->
 
 <!-- context:section id="choose" -->
+
 ## Choosing a collection
 
 The Indexer proposes a collection from the reader's need, not from the source type: a document can become a runbook in `sop`, a decision record in `decision` or a standard in `standards`. Typical pairings:
@@ -64,7 +65,10 @@ The Indexer proposes a collection from the reader's need, not from the source ty
 | Learn from an incident | Impact, observations, causes and response |
 | Interpret a test | Method, scope and what the result establishes |
 
+Keep `standards` and `test` for short, binding rules. A package ships them under `rules/`, and some AI tools copy that folder into their own rule folders and load it in every session. Reference material such as configuration dictionaries, enum tables or a methodology belongs in `product` or `architecture`, or stays in `standards` and ships under `guides/` through the package's rules setting; see [Knowledge Packages](../../../sop/outputs-and-sites/knowledge-packages.md).
+
 You can move an approved article to another collection later with `context revise <target> --move-to <path>`, which keeps its identity.
+
 <!-- /context:section -->
 
 <!-- context:section id="reserved" -->

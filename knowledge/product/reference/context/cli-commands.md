@@ -3,14 +3,18 @@ title: CLI Commands
 description: Every command and subcommand of the context CLI, grouped by
   purpose, with what each does and its key options.
 type: Wiki
-timestamp: 2026-11-25T02:35:51.926Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # CLI Commands
 
 <!-- context:section id="goal" -->
+
 The `context` CLI holds the workflow state of a Context knowledge workspace. You rarely type these commands yourself: the Agent runs them, and most of them are returned by the current **Route** — the single next step that `context status` or a previous command hands back, often with an exact `--revision` to pass. Commands that drive the workflow print JSON with `--format json`, which is what the Agent reads.
 
+Commands that read repository sources — `status`, `verify`, `update`, `revise` and the root command — accept `--source-mode local|remote|auto` (default: `CONTEXT_SOURCE_MODE`, otherwise `local`) to read registered repositories from checkouts or through Source Graph; see [Updating Knowledge](../../../sop/updates-and-versions/updating-knowledge.md).
+
 Run `context <command> --help` for the full option list of any command. For the Skills that call these commands, see [Skills](./skills.md); for a short tour, see [Commands and Skills](../../getting-started/commands-and-skills.md).
+
 <!-- /context:section -->
 
 <!-- context:section id="setup" -->
@@ -60,7 +64,7 @@ Run `context <command> --help` for the full option list of any command. For the 
 | `context task recover` | Inspects or previews scoped recovery outside the normal Route; `--managed` keeps a managed session's mode |
 | `context task rollback` | Previews exact user-selected reversions and discarded drafts, and what happens to the open production stage: `discard-whole-task` deletes it with its unfinished tasks and working directory at cleanup, `keep` resumes it when only a page revision that interrupted it is rolled back; a requested partial delivery that the rollback cancels is listed. Never resets the repository |
 | `context task finish-rollback` | Finishes a rollback after close and all builds succeed, also when the workspace had an unfinished production stage |
-| `context update` | Checks acquired source changes against approved knowledge in confirmed scopes (`--input`, reading only what the checkouts already have), or, with `--pending` and no input file, processes registered repositories whose commit moved past the processed version, fetching that commit and the cited contents a partial clone lacks; pass exactly one of the two |
+| `context update` | Checks acquired source changes against approved knowledge in confirmed scopes (`--input`, reading only what the checkouts already have), or, with `--pending` and no input file, processes registered repositories whose commit moved past the processed version, fetching that commit and the cited contents a partial clone lacks; pass exactly one of the two. `--schema` prints the input schema; `--source-mode` chooses how repositories are read |
 | `context revise <target>` | Repairs one draft or approved page through the Indexer lifecycle (`--instruction`, `--regenerate`, `--timing after-batch\|priority`, `--move-to`) |
 
 <!-- /context:section -->
@@ -88,7 +92,7 @@ Run `context <command> --help` for the full option list of any command. For the 
 | Command | What it does | Key options |
 | --- | --- | --- |
 | `context close` | Closes approved knowledge: derives `structure.yaml` and runs final verification | `--format` |
-| `context verify` | Validates the workspace | `--compact`, `--view diagnostics`, `--page-size`, `--page-token` |
+| `context verify` | Validates the workspace | `--compact`, `--view diagnostics`, `--page-size`, `--page-token`, `--source-mode` |
 | `context build` | Builds the declared packages and sites | `--verbose` |
 | `context translate status` | Reports translation freshness per locale, including translations whose page no longer exists | |
 | `context translate prepare` | Writes a draft per pending article — its stale translation, or the approved source when missing — with a `source_diff` against the source it was last translated from, plus a submission file. When only translations of removed pages remain, it removes them and finishes the round | |
@@ -103,7 +107,7 @@ Run `context <command> --help` for the full option list of any command. For the 
 
 | Command | What it does | Key options |
 | --- | --- | --- |
-| `context version inspect` | Shows formal changes since the current version tag or a given ref; a version already on the remote default branch is reported as `merged_to`, and only an unmerged one is offered as `reusable_version` | `--base` |
+| `context version inspect` | Shows formal changes since the current version tag or a given ref; a version already on the remote default branch is reported as `merged_to`, and only an unmerged one is offered as `reusable_version`; a workspace SDK older than the CLI is reported as `version_alignment` | `--base` |
 | `context version record` | Records the workspace SemVer and changelog entry; refuses while drafts still await review | `--input` |
 | `context package site-url <package> <url>` | Records a deployed site root in the site maps, without network checks | |
 | `context package template accept [package]` | Explicitly accepts an unchanged generated starter template | |
@@ -117,7 +121,7 @@ Run `context <command> --help` for the full option list of any command. For the 
 | Command | What it does |
 | --- | --- |
 | `context source add repo\|file\|lark [date]` | Registers a repository, local file or Lark document module under a `YYYYMMDD` batch |
-| `context source add repo [date] --module <name>` | Registers or updates a repository module. `--local <path>` reads the remote and current commit from a checkout and may point at a monorepo package directory; `--remote <url>` and `--ref <sha>` pin it without a checkout; `--subpath <dir>` names a repository-relative package directory together with `--remote`/`--ref` or a `--local` repository root (a different directory than a `--local` package path is rejected) |
+| `context source add repo [date] --module <name>` | Registers or updates a repository module. `--local <path>` reads the remote and current commit from a checkout and may point at a monorepo package directory; `--remote <url>` and `--ref <sha>` pin it without a checkout; `--subpath <dir>` names a repository-relative package directory together with `--remote`/`--ref` or a `--local` repository root (a different directory than a `--local` package path is rejected). The commit is checked before it is registered; `--allow-unverified-ref` registers one Source Graph cannot confirm in a remote mode, with a warning |
 | `context source add file [date] --module <name>` | Registers or updates a file module. `--local <path>` names the directory or file (an existing source keeps its path when omitted); `--layout tree` keeps folders and the images and small files documents link to (default `flat`); `--document-ext <ext>` also captures that extension as citable text (repeatable, e.g. `.json`, `.yaml`); `--freeze` keeps the current snapshot and stops capturing, `--unfreeze` allows capturing again; `--origin-kind`, `--origin-id`, `--origin-version` and `--origin-url` record the versioned origin of installed content (built-in kind: `git`) — see [Published and Archived Collections](../../../sop/registering-sources/versioned-external-content.md) |
 | `context source add batch [date]` | Registers several modules under one batch from a YAML/JSON `--input`. Repo items accept `type`, `module`, `local`, `remote`, `ref` and `subpath`; an unsupported field is rejected with the list of fields that item type accepts |
 | `context source import` | Imports managed Markdown (notes, session summaries) or prefetched Lark content, singly or in a batch |
@@ -129,6 +133,7 @@ Run `context <command> --help` for the full option list of any command. For the 
 | `context source inspect [name]` | Shows repository module boundaries without extraction |
 | `context source ensure [name]` | Checks repository checkouts without cloning, checking out or resetting |
 | `context source recovery-plan [name]` | Plans recovery of missing repository checkouts without changing files |
+| `context source sourcegraph-auth` | Exchanges the one-time `--code` and `--host` returned by the Source Graph MCP tool `authorize_cli` for a temporary read-only token kept in the workspace; `--refused TEMPORARY_TOKEN_LIMIT` records that no more temporary tokens can be issued for now |
 | `context source restore` | Restores repository checkouts from explicit local or clone decisions, or one registered document's snapshot from Git history |
 | `context indexer catalog` | Lists bundled Skill names, descriptions and entries |
 | `context indexer report-benchmark` | Builds a forward-test report from an independently loaded oracle |

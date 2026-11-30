@@ -4,7 +4,7 @@ description: Add a repository, or selected packages of a monorepo, as a source
   pinned to one commit, and know what happens on another machine and when the
   code moves on.
 type: Guide
-timestamp: 2026-11-15T02:10:58.658Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Code Repositories
 
@@ -50,6 +50,7 @@ Choose the packages explicitly; filtering files later cannot select a package. D
 <!-- /context:section -->
 
 <!-- context:section id="package-scope" -->
+
 ## How a package is registered
 
 Each chosen package is registered by its directory inside the repository, so the Agent reads only that directory and every citation points into it. The Agent records that directory in one of three ways:
@@ -58,7 +59,10 @@ Each chosen package is registered by its directory inside the repository, so the
 - it points at the checkout's root and names the package directory relative to that root; or
 - it gives only the repository's remote and the commit to pin, together with the package directory, so a package can be registered before anyone has a checkout of it.
 
+Context checks the pinned commit before it writes the registration. Reading from a checkout, the checkout must have the commit; a commit only its origin has is fetched once, and one neither has, such as a mistyped SHA, is refused. When repositories are read through Source Graph ([Updating Knowledge](../updates-and-versions/updating-knowledge.md)), Source Graph must be able to read the commit, or a branch or tag of the remote must point at it — then the update prepares it later. Otherwise the registration is refused, also when Source Graph cannot be reached or still needs authorization. An older commit that no branch or tag points at can still be registered on request, with a warning.
+
 The directory is always relative to the repository root, and `.` means the whole repository. Context refuses a directory that lies outside the repository. When a local path already points inside a package, that path decides the scope: naming a different directory as well is rejected rather than silently choosing one of them. Several packages of one repository can share one checkout. The options behind each form are in the [CLI Commands](../../product/reference/context/cli-commands.md) reference.
+
 <!-- /context:section -->
 
 <!-- context:section id="parsers" -->

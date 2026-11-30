@@ -3,7 +3,7 @@ title: Revising a Page
 description: Correct one page, a draft still in review or an already approved
   page, while keeping its identity, URL and source citations.
 type: Guide
-timestamp: 2026-11-15T02:10:58.658Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Revising a Page
 
@@ -32,6 +32,7 @@ Once you approve a batch, new requests wait for the next round. The one exceptio
 ## What the Agent does
 
 - Reads the whole page first and keeps explanations that are still correct, including your earlier contributions.
+- When you ask for corrections only, adds nothing the instruction does not ask for.
 - For a wording-only change, works from the approved text alone; it does not read the source again.
 - For a changed fact, reads the relevant registered material. A new fact that exists only in your instruction is first saved as a [note](../registering-sources/notes.md), so the page can cite it.
 - Edits one section or the whole page. Sections it does not touch keep their text and their source citations.

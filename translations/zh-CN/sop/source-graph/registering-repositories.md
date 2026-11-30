@@ -4,8 +4,8 @@ description: 登记 GitHub 或自定义 Git 仓库并设置分支、保留窗口
 translation:
   locale: zh-CN
   artifact_ref: 56556e26-509e-4b66-a927-11c76940f7e9
-  source_digest: cadb5508a93abbb050dd9d6ca8e92e44cbebf59975ebbe90f733da0f56735d75
-  translated_at: 2026-11-09T01:07:08.071Z
+  source_digest: cf1f156f255dbbe977127a181e90231372b54e92dd2578a6b5007295b027d655
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # 登记和管理仓库
@@ -25,6 +25,8 @@ translation:
   "sync_interval_minutes": 180
 }
 ```
+
+在存储任何内容之前，服务会先检查仓库能否拉取：它用这次登记将使用的凭据——你自己的代码源令牌、站点全局令牌，以及代码源允许时的匿名访问——列出远端，最多等待 20 秒。检查失败时不会存储任何内容，并说明原因（例如 `GIT_AUTH_FAILED`，或可重试的 `ACCESS_CHECK_TIMEOUT`）；网站会保留你的输入，并提供打开代码源令牌设置和重新检查的入口。
 
 请求返回 `202 Accepted`，并将首次同步加入队列；仓库页面的任务标签页会显示进度。如果该名称已被登记，请求会返回 `409 REPOSITORY_EXISTS`，网站会显示是谁登记的，你可以请对方把你添加为管理者。
 
@@ -46,6 +48,8 @@ translation:
 | `policy.branches` | 要监控的确切分支名 |
 | `policy.default_branch` | 同时跟踪远程的默认分支，每次同步时重新发现 |
 | `policy.days` 或 `policy.count` | 普通快照的保留规则：自首次观察到之后的天数（1–365），或要保留的最近观察到的快照数量（1–4096），二者只能填一个。两者都省略时使用站点的仓库默认值（初始为 30 天） |
+| `tags` | 仓库标签，用于筛选仓库列表，也用于把个人 Token 收窄到带标签的仓库 |
+| `manual_updates` | 为 `true` 时登记的仓库不自动更新：没有定时同步；需要新内容时手动执行同步 |
 | `sync_interval_minutes` | 1、3、5、10、30、60、180、360、720 或 1440；新登记仓库默认 180 |
 | `git_timeout_minutes` | Git 拉取与对象补全超时：0 或省略表示继承站点默认值（初始为 15 分钟）；15、30、45 或 60 表示覆盖 |
 
@@ -124,7 +128,7 @@ translation:
 2. 尚未建索引的分支最新提交会被加入索引队列；连续失败三次的最新提交在下次变更之前不再重试。
 3. 扫描器每分钟检查一次，在同步间隔到期时将下一次同步加入队列。
 
-其他任何提交——较旧的快照、从未作为分支最新提交被同步过的提交、未被监控分支的最新提交或标签——都通过其 40 位完整 SHA 来准备：在仓库页面通过 **Create index** 操作，调用 `POST /sourcegraph/api/admin/v1/repo/prepare`，或由有权限的调用方使用 MCP `prepare` 工具。对于分支名或标签名，先用 `refs` 或 `resolve` 找到它的提交，详见 [HTTP 与 MCP 接口](../../product/reference/source-graph/http-and-mcp.md#query-routes)。尚未同步的 SHA 会直接从代码源拉取，不会加深历史；服务器必须允许拉取该 SHA，请求被拒绝时会直接失败，而不会改用其他提交。准备好的提交作为普通快照保留，而不是固定快照；见 [快照与存储](#snapshots-and-storage)。准备是异步的；请求被接受并不代表已就绪。手动请求按仓库限速，详见 [运维：日常运维与排障](operations.md#rate-limits)。
+其他任何提交——较旧的快照、从未作为分支最新提交被同步过的提交、未被监控分支的最新提交或标签——都通过其 40 位完整 SHA 来准备：在仓库页面通过 **Create index** 操作，调用 `POST /sourcegraph/api/admin/v1/repo/prepare`，或由有权限的调用方使用 MCP `prepare` 工具。如果只想让某个提交可读而不建索引，可以只准备它的内容（`kind: "content"`，或带 `content_only` 的 MCP `prepare`）；站点允许时，任何能看到该仓库的已登录读者都可以为一个完整 SHA 这样做，受每用户和每仓库的限额约束，之后搜索会扫描其文件。对于分支名或标签名，先用 `refs` 或 `resolve` 找到它的提交，详见 [HTTP 与 MCP 接口](../../product/reference/source-graph/http-and-mcp.md#query-routes)。尚未同步的 SHA 会直接从代码源拉取，不会加深历史；服务器必须允许拉取该 SHA，请求被拒绝时会直接失败，而不会改用其他提交。准备好的提交作为普通快照保留，而不是固定快照；见 [快照与存储](#snapshots-and-storage)。准备是异步的；请求被接受并不代表已就绪。手动请求按仓库限速，详见 [运维：日常运维与排障](operations.md#rate-limits)。
 
 修改仓库的分支或保留策略会取消其排队中和运行中的任务；修改后的保留策略在下一次成功的同步、准备或索引任务时生效，被固定的快照和分支最新提交仍然可用。修改路径组还会清除已观测到的最新提交和版本，并等待一次新的同步。禁用和删除都会保留数据；已删除且已禁用的仓库在一分钟后可以被永久清除。清理与维护见 [运维：日常运维与排障](operations.md)。
 

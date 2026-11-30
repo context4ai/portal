@@ -4,7 +4,7 @@ description: What a Context knowledge package contains, how to choose your
   outputs, what to tell the Agent, and what the build checks before you hand a
   package out.
 type: Guide
-timestamp: 2026-11-24T21:42:41.958Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Knowledge Packages
 
@@ -75,6 +75,28 @@ The package name already names the folder, so roots inside are flat: `wikis/`, `
 
 Pages in the package are written for consumers: they keep their reader-facing front matter, drop internal markers, and end with a readable Sources section generated from the page's citations — repository links with file and line ranges, document links with their captured attribution. Exact section-level evidence stays in the knowledge workspace.
 
+<!-- /context:section -->
+
+<!-- context:section id="rules" -->
+## Rules for Agent tools
+
+Pages in the `standards` and `test` collections ship under `rules/`. Some AI tools that install a package copy `rules/` into their own rule folders and load those files into every session, so keep rules short and binding. Reference material, such as configuration dictionaries, enum tables or a methodology, belongs in `product` or `architecture`, or ships under `guides/` instead.
+
+When a rule file or the whole `rules/` folder is larger than the package allows (16 KB per file and 64 KB in total by default), the build still succeeds and its summary carries a rules report that lists the files. The Agent reads those articles and proposes which are binding rules — kept short, with the ones every session needs marked to always apply — and which are reference material to ship under `guides/`. It changes the package declaration only after you agree, then rebuilds:
+
+```ts
+kbPackage({
+  name: "team-kb",
+  template: "src/package-templates/kb",
+  rules: {
+    exclude: ["standards/config-keys.md", "standards/metrics/**"], // shipped under guides/standards/
+    alwaysApply: ["standards/red-lines.md"],                     // marked alwaysApply: true
+    limits: { fileKb: 16, totalKb: 64 },                          // the defaults
+  },
+})
+```
+
+Paths are knowledge paths with `*` and `**` globs. Raise the limits when larger rules are intended; the build never moves, drops or blocks a rule because of its size. A workspace SDK older than the CLI ignores this setting, and the report then asks to upgrade the SDK first. The fields are listed in [Project API](../../product/reference/context/project-api.md).
 <!-- /context:section -->
 
 <!-- context:section id="query" -->

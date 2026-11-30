@@ -1,5 +1,5 @@
 schema_version: context.approved-structure.v1
-input_hash: sha256:d77ee24a0d2eadf541402629c1e8e3b59b555e8b139c58f447b0495a9f6eef7c
+input_hash: sha256:cf7a07bb0c2efcf49bc511de16ab98f38b03e0ff60bdb1e27cf3c134148eb940
 articles:
   - article_id: a09e1db9-5ce1-4429-9d40-c4c8a6903c0a
     path: architecture/agent-graph/agent-graph-in-context.md
@@ -67,7 +67,7 @@ articles:
               path: packages/context-cli/context-workflow/provider.yaml
               start_line: 2
               end_line: 13
-            content_digest: sha256:816ae9b7df17138d13d41a8d742589bdcaaa13ee2ad97d1be4a0f785a82aad75
+            content_digest: sha256:36e474fa9071df454ff123e998244966447f7eea60eddd8fe2e2fb3334a10e36
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/graphs/workspace.yaml
@@ -980,8 +980,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 415
-              end_line: 428
+              start_line: 451
+              end_line: 464
             content_digest: sha256:4310dd554032f102d4f617c84f38d75d9934b1ebb9382fc8bd43ada6af71539a
       - id: custom
         references:
@@ -1274,8 +1274,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
-              start_line: 208
-              end_line: 219
+              start_line: 213
+              end_line: 224
             content_digest: sha256:b3eb9b265008503492f4b8400d19602f00669f1d3bd436864a84fe18cf061dc1
       - id: verify
         references:
@@ -1294,14 +1294,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 208
-              end_line: 208
+              start_line: 260
+              end_line: 260
             content_digest: sha256:9cc2f185aa6473b27edcb9ffb90ef562e859450ad8b205e6ba792caa39262461
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 188
-              end_line: 188
+              start_line: 240
+              end_line: 240
             content_digest: sha256:bcb4a028e4b59d3034be46e67a787babf6778f0793acfe031bddf9f8f73bcc5a
       - id: index-first
         references:
@@ -1395,8 +1395,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/project-api.md
-              start_line: 205
-              end_line: 216
+              start_line: 215
+              end_line: 226
             content_digest: sha256:4c75d514ed8b337d4d520f938e921e72d498d234d33b7a828b6d5c09d8d69968
           - source_ref: repo:20261012/context
             locator:
@@ -1460,40 +1460,40 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 46
-              end_line: 53
+              start_line: 52
+              end_line: 59
             content_digest: sha256:8e2d2bcee5ad9b258977dca78df867417dc806fac2a3b3767236378922b2973d
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 55
-              end_line: 67
+              start_line: 69
+              end_line: 81
             content_digest: sha256:b0f4da7ac415545cdc5adc678ee08771cf5d9f4b235d16b49360a989034787df
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 55
-              end_line: 66
+              start_line: 69
+              end_line: 80
             content_digest: sha256:5b5039c93f1e48606b786b587120af34094389e10e76695357c3efb93ce6d601
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 74
-              end_line: 75
+              start_line: 126
+              end_line: 127
             content_digest: sha256:350cb0254077101772eee377c18b90643f246cfd184037d8939a6ce79d7af879
       - id: baseline
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 69
-              end_line: 81
+              start_line: 89
+              end_line: 101
             content_digest: sha256:a41e6861ed8924c51637d392dd9de35471e606ae46f5163637174512af8b541e
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 171
-              end_line: 174
+              start_line: 223
+              end_line: 226
             content_digest: sha256:871aba6717d501f968bd068f3f6f95e79c4f1cc295020567276cd5e39b0431cf
           - source_ref: repo:20261012/context
             locator:
@@ -1644,14 +1644,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/project-api.md
-              start_line: 225
-              end_line: 230
+              start_line: 235
+              end_line: 240
             content_digest: sha256:6bcf82780919f3d9562b6f88e03890f34ffcc5ff471432fa25609091e72ddba0
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 78
-              end_line: 81
+              start_line: 98
+              end_line: 101
             content_digest: sha256:107db95d87dc2f40e8d7b24586eb57c6eb52efd39e060777dbb152ab8fe9aeec
       - id: workspace-version
         references:
@@ -1705,9 +1705,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/plugins.go
-              start_line: 70
-              end_line: 116
-            content_digest: sha256:30ba66c7e1a5eadb245e580ad6b86b746843fc764c7eb1c09e0dd08e02dbc650
+              start_line: 75
+              end_line: 123
+            content_digest: sha256:1c042b9333b091bc02e38e8eec7477521d6f709d24471e54f7bbad59adf3b564
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-evidence-wasm/src/lib.rs
@@ -1762,6 +1762,20 @@ articles:
               start_line: 302
               end_line: 321
             content_digest: sha256:bb5ec7e92b7ae299659c40abb3de4e9d1b342f9acdf26b77279258aca38df933
+      - id: maintenance
+        references:
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/knowledge-updates.md
+              start_line: 522
+              end_line: 534
+            content_digest: sha256:2ded232802f9323bc9492cfe01ac6df5c0de1dbc39dc39ee66485727558743c4
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/knowledge-updates.md
+              start_line: 558
+              end_line: 567
+            content_digest: sha256:6435da9ae8c0a3468094d6184a483ca87c78b45ae85ead892bd538aa14532811
       - id: next
         references:
           - source_ref: repo:20261012/context
@@ -1786,14 +1800,14 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 116
-              end_line: 120
+              start_line: 129
+              end_line: 133
             content_digest: sha256:edc02b8fdccaa00e0cffd127e710d96943fbdbdd2f2bedb84b7f959d2ac00026
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/repo-service/main.go
-              start_line: 142
-              end_line: 155
+              start_line: 146
+              end_line: 159
             content_digest: sha256:20a22b2af12035f3f81f0cc3ad0b684103ffbc9bf5ccd24d8492af6b3dc5b5ce
       - id: surfaces
         references:
@@ -1818,28 +1832,40 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/server.go
-              start_line: 45
-              end_line: 70
-            content_digest: sha256:e53f9ff3bb1985cd526e451b3bf42627696066d4a45f3792d2be565371a35599
+              start_line: 116
+              end_line: 141
+            content_digest: sha256:e1442e562f59d66e931144da610262fdfbe324cc65f9bbddbefed3a7d064b7b2
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 319
-              end_line: 319
-            content_digest: sha256:002a938e6ad085ec0b54b4e7e1b42c48c4192c3cd1258888816a87a88497a59e
+              start_line: 536
+              end_line: 536
+            content_digest: sha256:7778d2eaf1a2d742922c0f1b2a20629b84179511fa486e0a36ec8987531abee8
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 64
+              end_line: 85
+            content_digest: sha256:bd76f928ae92cea1eba51bea21e12f2ed4d6859bff6390cbe3c86acc6ab78376
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 168
+              end_line: 178
+            content_digest: sha256:7a0f214ee114045e77fac08726ccce329eca410d4209103a6c9ef11a5d2c773d
       - id: components
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/repo-service/main.go
-              start_line: 68
-              end_line: 157
-            content_digest: sha256:f43873ed37608b59649259fd114cc7e3a7a3aa4c43de3a9910586dfc87e52c3a
+              start_line: 69
+              end_line: 161
+            content_digest: sha256:459772bd2432e76ed44c76305e6514dbc5e15ce63dcfc58b1023ad86bac77bc0
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/worker.go
-              start_line: 25
-              end_line: 58
+              start_line: 27
+              end_line: 60
             content_digest: sha256:7a53c396482c367e6343375e46f50416c9b50f2ebdabc7106905505ab4580c8b
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -1850,8 +1876,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 444
-              end_line: 490
+              start_line: 455
+              end_line: 501
             content_digest: sha256:afbfacc675c6b73e495174cc31d7f55cf3fd01c15b820baf0b05b4ed7dc3ec04
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -1864,14 +1890,14 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 185
-              end_line: 245
-            content_digest: sha256:d22ec2c2a582482a43acf4f9f277284734f3b6aac91590e898f28fdf18ba8685
+              start_line: 314
+              end_line: 435
+            content_digest: sha256:03ed6a7cbeb485b5d6c0fce87e97d49d81c54e1602f7034f394c333f6c989e62
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -1879,14 +1905,26 @@ articles:
               start_line: 1
               end_line: 5
             content_digest: sha256:fb2a130befb61f7ecc973cc16e43cc52d8c7677cf616103b94dc275fbd713d24
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 143
+              end_line: 160
+            content_digest: sha256:0fce6a28f29518e903637d27045cdb724108878b38127b29f68d505b0fb2406b
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/sso/api_key_auth.go
+              start_line: 13
+              end_line: 19
+            content_digest: sha256:5096ab5a7e221160bc8e497e19a71510c0fbcfe81610a9b43f90feee5044b42c
       - id: next
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 42
-              end_line: 64
-            content_digest: sha256:ad7ac7a6035578dc1c41118deeb6fb11165e26269a8cca894e380137b131f594
+              start_line: 45
+              end_line: 77
+            content_digest: sha256:4a50c122ee504eec2adae44925472e88e2e00ab4e5e9b8d6c0028eeeac6d4031
   - article_id: c1591da5-5eaf-4cf9-86dc-976fc5b2bc40
     path: architecture/source-graph/pinned-search-and-reads.md
     collection: architecture
@@ -1897,23 +1935,23 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 120
-              end_line: 168
-            content_digest: sha256:adadb427d713f5ae69dc29387da3c12be1ebdb76779cb47d062956410adc58d5
+              start_line: 155
+              end_line: 221
+            content_digest: sha256:8453266cdd5f44a5a7c3358350e25cd83c155efb4842e947feb11f4948281f94
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_read.go
-              start_line: 32
-              end_line: 62
-            content_digest: sha256:59d9f2fbc937e5e046493d0332d79973d9a3c56252b3bc18013a6e8158a936a9
+              start_line: 33
+              end_line: 80
+            content_digest: sha256:49051edfc51f10aacd89d84f811d3931974855c1eeca7dd0378bcf560363b871
       - id: resolve
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/service.go
-              start_line: 316
-              end_line: 378
-            content_digest: sha256:147a37e8c52eff7921d9f76c67e1b346a2a30d2cb533f59b8a174f94f959a557
+              start_line: 588
+              end_line: 656
+            content_digest: sha256:97f332219ef682d4feac245337945f24debc5d874179992823ca64590725bf8e
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -1923,15 +1961,15 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 140
-              end_line: 146
+              start_line: 184
+              end_line: 190
             content_digest: sha256:6126481bb07c54e0bf19735f8c58c3c0de56d399a399da668a45a88ab9c6b9f7
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 746
-              end_line: 876
-            content_digest: sha256:8024af3f97df5123474e9b2c176b65dadd67344082ed394e35c958f4f7fd0f40
+              start_line: 757
+              end_line: 892
+            content_digest: sha256:40d345a5f592f6360132668cbc734e7f089764bd09b8d0272ec51ed425357979
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/gitstore/refs.go
@@ -1943,15 +1981,15 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/gitstore/fetch.go
-              start_line: 135
-              end_line: 153
+              start_line: 123
+              end_line: 141
             content_digest: sha256:14b40bd5b4279631292b973723d952a1e969a884130e7c15dda34f12ae7f361d
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/schedule.go
-              start_line: 155
-              end_line: 230
-            content_digest: sha256:7c62fd156c0a792cdb777b66d6938f5f2ea05b44299ff5e936c59e909010be12
+              start_line: 209
+              end_line: 260
+            content_digest: sha256:fed37e3b7ca4131c0313fb2164f11f12f53fed5a484fdcf65648d2409e49a90d
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/snapshots.md
@@ -1961,35 +1999,47 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 18
-              end_line: 43
-            content_digest: sha256:0c52f05c7328c2d0897c45ec75dd95f9012fa7e0697dedf2b3829ad9407e9586
+              start_line: 20
+              end_line: 45
+            content_digest: sha256:204663496402a6e369f82ef6000ca3e47f842749ef358d76a315a3c8b190d0c9
           - source_ref: repo:20261012/sourcegraph
             locator:
-              path: internal/service/prepare_revision.go
-              start_line: 136
-              end_line: 160
-            content_digest: sha256:95e64800b07be0da53081a81837a75ac39dcb0bcb7fa7f6268d6189831999a4d
+              path: docs/interfaces.md
+              start_line: 177
+              end_line: 178
+            content_digest: sha256:5e4f034acc7b7c15f30622626d5ac0243b47b390f30ba800a5af0fc9c6417fcd
       - id: search
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 120
-              end_line: 168
-            content_digest: sha256:adadb427d713f5ae69dc29387da3c12be1ebdb76779cb47d062956410adc58d5
+              start_line: 155
+              end_line: 221
+            content_digest: sha256:8453266cdd5f44a5a7c3358350e25cd83c155efb4842e947feb11f4948281f94
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/zoektclient/client.go
-              start_line: 105
-              end_line: 190
-            content_digest: sha256:ad8e7083cbc8943d37a191f96a7c54628f854c46bacd4607ce03379ea25eb43a
+              start_line: 129
+              end_line: 270
+            content_digest: sha256:fe5f67cc9fdc3ad884de9ac20ddd5e640d3fa0c46c354217772095e0098d50cf
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 215
-              end_line: 260
-            content_digest: sha256:45a928c027985f55dcc558e30418d6d19f94e09cb1d9ee51c88bb419bb020d34
+              start_line: 336
+              end_line: 384
+            content_digest: sha256:df0dda6204c5a943607421f8203ec94d850f75e149b872e8a42169f5e9cdd302
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/service/scoped_search.go
+              start_line: 184
+              end_line: 231
+            content_digest: sha256:9ebe616e0b8e69afc6bd37cbf840b77138eed6aa9d427fec43dd51346a529130
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: README.md
+              start_line: 26
+              end_line: 26
+            content_digest: sha256:5d8e5eb854a578d86aa972a7c500be64ad59ff583b4825e52577097aaa116d87
       - id: read
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -2001,28 +2051,28 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/server.go
-              start_line: 71
-              end_line: 82
+              start_line: 142
+              end_line: 153
             content_digest: sha256:6278141db2b1bc565f682a5afe49fba2ba6f5be8d662aea3ed6050325ef32dab
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/read_many.go
-              start_line: 16
-              end_line: 21
+              start_line: 18
+              end_line: 23
             content_digest: sha256:0b76aad8ce5d5b6525b5aa09d9ffc84eb13b68c0802ac8783ab737ee2e3a6cf6
       - id: speed
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 27
-              end_line: 40
+              start_line: 30
+              end_line: 43
             content_digest: sha256:e88d9cfab2dde77dd8c2573bf5c0f865f915c8ab52cd573f0cf6e89c6086f865
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 81
-              end_line: 92
+              start_line: 94
+              end_line: 105
             content_digest: sha256:2cef9d386679fa728970114b916cfffc91e47d55e4f99d91bb92975588f6c30d
   - article_id: c159a1f9-e117-446a-92b5-b8a5a46703f9
     path: faq/context-faq.md
@@ -2151,8 +2201,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 469
-              end_line: 473
+              start_line: 505
+              end_line: 509
             content_digest: sha256:8c01ab7b4cb0dc9f858d8e6a7b7a562d7a442f3bbd929870e425a03d6b6279a1
       - id: automatic
         references:
@@ -2393,8 +2443,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 58
-              end_line: 59
+              start_line: 110
+              end_line: 111
             content_digest: sha256:384b60d9d404c8468d316d0567b5111f7ba57a28e36a5069e328d8bfdf5a45c4
       - id: verify
         references:
@@ -2413,8 +2463,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 166
-              end_line: 166
+              start_line: 218
+              end_line: 218
             content_digest: sha256:fa10904e550d9e3c7cc91d5c17dfca9abf85a63ed471333b093e18435b40dca3
           - source_ref: repo:20261012/context
             locator:
@@ -2425,8 +2475,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 157
-              end_line: 176
+              start_line: 159
+              end_line: 178
             content_digest: sha256:2bfdec756d9d3fbccaeeb1bdc88fca2ac031c597952fdb85e5f5be5edc5ca4ec
       - id: versions
         references:
@@ -2446,14 +2496,14 @@ articles:
             locator:
               path: plugins/context/skills/context/references/version-alignment.md
               start_line: 34
-              end_line: 52
-            content_digest: sha256:f6e8626347717f6416d0df4d9fbf0e2b76850366aead0a8b762cb3274d430159
+              end_line: 57
+            content_digest: sha256:99c559cb2f0b9de0c0e124b887faa03163796010f90dd73d78f8e99acfc500f8
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 143
-              end_line: 148
-            content_digest: sha256:452835cd42f1fa6c2bfbe41a6e9f1d595ca696c8d2eb9f09587140434076d659
+              start_line: 145
+              end_line: 150
+            content_digest: sha256:3a10a7211fa6a829a1af978d8a984a53a81eebf136ba10d5e9e00da0c0d8c23f
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/version-alignment.md
@@ -2470,8 +2520,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/workspaceGuidanceTemplates.ts
-              start_line: 104
-              end_line: 108
+              start_line: 105
+              end_line: 109
             content_digest: sha256:902cca983538afb18ba8375cfa1b9846bd8af253aa20366ae2cd8f7d1ee9fc99
           - source_ref: repo:20261012/context
             locator:
@@ -2496,8 +2546,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/workspaceGuidanceTemplates.ts
-              start_line: 119
-              end_line: 131
+              start_line: 120
+              end_line: 132
             content_digest: sha256:522d54e7b4df23eb466eef33c461b9ffe9538b661556534243cbda5e3da1ac6f
           - source_ref: repo:20261012/context
             locator:
@@ -2516,8 +2566,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/project-api.md
-              start_line: 218
-              end_line: 223
+              start_line: 228
+              end_line: 233
             content_digest: sha256:d58b3367e676558d44f40d58b0db40e1b144792f9ef2aff4192ac8f8857c871a
           - source_ref: repo:20261012/context
             locator:
@@ -2530,8 +2580,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 552
-              end_line: 557
+              start_line: 588
+              end_line: 593
             content_digest: sha256:8cac28f28d1088ed7d6f359ff867fc344c686b1be2960af2c76522131c8747c4
           - source_ref: repo:20261012/context
             locator:
@@ -2562,16 +2612,16 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/workspaceGuidanceTemplates.ts
-              start_line: 125
-              end_line: 126
+              start_line: 126
+              end_line: 127
             content_digest: sha256:99a93f14773eea500788d472a6c0bb49bd523f3e3392de51630eb858c2eee4f7
       - id: runtime
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/workspaceGuidanceTemplates.ts
-              start_line: 128
-              end_line: 130
+              start_line: 129
+              end_line: 131
             content_digest: sha256:a609fddd17a5d5f484792b58579a34462b92a4df1b6a434f30dc1c671ad96a43
           - source_ref: repo:20261012/context
             locator:
@@ -2588,22 +2638,22 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 87
-              end_line: 87
+              start_line: 139
+              end_line: 139
             content_digest: sha256:c1f92c9a890eb31f9271376890d0eb340af760a6e16f36e9e7cb474c10b4b953
       - id: rules
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/workspaceGuidanceTemplates.ts
-              start_line: 132
-              end_line: 132
+              start_line: 133
+              end_line: 133
             content_digest: sha256:897201f830c494e3926908ec2a9fe3bb24e8efdf7fac382405a470e474bf182c
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/workspaceGuidanceTemplates.ts
-              start_line: 154
-              end_line: 158
+              start_line: 156
+              end_line: 160
             content_digest: sha256:b3a21105b6aecfabe4634c10116fe1acdc0d5f13a6cf73fcac0b1557a8e8bed8
           - source_ref: repo:20261012/context
             locator:
@@ -2614,8 +2664,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 184
-              end_line: 192
+              start_line: 186
+              end_line: 194
             content_digest: sha256:5cdb8aa6793597d591ea5fcc2f338a31e303bf3e9d000cf4186d2e77e7b1cf52
   - article_id: a5f433c5-3840-4ddf-8306-59b6a59e4dac
     path: product/getting-started/quick-start.md
@@ -3033,8 +3083,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 293
-              end_line: 298
+              start_line: 345
+              end_line: 350
             content_digest: sha256:b0faa43e1761e8231ddc6d73f22e3d92f1f43f52809ce9b1cb16bb8b28ba7bbb
           - source_ref: repo:20261012/context
             locator:
@@ -3046,111 +3096,155 @@ articles:
             locator:
               path: plugins/context/skills/context/references/version-alignment.md
               start_line: 34
-              end_line: 49
-            content_digest: sha256:7d95452e528e31e869def5bce0e2c619cae0630585109ebae48035a521b3edb0
-      - id: context-0801
+              end_line: 57
+            content_digest: sha256:99c559cb2f0b9de0c0e124b887faa03163796010f90dd73d78f8e99acfc500f8
+      - id: context-0808
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
               start_line: 5
-              end_line: 12
+              end_line: 10
+            content_digest: sha256:60d4af5555f89135f6f4e4879d221083faa25dc4f0273891ae1ab125f31cefe0
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 12
+              end_line: 19
+            content_digest: sha256:b93e1091f5f999e450a5985471379ce3631788aeee80aa672d2f35213d7f9c08
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 21
+              end_line: 30
+            content_digest: sha256:aa661d2ede3af804427948906af01c6e4d28a8b3d571787ab48c61a162554f58
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 32
+              end_line: 37
+            content_digest: sha256:bfc0796667ec7927ddae1390ed0bfa4e6ab232ee8ebe5c1bce91a58a5155ae84
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 39
+              end_line: 42
+            content_digest: sha256:871f55e7b27fa26e6188b90e46d2fbd08b1187f6bd0b0120299aa2082d5470d4
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 44
+              end_line: 49
+            content_digest: sha256:0a3c1447479c32aa038047c4ba173304eae165ff61d531dfa6b8c03a03900bb5
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 51
+              end_line: 55
+            content_digest: sha256:f0e1f837cd0f78261edae85d155369d71756cea5da1dae72c363716620ac3d94
+      - id: context-0801
+        references:
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 57
+              end_line: 64
             content_digest: sha256:8b04425511f42d6852d8efddd4c95c452bddfebb6f2ae348f4821fcb2312e972
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 14
-              end_line: 16
+              start_line: 66
+              end_line: 68
             content_digest: sha256:092fbe64028908227e0c2aad2a37fb207950a1f2041574ed6c9a7fc1eda9a1b4
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 5
-              end_line: 6
+              start_line: 57
+              end_line: 58
             content_digest: sha256:bc2f7905bec92922c7e226e312c3999a8b16e9cc4729968c62ba69e28fa9f11c
       - id: context-0799
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 35
-              end_line: 37
+              start_line: 87
+              end_line: 89
             content_digest: sha256:bf9bff270cd768fd35b944bdca1f339950065adf0f339e725f2bce6087544954
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 39
-              end_line: 46
+              start_line: 91
+              end_line: 98
             content_digest: sha256:8df520b84e707ec02b295197948e6f4452c4340c04175f38d8e7de96c33b95c7
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 48
-              end_line: 53
+              start_line: 100
+              end_line: 105
             content_digest: sha256:002f9392b32865e052efdbaa5f5d6fcc539a58d0587646fc385b9a25d763a1a3
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 55
-              end_line: 69
+              start_line: 107
+              end_line: 121
             content_digest: sha256:611b00b88d90beef4e1408ec942d48edcd6d29123ba9c08a92eecc9b7f77b196
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 71
-              end_line: 83
+              start_line: 123
+              end_line: 135
             content_digest: sha256:66daf01ab4eb3d2e16e09b96bb0a94ff17db3bae6b3b7d75b94ab589e0207e23
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 85
-              end_line: 95
+              start_line: 137
+              end_line: 147
             content_digest: sha256:d9e079b23492ff01cad8cc199419be69094d40423e1db540aebf7d52cd55112c
       - id: context-0793
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 97
-              end_line: 104
+              start_line: 149
+              end_line: 156
             content_digest: sha256:40fb423a32bf97aa4c58f112cad2b13805e10b785029d7c1e1bf1f865f4a565c
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 106
-              end_line: 116
+              start_line: 158
+              end_line: 168
             content_digest: sha256:2fcc16ee1e26ea61f643dfb387f8b6fb52fb6a3d62b9ba2c7bd9f3b4c14968fd
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 118
-              end_line: 129
+              start_line: 170
+              end_line: 181
             content_digest: sha256:3137cf48ea744b6f19c2695a06f73f89adf08608d0917ca966374fcf656c532e
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 131
-              end_line: 143
+              start_line: 183
+              end_line: 195
             content_digest: sha256:9ae9dab5285da669a2e530b521025c312e4246d8a6825176f690455e6aef911c
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 145
-              end_line: 164
+              start_line: 197
+              end_line: 216
             content_digest: sha256:e11e808c049c0e58ff3a0e4fdfddee548d940edd681af1d3de5e8afa7df52605
       - id: context-0782
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 166
-              end_line: 173
+              start_line: 218
+              end_line: 225
             content_digest: sha256:05334380ddaf2b79bfbe888b71794bc5b53320c164f6781c0f36f118c06dcb06
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/repoSources.ts
-              start_line: 93
-              end_line: 128
+              start_line: 105
+              end_line: 140
             content_digest: sha256:ebf82950cfe74a403f7f3796e0e1972227ad1401d93bd9d9f829c9845cae2e11
           - source_ref: repo:20261012/context
             locator:
@@ -3163,102 +3257,102 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 175
-              end_line: 190
+              start_line: 227
+              end_line: 242
             content_digest: sha256:937bbd480f37b5ba99b3be6e66511ac0d1b1ca322a49f0e314e08a6c31ab86fe
       - id: context-0771
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 192
-              end_line: 208
+              start_line: 244
+              end_line: 260
             content_digest: sha256:a4aa0a8347ffbd18b7bdbeea86028a205f818aa116d9dfd7b9ed5c3b376d2933
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 210
-              end_line: 218
+              start_line: 262
+              end_line: 270
             content_digest: sha256:0db01772d7d013b20e86ae4effd611ab0f0d790f7daf640fae7721c32ef0d14a
       - id: context-0767
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 220
-              end_line: 223
+              start_line: 272
+              end_line: 275
             content_digest: sha256:eee19e5449ae71afb47829584de95d5553a0bdab35b06e2e80e266acca1784f4
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 225
-              end_line: 227
+              start_line: 277
+              end_line: 279
             content_digest: sha256:0a915a4edff60d2c4e6420d75470e146393c7df15947f77ce175d4d99aa48dbc
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 229
-              end_line: 232
+              start_line: 281
+              end_line: 284
             content_digest: sha256:62c1006230c9033f1744fc16dad097c017d22ce5c650a3c4b9383caea47b1200
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 234
-              end_line: 237
+              start_line: 286
+              end_line: 289
             content_digest: sha256:db8291ad87aaf102982f0d4138fe235b0a704bd1525d13846d47ce09b6d46617
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 239
-              end_line: 243
+              start_line: 291
+              end_line: 295
             content_digest: sha256:3d80274b5c15bd1c4166bf7d12b780e68f062d2b4b8681bc9a3c43115a31e71a
       - id: context-0762
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 245
-              end_line: 248
+              start_line: 297
+              end_line: 300
             content_digest: sha256:8459511ed4dc91a2bad2ffacf1df0ea5e0253e4e95fe34e007151d3dfab7a1e1
       - id: context-0761
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 250
-              end_line: 256
+              start_line: 302
+              end_line: 308
             content_digest: sha256:5751188c4020659e2a33cdb4959e4e1ea873d01c0163cc395ab00889c421bc12
       - id: context-0760
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 258
-              end_line: 263
+              start_line: 310
+              end_line: 315
             content_digest: sha256:c29c821d07b5b5699d8948d2e0667ec973389470d68958e7904f69f2dedd8d6c
       - id: context-0750
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 265
-              end_line: 271
+              start_line: 317
+              end_line: 323
             content_digest: sha256:7e7cb8f3c2cbc4101b66cdb6f0bf7cb5f17fd30bb474ea6587d068ececeb238c
       - id: context-074x
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 273
-              end_line: 291
+              start_line: 325
+              end_line: 343
             content_digest: sha256:835f823cd688ba3df11fb8d3a8ef55eed2635878fe379bbd1d97bd8742c16722
       - id: context-0735
         references:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 293
-              end_line: 315
+              start_line: 345
+              end_line: 367
             content_digest: sha256:304bec1894dc5a48f9d50fb914a5ea8cc29537d64a4d3ce5890d952a24370cd8
       - id: agent-graph
         references:
@@ -3701,8 +3795,8 @@ articles:
             locator:
               path: packages/context-cli/src/registerProjectLifecycleCommands.ts
               start_line: 101
-              end_line: 150
-            content_digest: sha256:d3028aa99886b21386d83dbf8b121fa0e8735b3d7a709f111d84f80e0bf19440
+              end_line: 151
+            content_digest: sha256:5945d416bae01577e9527dcb2609a4fea76c72467eebafda387e3de18adf505d
       - id: setup
         references:
           - source_ref: repo:20261012/context
@@ -3746,8 +3840,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 43
-              end_line: 43
+              start_line: 95
+              end_line: 95
             content_digest: sha256:ace779ed3a98f455fa94e8594cb01f29b556ec90b56e880e8fa4801a7e7f4424
       - id: tasks
         references:
@@ -3761,13 +3855,13 @@ articles:
             locator:
               path: packages/context-cli/src/commands/documentRevisionCommands.ts
               start_line: 222
-              end_line: 244
-            content_digest: sha256:1b28cfe42714a5ccf0329cf3adc5b2df0edeb321a4db932387eb4ba69a9170a7
+              end_line: 253
+            content_digest: sha256:bd58a552dffec5d15efbc0704fd351a67053c5633fa64a4060f965f69c76e40e
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 26
-              end_line: 31
+              start_line: 78
+              end_line: 83
             content_digest: sha256:fbd8769bd8a309d0ed090afa2e70f6a73b9f5c90ec0c9993973b4e3e9c4e29e0
           - source_ref: repo:20261012/context
             locator:
@@ -3780,8 +3874,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/cli.ts
-              start_line: 228
-              end_line: 402
+              start_line: 231
+              end_line: 405
             content_digest: sha256:58f31a8a7f73bb7d35aca365c8e1e2919c84df0c75e381a505516dc9d20acc36
           - source_ref: repo:20261012/context
             locator:
@@ -3794,9 +3888,9 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/registerProjectLifecycleCommands.ts
-              start_line: 151
-              end_line: 224
-            content_digest: sha256:8523df49e95f87a80007f65fbb8c45680b59dc7100a27234f235ee029bbf6649
+              start_line: 152
+              end_line: 226
+            content_digest: sha256:707e3f888227d13fea6b1461490fae06b155432bdfc25a8d6c8452e48ca48aca
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/commands/translateCommands.ts
@@ -3814,9 +3908,9 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/commands/versionCommands.ts
-              start_line: 15
-              end_line: 34
-            content_digest: sha256:727d9145185f555bfe01ea58ee884cdf6371776e003702843639d26121b76c0f
+              start_line: 16
+              end_line: 36
+            content_digest: sha256:9754ab5063bba8ecdaa2cb52e333e71ea79096f909b48dfd7f6343b18a37c506
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/registerPackageCommands.ts
@@ -3826,14 +3920,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 51
-              end_line: 51
+              start_line: 103
+              end_line: 103
             content_digest: sha256:96702afb0a382d2b149057517245f30bf7a1d3938cc5459dfa28aaed3cc26807
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 66
-              end_line: 66
+              start_line: 118
+              end_line: 118
             content_digest: sha256:c04346286149b93a551ca27f2fbd8d30e0f0776f7b31435fb787d8f72a60bd19
       - id: sources
         references:
@@ -3841,8 +3935,8 @@ articles:
             locator:
               path: packages/context-cli/src/project/sourceCommands.ts
               start_line: 291
-              end_line: 646
-            content_digest: sha256:717c6464039321956c0014fa7273c588b207787143fcd69909cad68e93b47161
+              end_line: 663
+            content_digest: sha256:0d83cebdf6453915954efc2599acf598d5a367f9be8327f3291048fadc9f5fa8
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/indexerCommands.ts
@@ -3893,8 +3987,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/okfTypes.ts
-              start_line: 7
-              end_line: 35
+              start_line: 8
+              end_line: 36
             content_digest: sha256:01ab908c30a557a16ec2af4b1878d1b4dca0350d6b2b6827644df67c1f839395
           - source_ref: repo:20261012/context
             locator:
@@ -3927,16 +4021,22 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/commands/documentRevisionCommands.ts
-              start_line: 245
-              end_line: 257
-            content_digest: sha256:4b47174b3eab888e99436f3c43dfcbf5beb942cef1c49a5af1b7c61069720b71
+              start_line: 254
+              end_line: 267
+            content_digest: sha256:947a7a4f7b2259bdde9f4b53148e32805f61929312b39493fd383296c9ae9948
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 371
+              end_line: 377
+            content_digest: sha256:576ed7ed589ad6d1512dfe1c875f4a77df52e7bb43ceb1fab0bea5bc8ccab074
       - id: reserved
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 371
-              end_line: 374
+              start_line: 407
+              end_line: 410
             content_digest: sha256:13ecd81cd9fc8cb2536e335b68da071ecfeb760231d730edfcc9710d4f66991f
   - article_id: ff6d102c-14a5-4f8b-a8fd-8464060dde1d
     path: product/reference/context/package-templates.md
@@ -4047,8 +4147,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 460
-              end_line: 462
+              start_line: 496
+              end_line: 498
             content_digest: sha256:a62e90c5559e63c8f0997717be79746453dc6d8389257420d10e356f09ddcdee
       - id: define
         references:
@@ -4100,8 +4200,8 @@ articles:
             locator:
               path: packages/context/docs/reference/project-api.md
               start_line: 148
-              end_line: 197
-            content_digest: sha256:10a0e7b8118bc2694f1eb6b6f9203dfa21c2578d3c2f9ea03d8f26e34ee5fe8b
+              end_line: 189
+            content_digest: sha256:fc04f98515cc22ac4c56e0451bf53c0980355d9d712f409a3f814791b1f6ce27
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/package-templates.md
@@ -4120,6 +4220,12 @@ articles:
               start_line: 146
               end_line: 153
             content_digest: sha256:83108249e4bb4cd977c32b5880edbf6e218c7873fb758a6edbd36bb0fb962a58
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/reference/project-api.md
+              start_line: 203
+              end_line: 207
+            content_digest: sha256:cb8257addaf6de272ba61e5fceac55a1870d288a2a438ec11166e684f65001c8
       - id: site
         references:
           - source_ref: repo:20261012/context
@@ -4137,16 +4243,16 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/project-api.md
-              start_line: 183
-              end_line: 203
-            content_digest: sha256:ced270b34d7cb5ff421d7ddafb755e7470122abad5daff9a42f057554fe3d6a0
+              start_line: 191
+              end_line: 213
+            content_digest: sha256:44cd213a859a8061d74d66f130ce5ea85e5511efa38dfb113063143ef4e09072
       - id: requirements
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/project-api.md
-              start_line: 205
-              end_line: 216
+              start_line: 215
+              end_line: 226
             content_digest: sha256:4c75d514ed8b337d4d520f938e921e72d498d234d33b7a828b6d5c09d8d69968
           - source_ref: repo:20261012/context
             locator:
@@ -4159,14 +4265,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/project-api.md
-              start_line: 218
-              end_line: 230
+              start_line: 228
+              end_line: 240
             content_digest: sha256:3f997e1bf7d7f8aaa61d39f061ee97927b14f91f2a469064f46d5bcb2d1ec1ac
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/project-api.md
-              start_line: 232
-              end_line: 236
+              start_line: 242
+              end_line: 246
             content_digest: sha256:01250a04ca8ce94ca44a10c0732145d781d9dade04e74de2332ecc6fbc27892c
   - article_id: 5adb572a-fc06-4bb9-a0aa-944b7c1dc1bb
     path: product/reference/context/skills.md
@@ -4333,8 +4439,8 @@ articles:
             locator:
               path: cmd/sourcegraph-cli/main.go
               start_line: 1
-              end_line: 28
-            content_digest: sha256:7023be1fbd1ea79ffaea38c573a9dc7043bc7e43877ecf3738736114e0bc00c8
+              end_line: 30
+            content_digest: sha256:52dcb1a49e3fb48331c6af3df87e896f6b3df3fc7c278b532aa5b08171298b3b
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: DEVELOPMENT.md
@@ -4347,21 +4453,35 @@ articles:
               start_line: 20
               end_line: 28
             content_digest: sha256:7ebef52edcf0067bd2b15f4568d105d9bb92530c45998b146cb06513502f5107
+      - id: npm-client
+        references:
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: cli/README.md
+              start_line: 1
+              end_line: 46
+            content_digest: sha256:bafdbe8578c71bd85eb53887b99039d597e071ea57215513ab09ccf1b49d8493
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 164
+              end_line: 166
+            content_digest: sha256:baf040ae576fbff29e5a989cc2076eac6bafbde02cbad2c8bdabd131f95de02c
       - id: env
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 50
-              end_line: 63
-            content_digest: sha256:63d9ebe9b1c9f4b86d077cbc9b7e566be721661206d47728695a1c558e46a70b
+              start_line: 52
+              end_line: 65
+            content_digest: sha256:df36310fe5994ab52123682e3746b6bbe5914fd1c9db5fe5f5d350b7d2308e75
       - id: commands
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 64
-              end_line: 125
+              start_line: 66
+              end_line: 127
             content_digest: sha256:8a11187d9a62e650225cc527e1ca1a51aa62b5eea7f5f270fbfd781226d47c40
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4380,14 +4500,14 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 29
-              end_line: 49
-            content_digest: sha256:566af6f78d91787c9274981598c788aab7a6c8328c12b3c5068834afc3ea1b60
+              start_line: 31
+              end_line: 51
+            content_digest: sha256:847910da592e01df4030ed8e139936a2aa547450bd0fa51073d777309d45c0df
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 74
-              end_line: 99
+              start_line: 76
+              end_line: 101
             content_digest: sha256:d6ac8d776068b1a216eaaef04c5c21d91def6f06f698b29b1d8c369146e9ad6e
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4395,28 +4515,34 @@ articles:
               start_line: 34
               end_line: 62
             content_digest: sha256:7012cb10ea539aed1c94add9ae7d58e5ce6bf8291c01c9854e05fafd2008f3b8
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 132
+              end_line: 132
+            content_digest: sha256:3df65f36bf2b4eea68f2b5f8243e65125a0105884b0e8de911c155b59f8c604d
       - id: output
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 126
-              end_line: 162
+              start_line: 128
+              end_line: 164
             content_digest: sha256:6c216bb628f2548be582da3c9824395498d1ad0d675561a04402c4b6b51a85a6
       - id: examples
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 64
-              end_line: 125
+              start_line: 66
+              end_line: 127
             content_digest: sha256:8a11187d9a62e650225cc527e1ca1a51aa62b5eea7f5f270fbfd781226d47c40
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: web/assets/clients.js
               start_line: 1
-              end_line: 21
-            content_digest: sha256:c441fd8f5b7c1b636628bf2c26927d1e87fa819d917b075118239a6ba0e4ec82
+              end_line: 30
+            content_digest: sha256:7ab5a4af7e7753435a2fea9c82bf6607f174f8f8225c34ae6df5f0fc4d08ad8f
       - id: helper
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -4430,7 +4556,7 @@ articles:
               path: internal/gitstore/partial.go
               start_line: 20
               end_line: 26
-            content_digest: sha256:e10d8f3d386ae9d4122d4febbffcf763b16f925826e8b4e5d1a023eb099c6d26
+            content_digest: sha256:61f6caf896854c832a025a2a5e396a2d2dac63e01830d52b19c44fcd4f00b254
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/code-sources.md
@@ -4448,8 +4574,8 @@ articles:
             locator:
               path: config/deployment.go
               start_line: 1
-              end_line: 32
-            content_digest: sha256:632d24fa03d4e5abec475f832a329a7c9c16b9f944e75e02b2636ec1238be26c
+              end_line: 33
+            content_digest: sha256:3555c0ac21e0e6762ac00626dda3eb95294419aef174a4cbcd453561573993c6
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/code-sources.md
@@ -4462,13 +4588,13 @@ articles:
             locator:
               path: DEVELOPMENT.md
               start_line: 30
-              end_line: 49
-            content_digest: sha256:9b3b17439d0b0d1664aac102dc10547bcfa0ced3eec2f69128d8f4b0f40026cc
+              end_line: 50
+            content_digest: sha256:f40d917c2ecf871a8f18de2e3b4dfe327470a4b1d44798d596e7ce72a7fab5f3
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
-              start_line: 61
-              end_line: 72
+              start_line: 63
+              end_line: 74
             content_digest: sha256:f8248f1f5b51b84aaa3200732f127eddd993b4db8289249cda0f446454aa3a04
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4476,20 +4602,26 @@ articles:
               start_line: 1
               end_line: 36
             content_digest: sha256:ef8907c84f2c7c1c5516c2cb2034eb3c1969246c72599dff28c2bc699a179a58
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/deployment.md
+              start_line: 23
+              end_line: 23
+            content_digest: sha256:e95acb61cc77d755c48d6495b36ccfc1c0077890f4f55b6bd8c3ee87a6385383
       - id: deployment
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: config/deployment.json
               start_line: 1
-              end_line: 15
-            content_digest: sha256:b774f58cdae2f47d263e9972e26de2729556d897aa605da0c4294717d3d65540
+              end_line: 82
+            content_digest: sha256:cdb9cebfe4a39b3ffc4647e404b31733cf25a999bb42f5d081c24d3390997336
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: config/deployment.go
               start_line: 1
-              end_line: 32
-            content_digest: sha256:632d24fa03d4e5abec475f832a329a7c9c16b9f944e75e02b2636ec1238be26c
+              end_line: 33
+            content_digest: sha256:3555c0ac21e0e6762ac00626dda3eb95294419aef174a4cbcd453561573993c6
       - id: code-sources
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -4515,41 +4647,47 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/sitesettings/model.go
-              start_line: 25
-              end_line: 125
-            content_digest: sha256:5b6b8612d0c5d46ba60127e3087d46f6773fb134bd28cc0849710d4f5bec6a08
+              start_line: 32
+              end_line: 217
+            content_digest: sha256:0a07a43ac83c9a216d31e4ee847a9151607870bf0d5ae76dc12d3e71f5122812
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/sitesettings/service.go
-              start_line: 25
-              end_line: 40
-            content_digest: sha256:a761e2dd08bbe530731639cbf4d319dad6f63e4bea0b30d6bfb7be9f7a80644f
+              start_line: 32
+              end_line: 56
+            content_digest: sha256:2bd7db1ddeacd652252de3400564aeb2f8e22cde42ffae52d6c948367e242c7b
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/snapshots.md
               start_line: 1
               end_line: 25
             content_digest: sha256:1c1f7138ade77b1f3ffdfb722f87094400210d9a2462aac2723fa247002ee484
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/contract/reader_prepare.go
+              start_line: 3
+              end_line: 24
+            content_digest: sha256:3e30a7d956a1287851d7caa6847c5cf58a76f616b4e439cca64209c29f3c422d
       - id: policy
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/control/model.go
-              start_line: 110
-              end_line: 140
-            content_digest: sha256:7b925a935c0088d44a63d05e21d207cf2fb4aa908d874a4f8f0cb3bc5a8b0e13
+              start_line: 194
+              end_line: 250
+            content_digest: sha256:8e7c759dad0b91cca1f7ab0039826867ae13015a75fd3b0d0a7eb6ab1bbd7351
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/management.go
-              start_line: 10
-              end_line: 40
-            content_digest: sha256:f08dd43dc06a04716b078442498cb95895429a6328cd74792e1d67df4b732c0b
+              start_line: 12
+              end_line: 44
+            content_digest: sha256:a482e6466bc5c89295087cd36c30b046b2b25096e4f55d7e31892c62ad5ba1b1
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 119
-              end_line: 121
-            content_digest: sha256:50845c4fb9deabdb0f9f5a3e01bd735b1ac952cceeff0cade04b424d4c446f05
+              start_line: 126
+              end_line: 128
+            content_digest: sha256:33d58b84d50c3a0b8f7bb248110bf76456f76cd0bfe822d64f7959ed4ef80bda
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/snapshots.md
@@ -4559,9 +4697,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 18
-              end_line: 43
-            content_digest: sha256:0c52f05c7328c2d0897c45ec75dd95f9012fa7e0697dedf2b3829ad9407e9586
+              start_line: 20
+              end_line: 45
+            content_digest: sha256:204663496402a6e369f82ef6000ca3e47f842749ef358d76a315a3c8b190d0c9
       - id: plugins
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -4575,15 +4713,15 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/config/config.go
-              start_line: 13
-              end_line: 81
-            content_digest: sha256:d2160046926c17442d0f3304dbfd8dcba51f88b8038204b7cc08169c900a7aa2
+              start_line: 18
+              end_line: 159
+            content_digest: sha256:f2be33fdb684c4a32c207effc43d0be81237ec0abb9f83eec00b686d6d538c87
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/repo-service/main.go
-              start_line: 150
-              end_line: 197
-            content_digest: sha256:3c38bb7eaefd9f3caea1140449d5383c85388a5949ca5873a8f97464c4614692
+              start_line: 154
+              end_line: 212
+            content_digest: sha256:87abebd3b5469787370b9932eb700116c71f4d54ebd3a81fb135c1e42c33f790
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
@@ -4599,22 +4737,22 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 18
-              end_line: 22
-            content_digest: sha256:8a918113fc2f80b288f6b60e85548df0d3c6336f20f368763d9460100b435488
+              start_line: 20
+              end_line: 24
+            content_digest: sha256:eec12fb33dfbcc427eeb8ac9221ea42ac288a70709e75d89272a97116972afda
       - id: data
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/storage.go
-              start_line: 40
-              end_line: 105
-            content_digest: sha256:42f4a0c5335fefff5b607591583e6fefe52e41101926492c8d6edabb3edad86b
+              start_line: 45
+              end_line: 118
+            content_digest: sha256:87930fe5858e17b300204014d5945166126aee521424b3d8b78c729e17c0afe2
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
-              start_line: 61
-              end_line: 66
+              start_line: 63
+              end_line: 68
             content_digest: sha256:b7c1faf5996c2e035309883cc935e4fe3b0db97858cc9e9224c953d1e925edf8
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4625,15 +4763,15 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 199
-              end_line: 224
-            content_digest: sha256:1dead013d165a44ca207f987e69fbfa486d2385fd50f5e362c8ef874a57b1f8f
+              start_line: 202
+              end_line: 235
+            content_digest: sha256:d9216493e3d31b028d4e07331bd9b176cacfee4801eac02976833ec9415e35bd
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/service.go
-              start_line: 95
-              end_line: 98
-            content_digest: sha256:f6815329a66ca6d5f737a258ee02bf123576bbbb876ff620b6142eab2d57e598
+              start_line: 189
+              end_line: 191
+            content_digest: sha256:da5c0aa68b0c4561aaa2884efc9bb213d101cadc05497b91d36369a4c9f5442b
   - article_id: 7d36464b-bcce-4ff6-b9e0-9904140bd929
     path: product/reference/source-graph/http-and-mcp.md
     collection: product
@@ -4644,8 +4782,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/server.go
-              start_line: 16
-              end_line: 16
+              start_line: 17
+              end_line: 17
             content_digest: sha256:152add68c50fdea5722c8911b22044e9474db66a714efd601b3e3b268c96f4df
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4664,14 +4802,14 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 253
-              end_line: 253
-            content_digest: sha256:a67cff8c83362d0aec1179aef6af8983c2072047dcb340af7f8bc0fe4d96c641
+              start_line: 443
+              end_line: 443
+            content_digest: sha256:fe6e95ff5e4d9e4018f158fa221648b9d835c91d48bbddbcf090c8218c1becf6
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/website_access.go
-              start_line: 18
-              end_line: 19
+              start_line: 22
+              end_line: 23
             content_digest: sha256:3b3026ad0e4b574f83b7ea23e2ee4e81d08139a7602f99c3551acc9fb209ba6a
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4682,41 +4820,47 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 525
-              end_line: 536
-            content_digest: sha256:4fbd65c3ca6693c8b6e7a4c10b757d76cc6fec18a3c60bf3a80bf8fdda488a29
+              start_line: 876
+              end_line: 892
+            content_digest: sha256:71a389df7122e989400ba61b60a37ef4c8012dae0143275bfc778f4819fcdf94
       - id: query
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 319
-              end_line: 319
-            content_digest: sha256:002a938e6ad085ec0b54b4e7e1b42c48c4192c3cd1258888816a87a88497a59e
+              start_line: 536
+              end_line: 536
+            content_digest: sha256:7778d2eaf1a2d742922c0f1b2a20629b84179511fa486e0a36ec8987531abee8
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 462
-              end_line: 476
+              start_line: 771
+              end_line: 785
             content_digest: sha256:f090a8a8434c69a6885bf1403edc87d610090318b4c971b7b49f755c8ea10228
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/website_access.go
-              start_line: 22
-              end_line: 28
-            content_digest: sha256:ae43cf7a11078109d231ab21a171f42e7dd98b02ba3c12116f3d5f6664132ae0
+              start_line: 26
+              end_line: 32
+            content_digest: sha256:cedeac5b39f2c9008778f3937da39a1f51a8391c5fa50981a882a906ae2e52d4
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
               start_line: 64
-              end_line: 107
-            content_digest: sha256:99402433c2a008b4ed823252dff8310742d220952cf535ba27bc02fea8b84add
+              end_line: 114
+            content_digest: sha256:202870b1f6cdf9a40e6f38633fd18d14523a450e1e5b7dea7efafca7012a7bfe
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
               start_line: 30
               end_line: 32
             content_digest: sha256:fe19d4aa9d53144ca0fbfdf01216d7c8f7670f1e4ad88cd693f88cf9704dd9a8
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 168
+              end_line: 176
+            content_digest: sha256:1b6b26b2a21ec9b3e8e71bb55457d387ca642b5b8c60523f4220478123b01e16
       - id: refs-resolve
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -4729,19 +4873,19 @@ articles:
             locator:
               path: internal/service/refs.go
               start_line: 41
-              end_line: 91
-            content_digest: sha256:203afebc54c383a50b07a878f9c2cad94fcdf3e4646bb2f67c3c1b798aa98ba7
+              end_line: 94
+            content_digest: sha256:a6c1e71ed38403c7a82f84147199a0d06193f87b3fa35e9abd6a3737056b6e86
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 659
-              end_line: 772
+              start_line: 670
+              end_line: 783
             content_digest: sha256:bc14f569b9c92dc960373c5443009acdbadfc09958654e294536c0980fb44d24
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 800
-              end_line: 876
+              start_line: 816
+              end_line: 892
             content_digest: sha256:86fadd999f7bd569820a3104b9b91fb594b1377c781612e526f640ec41a0da8b
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4754,35 +4898,47 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 391
-              end_line: 391
+              start_line: 659
+              end_line: 659
             content_digest: sha256:5914425efec5b5e057b963979c69fddef4104663e36eeb4d7632ac97983fc6b4
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/management.go
-              start_line: 10
-              end_line: 40
-            content_digest: sha256:f08dd43dc06a04716b078442498cb95895429a6328cd74792e1d67df4b732c0b
+              start_line: 12
+              end_line: 44
+            content_digest: sha256:a482e6466bc5c89295087cd36c30b046b2b25096e4f55d7e31892c62ad5ba1b1
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 119
-              end_line: 154
-            content_digest: sha256:a1d4243fc8b2fa454ebafd7ab73de8b82da9e093185e63f8f4612ad03afa3ccc
+              start_line: 126
+              end_line: 198
+            content_digest: sha256:bc41135abcdce8fde7fadfeba9921dfedfaca461a033483dd6ef1f6d406e8df9
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/snapshots.md
               start_line: 7
               end_line: 13
             content_digest: sha256:8c9f077c5ad9c9fbb5db0b21d182a3341f15ee3ae56ee0e75d787ff2303f1ba4
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 157
+              end_line: 158
+            content_digest: sha256:0faaa02653f1fb71b6c1e527baf8671f4d5c7d841ffc150e24950e56e8650311
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 177
+              end_line: 178
+            content_digest: sha256:5e4f034acc7b7c15f30622626d5ac0243b47b390f30ba800a5af0fc9c6417fcd
       - id: other
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 88
-              end_line: 130
-            content_digest: sha256:d73445da4572f8f1a12fa58136bff11d5bb2d52e120ce92f7cccf5df11894063
+              start_line: 210
+              end_line: 249
+            content_digest: sha256:9d0f2b554409a08280b3d558efc497c8a08c8a1922e498da0287038364b8fc2b
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/code_sources.go
@@ -4795,46 +4951,70 @@ articles:
               start_line: 74
               end_line: 78
             content_digest: sha256:adde8bab5909fbcfbaeda942c424dd6338cf7998c3f361b75c236712c3b685b3
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 147
+              end_line: 149
+            content_digest: sha256:c5ec43ef56105c9a91a614b515ddb61c22cd816515ad70feda37dbf5cffa9580
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/deployment.md
+              start_line: 25
+              end_line: 25
+            content_digest: sha256:f06926f8bd4f1f0dd20dce09662b8183da373b6457de4e1067d1fee94ff47ec8
       - id: mcp
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/server.go
-              start_line: 28
-              end_line: 44
-            content_digest: sha256:805a12bc3dbb07fbfdac7b6910ff3450261cb44af42d672cc62eed286f32ca06
+              start_line: 39
+              end_line: 94
+            content_digest: sha256:e29e99b515dfb0c32fa81995416948732da9ad8f5b8352087e4adb4405560b09
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/preparers.go
               start_line: 1
-              end_line: 52
-            content_digest: sha256:acdb2e0e968f4f2d9ac6cf81044612fc2387556848eae4d2ac4cda92ba558f21
+              end_line: 29
+            content_digest: sha256:43c684975d410d72346be610ab16bde90b8f555a5966354a9f97b8bdf0aa535b
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/plugin_connection.go
               start_line: 19
               end_line: 62
             content_digest: sha256:27152d05e9cf052fdf3a92e28bb450542f8932792b4cd208e9e0cd727b5d1dc2
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/mcpserver/server.go
+              start_line: 160
+              end_line: 187
+            content_digest: sha256:1037ebfdc40ff91e1f060c9c1e08ef65b88009193c74fe7ab3681bd558b6568c
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 145
+              end_line: 160
+            content_digest: sha256:c671d0c68ec2335eaec0ed999ef609b9906ba2dbc1dcb9d932ff2cdc15988fa5
       - id: tools
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/inputs.go
               start_line: 1
-              end_line: 120
-            content_digest: sha256:124bee5d4518ede5c9b2d2939f4daf798ccc860e3ff313a4bd70ad1e986ae0ed
+              end_line: 125
+            content_digest: sha256:2fb6e72a7cf9cbdb88362848f14ca1e7595361f3ce459322890b26d35be4a8de
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/server.go
-              start_line: 45
-              end_line: 92
-            content_digest: sha256:ec3d7285c7eb050bdf35c16e2e3006dfae3c9ff22489b088bd37b5c70f6b7e14
+              start_line: 116
+              end_line: 168
+            content_digest: sha256:bd069f40233784abab4b409863ee597acdc6af5d8baf9fe2d8572b8b875ac5ab
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/prepare_revision.go
-              start_line: 136
-              end_line: 160
-            content_digest: sha256:95e64800b07be0da53081a81837a75ac39dcb0bcb7fa7f6268d6189831999a4d
+              start_line: 190
+              end_line: 224
+            content_digest: sha256:d90cf50d676fbd93870e28175bad9f7a3e55131c7707e0792f229b946d9e6fb3
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -4847,20 +5027,26 @@ articles:
               start_line: 5
               end_line: 7
             content_digest: sha256:bc77292e9af60016b3805a1ea68c13eef7b72092fafc3deade9fddb130d3fc16
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 199
+              end_line: 203
+            content_digest: sha256:5eac4d224a502d6d46d561a41a41dfc6c40e2ec79e74fc6927f5c1f1607bde1a
       - id: output
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/read_text.go
-              start_line: 38
-              end_line: 110
-            content_digest: sha256:9bc1fa1480f1a05987837388c4394b0311d73647f66f0e7dffeaceadbd528513
+              start_line: 39
+              end_line: 115
+            content_digest: sha256:3798bee6ba808305e2073c91f62cc41551c7866081327c8662b71b84d873be9a
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/search_text.go
-              start_line: 60
-              end_line: 125
-            content_digest: sha256:fef33c4ac258936cce83dde9d1e18737e8f5963370d72bf42b084f9c2ef16591
+              start_line: 61
+              end_line: 144
+            content_digest: sha256:25f5ee6fa668e851693c337b70b08f50236cde30fe3080b61b54a1f1e74f1365
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/plugin_text.go
@@ -4870,28 +5056,28 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/compact_output.go
-              start_line: 190
-              end_line: 203
-            content_digest: sha256:ee4b20753d5bca6093e4302f5fa3e3ff586364c01d85140096a9f269f12b0c95
+              start_line: 202
+              end_line: 216
+            content_digest: sha256:e3bf0cdd60401d13bdd40877ece2b8cb355c5a2137843fd707c2f1c77e61104d
       - id: limits
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/zoektclient/client.go
               start_line: 20
-              end_line: 30
-            content_digest: sha256:0eb00837802e3d452236498306a74e2b3f361b55db271a4f8f9e66b89f6d8954
+              end_line: 31
+            content_digest: sha256:3d6c9b45cac79b5961d2d24d4001ade4cabdf1875f841b5fc2108083da947136
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/zoektclient/client.go
-              start_line: 105
-              end_line: 190
-            content_digest: sha256:ad8e7083cbc8943d37a191f96a7c54628f854c46bacd4607ce03379ea25eb43a
+              start_line: 129
+              end_line: 270
+            content_digest: sha256:fe5f67cc9fdc3ad884de9ac20ddd5e640d3fa0c46c354217772095e0098d50cf
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/read_many.go
-              start_line: 15
-              end_line: 22
+              start_line: 17
+              end_line: 24
             content_digest: sha256:bd22812c52f8bbad4167524476ea7947faeac09cf636416ddfa0f4fb1022f0b5
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -4902,29 +5088,29 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 18
-              end_line: 22
-            content_digest: sha256:8a918113fc2f80b288f6b60e85548df0d3c6336f20f368763d9460100b435488
+              start_line: 20
+              end_line: 24
+            content_digest: sha256:eec12fb33dfbcc427eeb8ac9221ea42ac288a70709e75d89272a97116972afda
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/management.go
-              start_line: 28
-              end_line: 33
+              start_line: 32
+              end_line: 37
             content_digest: sha256:75b2c8be64b1a8bbf3aa94371a586b4a2c7cd8775f7adb411629fc2ad257ceec
       - id: errors
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/contract/types.go
-              start_line: 36
-              end_line: 46
-            content_digest: sha256:9a5142db89caacb527c0a9dae3f92c87fa0f17249f66bf4fbd3dea640ecd4684
+              start_line: 40
+              end_line: 53
+            content_digest: sha256:faa85b24e035ac916ee47cc8da60a65ff66df95bda102c0a3255f190ccc3e74d
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/gitstore/remote_error.go
               start_line: 1
-              end_line: 32
-            content_digest: sha256:64ff8df25b47480981ea837bdb5dec0d493de5f911ad04a755aa8bdcf5d94e82
+              end_line: 54
+            content_digest: sha256:ebdeede682dc37ab4c6883db461f44befb276c006c729fbab497eaa8477616e9
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -4940,9 +5126,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 236
-              end_line: 293
-            content_digest: sha256:7fc1a9ff93dcbd8feda8c411d154b5553dcccf193820efc401fa30465274e20b
+              start_line: 265
+              end_line: 352
+            content_digest: sha256:f38cca3a75a16fa2f8d005f97444be6b1cc0cd461fabc14f8c9cd778acd75692
   - article_id: 6ef2f1b6-f9a4-499e-9db4-24e747ffd44b
     path: product/reference/source-graph/query-syntax.md
     collection: product
@@ -4959,9 +5145,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 120
-              end_line: 135
-            content_digest: sha256:17ce6bf7a35bb25fab778f4f7ae2e61a2463d7a4de39a05af189cbd13c2b80e0
+              start_line: 155
+              end_line: 179
+            content_digest: sha256:0b78fdb0be2c4102b366e18a31eaf0d174b9ebb4bc34d2aba002e926b9e04011
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: web/assets/search-page.js
@@ -4981,7 +5167,7 @@ articles:
               path: internal/mcpserver/inputs.go
               start_line: 35
               end_line: 45
-            content_digest: sha256:08d2691315d3d96e923eb69b4938e79bd22041da3ae2352b77002874c0a3019f
+            content_digest: sha256:be8d9e2d67fcfc317faa2cc4a3b60e3b9bbce26702055f59caba91fad4e4cd77
       - id: globs
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -5007,35 +5193,41 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 20
-              end_line: 107
-            content_digest: sha256:a43f366da8bd4b6c913437e31f6ed71cf686c8073cdedad4df24635de61a7866
+              start_line: 21
+              end_line: 142
+            content_digest: sha256:9cfce898b955d0a663a268d281e85bcdbbc7eda86a64d09b06b6f7b817dbf86f
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/inputs.go
               start_line: 35
               end_line: 45
-            content_digest: sha256:08d2691315d3d96e923eb69b4938e79bd22041da3ae2352b77002874c0a3019f
+            content_digest: sha256:be8d9e2d67fcfc317faa2cc4a3b60e3b9bbce26702055f59caba91fad4e4cd77
       - id: results
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/zoektclient/client.go
-              start_line: 105
-              end_line: 190
-            content_digest: sha256:ad8e7083cbc8943d37a191f96a7c54628f854c46bacd4607ce03379ea25eb43a
+              start_line: 129
+              end_line: 270
+            content_digest: sha256:fe5f67cc9fdc3ad884de9ac20ddd5e640d3fa0c46c354217772095e0098d50cf
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 215
-              end_line: 260
-            content_digest: sha256:45a928c027985f55dcc558e30418d6d19f94e09cb1d9ee51c88bb419bb020d34
+              start_line: 336
+              end_line: 384
+            content_digest: sha256:df0dda6204c5a943607421f8203ec94d850f75e149b872e8a42169f5e9cdd302
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/search_text.go
-              start_line: 60
-              end_line: 115
-            content_digest: sha256:9cd1a7ff5d2a794b4be399b67e55904f99dd7f236448b05413c8b3a22053c79d
+              start_line: 61
+              end_line: 134
+            content_digest: sha256:2932e948a9200e174002fd8ba6aa0f6ae7114a3cc41ad9eae6e0e6449c51deb8
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: README.md
+              start_line: 26
+              end_line: 26
+            content_digest: sha256:5d8e5eb854a578d86aa972a7c500be64ad59ff583b4825e52577097aaa116d87
       - id: web
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -5049,8 +5241,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 77
-              end_line: 99
+              start_line: 79
+              end_line: 101
             content_digest: sha256:aa45508671a6a15123a22de61c11b03302e4698c42c231fe119be2759eef89e0
   - article_id: 80852a65-4353-42fc-b0e9-f935d3b0c3ee
     path: sop/agent-graph/authoring-graphs.md
@@ -5857,8 +6049,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 666
-              end_line: 675
+              start_line: 679
+              end_line: 688
             content_digest: sha256:ed6a32f5470973831cea1db8fd93328a7b871463a3b6f0ceb0c8493c838cbdd4
           - source_ref: repo:20261012/context
             locator:
@@ -6018,8 +6210,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 666
-              end_line: 673
+              start_line: 679
+              end_line: 686
             content_digest: sha256:f842371f89658ae5154b4ef41ef1d06b0610a125b476624b1ec387a2c520f751
   - article_id: 1a348ca1-024e-4348-b2eb-df8a7870c7f6
     path: sop/custom-indexers/providers-and-customization.md
@@ -6037,8 +6229,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 666
-              end_line: 675
+              start_line: 679
+              end_line: 688
             content_digest: sha256:ed6a32f5470973831cea1db8fd93328a7b871463a3b6f0ceb0c8493c838cbdd4
       - id: selection
         references:
@@ -6073,8 +6265,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 672
-              end_line: 675
+              start_line: 685
+              end_line: 688
             content_digest: sha256:238afd4703a9f83aa6460e31b80e47f4850a900b189ec95118d526f3e8e0708b
           - source_ref: repo:20261012/context
             locator:
@@ -6089,8 +6281,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 666
-              end_line: 672
+              start_line: 679
+              end_line: 685
             content_digest: sha256:d793f0fb5ae3517818f020ba4828cfa4ddab0d16dc044c4b95ed75c3d3d36d89
           - source_ref: repo:20261012/context
             locator:
@@ -6180,8 +6372,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 562
-              end_line: 569
+              start_line: 575
+              end_line: 582
             content_digest: sha256:96a596620311b7d9d949df9ff68aa0757aaa81f0ae334b4614c5a5b95278c290
           - source_ref: repo:20261012/context
             locator:
@@ -6323,8 +6515,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 389
-              end_line: 394
+              start_line: 425
+              end_line: 430
             content_digest: sha256:8fe07bb749d3ab809cddbf1194204ec15e5bbf08f56385783297eca5b66e9dca
       - id: layout
         references:
@@ -6393,41 +6585,41 @@ articles:
             locator:
               path: packages/context/docs/guides/package-outputs.md
               start_line: 18
-              end_line: 413
-            content_digest: sha256:a660d4d8f52264d823422f52fd8882e4ec81ac105e409ec961b8910e1be3b14f
+              end_line: 449
+            content_digest: sha256:f1360c3ced85b12ef951fd8031b48c49e2ae28d5b77ff1531c52834386def80d
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
               start_line: 39
-              end_line: 413
-            content_digest: sha256:2fdd2438ed5ff89c83d9933c396f8a1c1eae37d1eb18da154de6014d4eb029a4
+              end_line: 449
+            content_digest: sha256:7577f2feb81863367ccc680646be4852b137125ab14b0254c473a701c836926d
       - id: enable
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
               start_line: 39
-              end_line: 413
-            content_digest: sha256:2fdd2438ed5ff89c83d9933c396f8a1c1eae37d1eb18da154de6014d4eb029a4
+              end_line: 449
+            content_digest: sha256:7577f2feb81863367ccc680646be4852b137125ab14b0254c473a701c836926d
       - id: features
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
               start_line: 39
-              end_line: 413
-            content_digest: sha256:2fdd2438ed5ff89c83d9933c396f8a1c1eae37d1eb18da154de6014d4eb029a4
+              end_line: 449
+            content_digest: sha256:7577f2feb81863367ccc680646be4852b137125ab14b0254c473a701c836926d
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 606
-              end_line: 637
+              start_line: 642
+              end_line: 673
             content_digest: sha256:c7277f38d14d642fe7dfee545d06d27942a88a75fbbacaca73088a578c8a7932
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 224
-              end_line: 230
+              start_line: 276
+              end_line: 282
             content_digest: sha256:98652376c66d51b5d614741e263dd16e734a29b1907bcc0f5dd115dc3dc29d0e
           - source_ref: repo:20261012/context
             locator:
@@ -6441,8 +6633,8 @@ articles:
             locator:
               path: packages/context/docs/guides/package-outputs.md
               start_line: 39
-              end_line: 413
-            content_digest: sha256:2fdd2438ed5ff89c83d9933c396f8a1c1eae37d1eb18da154de6014d4eb029a4
+              end_line: 449
+            content_digest: sha256:7577f2feb81863367ccc680646be4852b137125ab14b0254c473a701c836926d
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
@@ -6475,39 +6667,45 @@ articles:
             locator:
               path: packages/context/docs/guides/package-outputs.md
               start_line: 39
-              end_line: 413
-            content_digest: sha256:2fdd2438ed5ff89c83d9933c396f8a1c1eae37d1eb18da154de6014d4eb029a4
+              end_line: 449
+            content_digest: sha256:7577f2feb81863367ccc680646be4852b137125ab14b0254c473a701c836926d
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 456
-              end_line: 521
+              start_line: 492
+              end_line: 557
             content_digest: sha256:fdaac397e22eaca476171e1b9c1bc7c237840ff939045ec5baeae0fcd984569e
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 197
-              end_line: 197
+              start_line: 249
+              end_line: 249
             content_digest: sha256:775335172af0ce580cd69013518a069f521397ea757d620c5fd7c0b9d73f0e5a
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/page-customization.md
+              start_line: 99
+              end_line: 103
+            content_digest: sha256:54cd825ec36f4fbae7ee86263f09b16777601fe3396f9eef71264b9a7c9caad8
       - id: deploy
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 523
-              end_line: 535
+              start_line: 559
+              end_line: 571
             content_digest: sha256:ed372ae8cd8f721e225517f79e1adc04a795569bcb304994d0abd7421c59e1e5
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 573
-              end_line: 591
+              start_line: 609
+              end_line: 627
             content_digest: sha256:e677b832e46efd3fcf947f4fd7bd3e76371527f1db6bfce64688e2d3ba09b974
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 456
-              end_line: 521
+              start_line: 492
+              end_line: 557
             content_digest: sha256:fdaac397e22eaca476171e1b9c1bc7c237840ff939045ec5baeae0fcd984569e
   - article_id: dd3c374a-bcf7-4e9c-ba89-e83008198efa
     path: sop/outputs-and-sites/knowledge-packages.md
@@ -6533,14 +6731,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 523
-              end_line: 535
+              start_line: 559
+              end_line: 571
             content_digest: sha256:ed372ae8cd8f721e225517f79e1adc04a795569bcb304994d0abd7421c59e1e5
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 444
-              end_line: 453
+              start_line: 480
+              end_line: 489
             content_digest: sha256:2457087247f349b3a4cbb06b1c16256c01278865ff5486d9ca9e6a939fe4b43a
           - source_ref: repo:20261012/context
             locator:
@@ -6560,14 +6758,28 @@ articles:
             locator:
               path: packages/context/docs/guides/package-outputs.md
               start_line: 342
-              end_line: 386
-            content_digest: sha256:13d2b13121f409d154014a88fbc90246ab5ea5268f4451300c94b350eeab9fbc
+              end_line: 369
+            content_digest: sha256:28f09e3149050b5135a04dadf68ce4eb60ee0bee212787f2a7471f77ada43af5
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/reference/package-templates.md
               start_line: 336
               end_line: 340
             content_digest: sha256:a5834a6b58fb4edd5452bfb0d407a87617532dc7f49afde98393ba4bcfae9c55
+      - id: rules
+        references:
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 371
+              end_line: 405
+            content_digest: sha256:fab875b7e169fb8d1f4f6df68e4eebb5ddfc1c6e7ed6114ed38e2bcc881b3ce4
+          - source_ref: repo:20261012/context
+            locator:
+              path: plugins/context/skills/context/SKILL.md
+              start_line: 268
+              end_line: 268
+            content_digest: sha256:645cd74c460c1feb914e3c954deb341576580d2ca1d90f31c6d599a956474556
       - id: query
         references:
           - source_ref: repo:20261012/context
@@ -6587,8 +6799,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 397
-              end_line: 402
+              start_line: 433
+              end_line: 438
             content_digest: sha256:280a952685b4f4d795cc123b62061661a05ec7331490ca44dbd64f2d56fb9cb5
           - source_ref: repo:20261012/context
             locator:
@@ -6601,8 +6813,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 404
-              end_line: 421
+              start_line: 440
+              end_line: 457
             content_digest: sha256:89a037007081a34f2127ad45798cc4bfefb138162f10a12e882a5dedb25ab6f5
           - source_ref: repo:20261012/context
             locator:
@@ -6622,22 +6834,22 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 565
-              end_line: 572
+              start_line: 601
+              end_line: 608
             content_digest: sha256:f37c0a002a0d075c355a2e903069cc02e9486bc3c19f5f3b008cda49157220d5
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 415
-              end_line: 419
+              start_line: 451
+              end_line: 455
             content_digest: sha256:9fd0957d797045e384cd12e5ce6aef71106bc397f660e599bf202c952f48bd8d
       - id: files
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 565
-              end_line: 579
+              start_line: 601
+              end_line: 615
             content_digest: sha256:e72d665a5d289729cfe414c84e9c8d1e719a82d1a5d4a8a713ef1a27c5a83539
           - source_ref: repo:20261012/context
             locator:
@@ -6650,22 +6862,22 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 415
-              end_line: 434
+              start_line: 451
+              end_line: 470
             content_digest: sha256:476489bc7c547c92c844d0e22be7de9f4b801afb2d16677b0a2ec5ff384c20da
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 580
-              end_line: 583
+              start_line: 616
+              end_line: 619
             content_digest: sha256:8160e9c86c0f28ac0061fa3f6b24adfb8529a6cad26e9b6c496e8fbe657bad43
       - id: freshness
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 578
-              end_line: 581
+              start_line: 614
+              end_line: 617
             content_digest: sha256:d994e47b6f64cb0a8e5f7918ef56d7ae777a352e876744251ca78a2fc2e20f3a
   - article_id: d06659b7-7f4c-4aae-8a9a-0d5a9de20642
     path: sop/outputs-and-sites/multilingual-sites.md
@@ -6691,14 +6903,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 235
-              end_line: 241
+              start_line: 287
+              end_line: 293
             content_digest: sha256:4cc7fe699d5d1c1aab0c577c13178be6e9d03d6bd7111ef2e4e96e86e20e932c
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 207
-              end_line: 207
+              start_line: 259
+              end_line: 259
             content_digest: sha256:9aeffb6a9ad225521286c3487341ad31891dfb0f8cc253acbe5d220246f4f099
       - id: workflow
         references:
@@ -6771,8 +6983,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 203
-              end_line: 203
+              start_line: 255
+              end_line: 255
             content_digest: sha256:8f1104dc488a14749fbbe4541da1f4bb86d13c5cc4b1e2a8d9cc82862a51f2ec
   - article_id: 2ff9d5b0-528c-4222-beac-85e3ea3cda8c
     path: sop/outputs-and-sites/page-and-theme-customization.md
@@ -6790,8 +7002,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 606
-              end_line: 613
+              start_line: 642
+              end_line: 649
             content_digest: sha256:f2786cbbc401a0bbb5c90ca64dc6a65d01af054f4efb79fcdc914afc0c046e20
       - id: extensions
         references:
@@ -6812,8 +7024,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 210
-              end_line: 212
+              start_line: 262
+              end_line: 264
             content_digest: sha256:dab992ebcca9a1d0f2dda68b13f6b4dd9ce93af69b46b9904ca62f5417547e74
       - id: floating
         references:
@@ -6829,23 +7041,23 @@ articles:
             locator:
               path: packages/context/docs/guides/page-customization.md
               start_line: 65
-              end_line: 90
-            content_digest: sha256:32a917ebe856781f57873d54c0a60418d5108b149ba764068d161c8160b281c1
+              end_line: 103
+            content_digest: sha256:1d4ae8e3417c5ef8971018060e63f99306d9917250e80403a199b98e1bc41b00
       - id: theme
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/package-outputs.md
-              start_line: 606
-              end_line: 636
+              start_line: 642
+              end_line: 672
             content_digest: sha256:b77c47ba67cad57c98ab75cbfe32b55f4779a644ce00526d9c7adf8496492b27
       - id: check
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/page-customization.md
-              start_line: 92
-              end_line: 103
+              start_line: 105
+              end_line: 116
             content_digest: sha256:23d06fd78e73f73d3f40e5ddcadae9c3cdbc5ff2d027f25242379e27c6fa7444
   - article_id: 3310f7ec-8cd5-4143-b490-76460a842d2a
     path: sop/planning-and-production/managed-mode-and-review-policy.md
@@ -6857,8 +7069,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 562
-              end_line: 569
+              start_line: 575
+              end_line: 582
             content_digest: sha256:96a596620311b7d9d949df9ff68aa0757aaa81f0ae334b4614c5a5b95278c290
           - source_ref: repo:20261012/context
             locator:
@@ -6885,14 +7097,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 564
-              end_line: 569
+              start_line: 577
+              end_line: 582
             content_digest: sha256:22054dff2428cb71392d816564538346ca7b4d6cf0bc399eba8e7925351d63c4
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 593
-              end_line: 609
+              start_line: 606
+              end_line: 622
             content_digest: sha256:69a78e46f486347c06e56ca2b1c2f32d08d60e2e2bf787d0420ba9830a216301
           - source_ref: repo:20261012/context
             locator:
@@ -6905,8 +7117,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 611
-              end_line: 653
+              start_line: 624
+              end_line: 666
             content_digest: sha256:ca2b0c3c15037b93f0d7c2d8205fa74b92fc5e77e73ad2f169aa56366254f2ac
           - source_ref: repo:20261012/context
             locator:
@@ -6945,8 +7157,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 564
-              end_line: 591
+              start_line: 577
+              end_line: 604
             content_digest: sha256:03cdbe17a451f9478c8876931b54ab4de1284a051100102a046af7e17473ad9f
   - article_id: a68b141a-1f2f-449b-97e2-7942fecaf71d
     path: sop/planning-and-production/planning-large-projects.md
@@ -7046,7 +7258,7 @@ articles:
               path: plugins/context/skills/context-plan/references/project-planning.md
               start_line: 174
               end_line: 190
-            content_digest: sha256:546aa887ab330db94838923ecdf2836a629ab530c87eff6124ee037e9299bf7a
+            content_digest: sha256:fc6f0fea02fb8c7702f3bd8f70a59e7fbd4e16b193f086991402449b7445ce6e
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/references/project-planning.md
@@ -7062,8 +7274,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/SKILL.md
-              start_line: 142
-              end_line: 152
+              start_line: 144
+              end_line: 154
             content_digest: sha256:793ff7dc882d03682c417dc75874ee75c84be2fdd7b038bc1490504507b84197
           - source_ref: repo:20261012/context
             locator:
@@ -7077,13 +7289,13 @@ articles:
             locator:
               path: plugins/context/skills/context-plan/SKILL.md
               start_line: 106
-              end_line: 138
-            content_digest: sha256:890c72465176e6c5e01b6d7e03375f2703872344fb91846353df6b9848698f9f
+              end_line: 140
+            content_digest: sha256:e412d7dc0849187267661a3123951747682d3149fa490f36e5aff3b378dda2af
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/references/project-planning.md
-              start_line: 238
-              end_line: 257
+              start_line: 246
+              end_line: 265
             content_digest: sha256:0aac70e33f7d0e01c8ef4a2858ecec560c2d5a284da0bcfc237688f7038e741f
           - source_ref: repo:20261012/context
             locator:
@@ -7096,30 +7308,30 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/SKILL.md
-              start_line: 146
-              end_line: 148
+              start_line: 148
+              end_line: 150
             content_digest: sha256:69339747eccf7e720ef217429b072039b04f81c29ad56591d829c945cb41f9b6
       - id: stages
         references:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/references/project-planning.md
-              start_line: 271
-              end_line: 304
+              start_line: 279
+              end_line: 312
             content_digest: sha256:5a99707edf369ec22e70afc86a5bedb673ab7b8b76d191714502fa30a55773f3
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/SKILL.md
-              start_line: 149
-              end_line: 152
+              start_line: 151
+              end_line: 154
             content_digest: sha256:f63348080638700ae756733a51ae7d070b6c1198e9e367c96d49b70e74664399
       - id: resume
         references:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/references/project-planning.md
-              start_line: 320
-              end_line: 326
+              start_line: 328
+              end_line: 334
             content_digest: sha256:1efd38767e8e8d651165de6ba93b983331ebe84420f8b62e470436162b9a2f6a
           - source_ref: repo:20261012/context
             locator:
@@ -7130,8 +7342,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context-plan/SKILL.md
-              start_line: 146
-              end_line: 151
+              start_line: 148
+              end_line: 153
             content_digest: sha256:45673e41fc684db7eb8d884a68f768b8a64c0ad71a4e3dde9fcfda6f02017dc4
   - article_id: 80ddc71e-bea5-45b3-9a6c-b042566601ad
     path: sop/planning-and-production/start-reports.md
@@ -7298,9 +7510,9 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/production-stage-files.md
-              start_line: 55
-              end_line: 59
-            content_digest: sha256:1e9aafa6719a5a6075554a2ce81e07111d749769b65d7500d5c53553b3312a8f
+              start_line: 59
+              end_line: 63
+            content_digest: sha256:e2287698d77f39959681dbc8080a6385eedcffe1d2405a5772a3dc35fba7804e
       - id: resume
         references:
           - source_ref: repo:20261012/context
@@ -7886,7 +8098,7 @@ articles:
               path: plugins/context/skills/context-plan/references/knowledge-migration.md
               start_line: 125
               end_line: 167
-            content_digest: sha256:ac73639c5795230780d84b3584b45f085869ccf4f39f372b24e976991cade40f
+            content_digest: sha256:af553dcbc2a087f2a946031ce3eb315c1893788179b43ee99de6a87bfe4567aa
       - id: validate
         references:
           - source_ref: note:20261012/usage-practices.md
@@ -8028,8 +8240,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 185
-              end_line: 185
+              start_line: 314
+              end_line: 314
             content_digest: sha256:2dd2f1ec76d99f2b9bdaedfb2a9880abf02e27a1a3bf149457fb176804f59d69
       - id: check
         references:
@@ -8048,8 +8260,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/server.go
-              start_line: 44
-              end_line: 48
+              start_line: 115
+              end_line: 119
             content_digest: sha256:cad54445cf99047e6c48793bf420fcff2fdbecbf30749cf53cfafdd4d2feecfa
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -8110,8 +8322,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
   - article_id: e9c6dca7-c6c3-40f5-8439-726ad9262b15
     path: sop/querying-knowledge/using-packages-in-agents.md
@@ -8252,15 +8464,15 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/repoSources.ts
-              start_line: 93
-              end_line: 128
+              start_line: 105
+              end_line: 140
             content_digest: sha256:ebf82950cfe74a403f7f3796e0e1972227ad1401d93bd9d9f829c9845cae2e11
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/repoSources.ts
-              start_line: 371
-              end_line: 416
-            content_digest: sha256:465942f5e919cfb6c15bf6aa42717240adcb396084417fdc3e772c657bf79e1d
+              start_line: 417
+              end_line: 450
+            content_digest: sha256:16a1ae5f62d6b7b0e597d8b5b695a0e65b70ceff04372c822044b34259854fcf
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-capture-detailed.md
@@ -8271,8 +8483,20 @@ articles:
             locator:
               path: packages/context-cli/src/project/sourceCommands.ts
               start_line: 366
-              end_line: 401
-            content_digest: sha256:811295e5576aba7934968be9693d82d4c371032cdbefc96c4e3ae8d9a5cc247c
+              end_line: 403
+            content_digest: sha256:97a8b3cc68f53c4e3946ace648c5f07c5b3411980ee98919056851031f3287b9
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context-cli/src/project/repoSources.ts
+              start_line: 391
+              end_line: 416
+            content_digest: sha256:f3d2c32f5177020ecb9faa8e81f5d6a074c5bea54b60326a29a0c3d531ce48a4
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context-cli/src/project/repoSources.ts
+              start_line: 738
+              end_line: 768
+            content_digest: sha256:9b3d2b512b6cdf807f95e77cf209ff533e69fa8199d4b295bd63bbe54ee0c08e
       - id: parsers
         references:
           - source_ref: repo:20261012/context
@@ -8304,14 +8528,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 49
-              end_line: 49
+              start_line: 101
+              end_line: 101
             content_digest: sha256:57cdbe07224569cb35de2bdf6ad1abee702c77157a2ff9150519a37de735c466
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 67
-              end_line: 67
+              start_line: 119
+              end_line: 119
             content_digest: sha256:555f9086242498888b6125ed56b4efff929d414badb3d69ed0d52e5a58755793
       - id: later
         references:
@@ -8353,8 +8577,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/sourceCommands.ts
-              start_line: 404
-              end_line: 418
+              start_line: 406
+              end_line: 420
             content_digest: sha256:2837daca6e1a496138435aac64ac8ab5afcfecea24cfdcfb6b566e493a8f9beb
           - source_ref: repo:20261012/context
             locator:
@@ -8371,8 +8595,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 473
-              end_line: 479
+              start_line: 621
+              end_line: 627
             content_digest: sha256:42ce6e0c8adfa255c580c0a560b9f59f1bbed9cdca4dff438d8c5d29483610fd
       - id: capture
         references:
@@ -8391,8 +8615,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 473
-              end_line: 479
+              start_line: 621
+              end_line: 627
             content_digest: sha256:42ce6e0c8adfa255c580c0a560b9f59f1bbed9cdca4dff438d8c5d29483610fd
       - id: sites
         references:
@@ -8495,8 +8719,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/sourceCommands.ts
-              start_line: 467
-              end_line: 475
+              start_line: 469
+              end_line: 477
             content_digest: sha256:40a4def26051c55e3de51ddd443beecf0212df750ba2e02ed6d19eb194169c67
           - source_ref: repo:20261012/context
             locator:
@@ -8531,8 +8755,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 35
-              end_line: 37
+              start_line: 87
+              end_line: 89
             content_digest: sha256:bf9bff270cd768fd35b944bdca1f339950065adf0f339e725f2bce6087544954
       - id: resources
         references:
@@ -8551,9 +8775,27 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 45
-              end_line: 47
+              start_line: 97
+              end_line: 99
             content_digest: sha256:0994df04dd3930dc07f8f792d655e2c31472abd4a6fa60cf8dd4df0282539f5a
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/lark-resources.md
+              start_line: 259
+              end_line: 269
+            content_digest: sha256:190636d1911f77190696d68dd2cc37f7db5e1b1d515f422dbccf08a1bb202ea6
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context-cli/context-workflow/resources/procedures/document-capture.md
+              start_line: 171
+              end_line: 177
+            content_digest: sha256:d70cfa805dfccaa2623acddbe0524233979cc5291795856364b7147f498ed908
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 46
+              end_line: 46
+            content_digest: sha256:ddc21adc0bf57c980f50c2f4ecbbb6b650510c751e85ce4a8e1d81cb97870f2e
       - id: images
         references:
           - source_ref: repo:20261012/context
@@ -8566,8 +8808,14 @@ articles:
             locator:
               path: packages/context/docs/guides/lark-resources.md
               start_line: 232
-              end_line: 244
-            content_digest: sha256:b849fc54081c7763a09d22a92cbfbbb806eae2f88c777d92948535c23dc95542
+              end_line: 257
+            content_digest: sha256:c7cf12791966dbb0709bf198be18f2d31de2873647f9618ceac360ee31f5d0ee
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/lark-resources.md
+              start_line: 268
+              end_line: 269
+            content_digest: sha256:a3e8e5c8e9658e0ce88d4f024e5dd7a9aae79e3d7e57e8c3b11c2759920bd17a
   - article_id: f3b6fd09-85a3-4a4b-9941-23c6eca881f4
     path: sop/registering-sources/notes.md
     collection: sop
@@ -8895,22 +9143,22 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 453
-              end_line: 461
+              start_line: 601
+              end_line: 609
             content_digest: sha256:767e65626142c70e727fdaeb489ec8753f74d60b3993671219cf507a4f90b361
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 492
-              end_line: 496
+              start_line: 640
+              end_line: 644
             content_digest: sha256:79211e00df183ec45a7a5a5e5b375a38c8dbf6bd0d6b57da86c4734887d6abe7
       - id: register
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 463
-              end_line: 479
+              start_line: 611
+              end_line: 627
             content_digest: sha256:0a118ee4b10ffc189e28f1ae45c3060c3d841fa99e98ebd7a229c10c5599b960
           - source_ref: repo:20261012/context
             locator:
@@ -8921,30 +9169,30 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/sourceCommands.ts
-              start_line: 404
-              end_line: 418
+              start_line: 406
+              end_line: 420
             content_digest: sha256:2837daca6e1a496138435aac64ac8ab5afcfecea24cfdcfb6b566e493a8f9beb
       - id: upgrade
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 480
-              end_line: 485
+              start_line: 628
+              end_line: 633
             content_digest: sha256:f47949d3533064fb4fcaf2ea8d5fa2e9ac4a1aa952f1cf6e354d5c8374b7a84a
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 89
-              end_line: 91
+              start_line: 93
+              end_line: 95
             content_digest: sha256:0c104538f818f5bff2e0e66533f532f3763927486d5465778ea955534edaf672
       - id: restore
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 486
-              end_line: 488
+              start_line: 634
+              end_line: 636
             content_digest: sha256:3ce8d32116cc9ae7db7d61f62ea791b21fe18b84223f772b391f14da5dde3ebb
           - source_ref: repo:20261012/context
             locator:
@@ -8957,14 +9205,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 492
-              end_line: 496
+              start_line: 640
+              end_line: 644
             content_digest: sha256:79211e00df183ec45a7a5a5e5b375a38c8dbf6bd0d6b57da86c4734887d6abe7
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/src/project/sourceCommands.ts
-              start_line: 413
-              end_line: 414
+              start_line: 415
+              end_line: 416
             content_digest: sha256:3f7880cc8c859cdc36390630fb2434a859ec6298382b302c0e66008efdc2cf22
   - article_id: sha256:9c860f717092e1a038316a7465118dab3c9aa05db7da7dc6b25a21b386927468
     path: sop/review-and-revision/keeping-pages-as-written.md
@@ -8982,8 +9230,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/production-stage-files.md
-              start_line: 112
-              end_line: 119
+              start_line: 118
+              end_line: 125
             content_digest: sha256:616e59ea18d2ed708e02ab592f7436086409e25f429899ff5e8db8caa08338d4
       - id: ask
         references:
@@ -9004,8 +9252,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/production-stage-files.md
-              start_line: 112
-              end_line: 141
+              start_line: 118
+              end_line: 147
             content_digest: sha256:acd81c2783cf7847ae633cd2f0b57f0c019352b8048fa89e200d86fae801bda0
       - id: decide
         references:
@@ -9026,15 +9274,15 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/production-stage-files.md
-              start_line: 143
-              end_line: 147
+              start_line: 149
+              end_line: 153
             content_digest: sha256:970c755d8348c9cb6c797aa2e192bf2a24e0afd3dabd4e79a36316093c3a7623
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 120
-              end_line: 122
-            content_digest: sha256:26c08707535dcaf4fa8613b51c79e87d53b7398d89b78f1112e963b177543859
+              start_line: 139
+              end_line: 141
+            content_digest: sha256:0426e8ea0695089f65cdd5e55426652fcc01a81b2b55b2b76385ccf71977c64d
   - article_id: 5b6c8717-a113-4829-8d95-76bcc731fcad
     path: sop/review-and-revision/reading-review-reports.md
     collection: sop
@@ -9083,8 +9331,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 101
-              end_line: 102
+              start_line: 153
+              end_line: 154
             content_digest: sha256:6cb0769987865ca66914291cd074ae68f59da7a39c93939a2b8d379ec3856246
           - source_ref: repo:20261012/context
             locator:
@@ -9174,15 +9422,15 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
-              start_line: 63
-              end_line: 69
+              start_line: 65
+              end_line: 71
             content_digest: sha256:1e1591d35d635f141e6451edc31680f13e9005d69207a8b0762ae98f7ceb27cb
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 727
-              end_line: 771
-            content_digest: sha256:051e939233e59912373075b536d741b4f7209337071cc81295464c26e7ff6574
+              start_line: 872
+              end_line: 894
+            content_digest: sha256:285b58cb5c80438d899f7f39b79e7eb4b6a7d0c60b49463728bfa6e838392508
       - id: map
         references:
           - source_ref: repo:20261012/context
@@ -9208,8 +9456,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 741
-              end_line: 745
+              start_line: 889
+              end_line: 893
             content_digest: sha256:f28f073751e109a8e24f671cacd1170e7baebe6d66634ae087d2eac2abe89f3e
           - source_ref: repo:20261012/context
             locator:
@@ -9222,9 +9470,9 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 747
-              end_line: 796
-            content_digest: sha256:31e531d420fcb14c1031136941e85c3984aabaaa9bf837be9ab1719d45e0aa5b
+              start_line: 867
+              end_line: 897
+            content_digest: sha256:2bd4edb01466124f0aedc531f32accca7a9427c8dac892ff12ecce2698f96c27
       - id: record
         references:
           - source_ref: repo:20261012/context
@@ -9249,8 +9497,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
-              start_line: 43
-              end_line: 47
+              start_line: 45
+              end_line: 49
             content_digest: sha256:ca450367ccc2ac55da746c3ec9b870da6fba19a7eff69c438041cab1967e441a
       - id: which
         references:
@@ -9269,8 +9517,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 308
-              end_line: 314
+              start_line: 311
+              end_line: 317
             content_digest: sha256:eb41d5c1f17ec059f45f431d4ef3894f44d12cc205e907783062d1e8dc8881c3
       - id: how
         references:
@@ -9278,25 +9526,25 @@ articles:
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
               start_line: 9
-              end_line: 18
-            content_digest: sha256:b23ef992995b99db7e7e6a7ef48388523c9d4512955540fef2be2a93028c174b
+              end_line: 20
+            content_digest: sha256:b341e836a870a794a26ab5d44baf1b707c9f1fe11df7f30f5bf42d75d3fd5a2c
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
-              start_line: 28
-              end_line: 41
+              start_line: 30
+              end_line: 43
             content_digest: sha256:5e0da281c482a4a82bb3c3e613e5b5ba10519a447a3dc48894470bbc12ab6386
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
-              start_line: 138
-              end_line: 148
+              start_line: 140
+              end_line: 150
             content_digest: sha256:d1a1c902ada02c143ded7ef0ef7026e915bc1a76cf6f5817632d23130dbad2cc
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
-              start_line: 167
-              end_line: 172
+              start_line: 169
+              end_line: 174
             content_digest: sha256:6bd68452652c832f9821466dc5b1dc17cd77f2609589dbc6fc1814758c2b0cd9
           - source_ref: repo:20261012/context
             locator:
@@ -9307,22 +9555,22 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 45
-              end_line: 45
+              start_line: 97
+              end_line: 97
             content_digest: sha256:244c1de2241332969db25680315a6b5c72fe8f56894e4471d8ac04211720413a
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 60
-              end_line: 62
+              start_line: 112
+              end_line: 114
             content_digest: sha256:e2d82f04673bdac25ad132dfcd004b84d2a19200c8879a10002fcd3d5cf45728
       - id: move
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/approved-revision.md
-              start_line: 63
-              end_line: 69
+              start_line: 65
+              end_line: 71
             content_digest: sha256:1e1591d35d635f141e6451edc31680f13e9005d69207a8b0762ae98f7ceb27cb
           - source_ref: repo:20261012/context
             locator:
@@ -9368,28 +9616,28 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 185
-              end_line: 245
-            content_digest: sha256:d22ec2c2a582482a43acf4f9f277284734f3b6aac91590e898f28fdf18ba8685
+              start_line: 314
+              end_line: 435
+            content_digest: sha256:03ed6a7cbeb485b5d6c0fce87e97d49d81c54e1602f7034f394c333f6c989e62
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/visibility.go
-              start_line: 14
-              end_line: 14
+              start_line: 22
+              end_line: 22
             content_digest: sha256:a412055e4586a007b3010218debdd98fc71efe540950db2db2b3bcfe96b28c6c
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
       - id: providers
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/sso/community.go
-              start_line: 39
-              end_line: 82
+              start_line: 44
+              end_line: 87
             content_digest: sha256:c964870a981e53d8debd7774c4d7a7418927cf2a274ce326bc255b1623a125f2
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -9416,73 +9664,97 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/sso/community.go
-              start_line: 27
-              end_line: 38
+              start_line: 32
+              end_line: 43
             content_digest: sha256:47461b8fde375f5b5f2fe6f12c427c1fc8c9e67766e68945e69d73df669a9e1e
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 90
-              end_line: 103
+              start_line: 93
+              end_line: 106
             content_digest: sha256:7e66e06d035ebf5e308ea0c214949e454a37c48301b8e2c8655a03490215221b
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/visibility.go
-              start_line: 14
-              end_line: 14
+              start_line: 22
+              end_line: 22
             content_digest: sha256:a412055e4586a007b3010218debdd98fc71efe540950db2db2b3bcfe96b28c6c
       - id: sessions
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/sso/handler.go
-              start_line: 118
-              end_line: 124
+              start_line: 133
+              end_line: 139
             content_digest: sha256:033679afb750bd3da821df6de6a24baff998e03e4d5182b0edfdb095515c47fe
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/sso/api_key_auth.go
-              start_line: 20
-              end_line: 69
-            content_digest: sha256:14094d87ee033ae75114500c4801a67d57a1a72973a0363f631704ce5b02ae44
+              start_line: 13
+              end_line: 33
+            content_digest: sha256:f478331eff87591e578e90af677fdfee53f64c76b9b11c96dc0692f954befc39
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 132
-              end_line: 132
+              start_line: 139
+              end_line: 139
             content_digest: sha256:3d88c25b07f81785b23f0b0781e13fa598c9b865ceed73bdb51bac31b29b8e47
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/sso/api_keys.go
+              start_line: 95
+              end_line: 103
+            content_digest: sha256:7a2c527cbcce76c1781b1af74e05e7c60562526170f780d269162f95c7901892
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 153
+              end_line: 160
+            content_digest: sha256:503a5b9aff113959b7761398bd9dafd819e0c197f84e2f8f80e32633b1c169c2
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/contract/errors.go
+              start_line: 50
+              end_line: 53
+            content_digest: sha256:0a9ba5b209fe4f965e5fcff1c76ed644176b0ad760df87517719204016affafc
       - id: errors
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/website_access.go
-              start_line: 103
-              end_line: 115
-            content_digest: sha256:df6f989e317f45b4876eb0df40ba385d3d5cd01b7d470125d798c100687d81f4
-          - source_ref: repo:20261012/sourcegraph
-            locator:
-              path: internal/httpserver/runtime.go
-              start_line: 201
-              end_line: 201
-            content_digest: sha256:5f07740cfde13d499c8dc8c85f3934879465b37a82b4b1a2abe979cd7ef9f624
+              start_line: 161
+              end_line: 183
+            content_digest: sha256:06047b5ea3aea016486e50ea1371e34fd8a5e2f755b34235a674573c2d4e536e
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 90
-              end_line: 103
+              start_line: 93
+              end_line: 106
             content_digest: sha256:7e66e06d035ebf5e308ea0c214949e454a37c48301b8e2c8655a03490215221b
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/httpserver/runtime.go
+              start_line: 345
+              end_line: 352
+            content_digest: sha256:6615f4955613bfff599357beeb3848242e484581aaddcbf56088d07f4dddfc98
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/contract/errors.go
+              start_line: 50
+              end_line: 53
+            content_digest: sha256:0a9ba5b209fe4f965e5fcff1c76ed644176b0ad760df87517719204016affafc
   - article_id: 154d582d-953d-40e3-afd5-f214c2c17909
     path: sop/source-graph/connecting.md
     collection: sop
@@ -9499,23 +9771,29 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 462
-              end_line: 462
+              start_line: 771
+              end_line: 771
             content_digest: sha256:d91beafafc635ff2c0d5f527c81b6a7092d5024ad4386264c0c2b1067d74ef44
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: web/assets/clients.js
               start_line: 1
-              end_line: 21
-            content_digest: sha256:c441fd8f5b7c1b636628bf2c26927d1e87fa819d917b075118239a6ba0e4ec82
+              end_line: 30
+            content_digest: sha256:7ab5a4af7e7753435a2fea9c82bf6607f174f8f8225c34ae6df5f0fc4d08ad8f
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 164
+              end_line: 166
+            content_digest: sha256:baf040ae576fbff29e5a989cc2076eac6bafbde02cbad2c8bdabd131f95de02c
       - id: mcp
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: web/assets/clients.js
               start_line: 1
-              end_line: 21
-            content_digest: sha256:c441fd8f5b7c1b636628bf2c26927d1e87fa819d917b075118239a6ba0e4ec82
+              end_line: 30
+            content_digest: sha256:7ab5a4af7e7753435a2fea9c82bf6607f174f8f8225c34ae6df5f0fc4d08ad8f
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/plugin_connection.go
@@ -9526,8 +9804,20 @@ articles:
             locator:
               path: internal/httpserver/preparers.go
               start_line: 1
-              end_line: 52
-            content_digest: sha256:acdb2e0e968f4f2d9ac6cf81044612fc2387556848eae4d2ac4cda92ba558f21
+              end_line: 29
+            content_digest: sha256:43c684975d410d72346be610ab16bde90b8f555a5966354a9f97b8bdf0aa535b
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: README.md
+              start_line: 67
+              end_line: 75
+            content_digest: sha256:2c0b2525ea664cb7efc7a5051aaabd19c0d75438f720e101dc5b6b6f05fb8c4b
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 145
+              end_line: 151
+            content_digest: sha256:3b98ef8a6f425f987b96f275cde4400126bc07001bac556062acb0775ecb4134
       - id: evidence
         references:
           - source_ref: repo:20261012/context
@@ -9547,29 +9837,41 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
       - id: credentials
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 185
-              end_line: 245
-            content_digest: sha256:d22ec2c2a582482a43acf4f9f277284734f3b6aac91590e898f28fdf18ba8685
+              start_line: 314
+              end_line: 435
+            content_digest: sha256:03ed6a7cbeb485b5d6c0fce87e97d49d81c54e1602f7034f394c333f6c989e62
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/repo-service/main.go
-              start_line: 120
-              end_line: 132
+              start_line: 124
+              end_line: 136
             content_digest: sha256:4bd5108b82a9e3b0a4fba583988b7eb4aea673661ae48becffe729cab6c86eef
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: cli/README.md
+              start_line: 19
+              end_line: 26
+            content_digest: sha256:d6def06e0c0e3e3e79757d6ea551abb3223ac618222f3174d1374b5705b31a0a
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 153
+              end_line: 160
+            content_digest: sha256:503a5b9aff113959b7761398bd9dafd819e0c197f84e2f8f80e32633b1c169c2
       - id: versions
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -9587,8 +9889,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/server.go
-              start_line: 65
-              end_line: 65
+              start_line: 136
+              end_line: 136
             content_digest: sha256:5a60b34548a1165b1ab6f5658e2782a784d182259efe032253ea22aa51b90a30
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -9599,35 +9901,35 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 804
-              end_line: 804
+              start_line: 820
+              end_line: 820
             content_digest: sha256:e2d24e3a0b763883d9ed5daa8c28cca1364e4441bcd6e401271a77bdcac9793e
       - id: http
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 253
-              end_line: 253
-            content_digest: sha256:a67cff8c83362d0aec1179aef6af8983c2072047dcb340af7f8bc0fe4d96c641
+              start_line: 443
+              end_line: 443
+            content_digest: sha256:fe6e95ff5e4d9e4018f158fa221648b9d835c91d48bbddbcf090c8218c1becf6
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 462
-              end_line: 462
+              start_line: 771
+              end_line: 771
             content_digest: sha256:d91beafafc635ff2c0d5f527c81b6a7092d5024ad4386264c0c2b1067d74ef44
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/website_access.go
-              start_line: 19
-              end_line: 19
+              start_line: 23
+              end_line: 23
             content_digest: sha256:d7b1ec8e7907ca8d25454438b6c93917eaaabf7e5ea399f485470485e1673d7d
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/contract/types.go
               start_line: 1
-              end_line: 46
-            content_digest: sha256:9f476f3252d08677e140664d7bb27c2660efcbc167597892841ef0b79d196c71
+              end_line: 53
+            content_digest: sha256:a3de4fd7dd06756c5e7ec6db9547a21998af736fe7b2f649eefcc7986d39319a
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -9639,23 +9941,29 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/sourcegraph-cli/main.go
-              start_line: 24
-              end_line: 162
-            content_digest: sha256:78251b0ac375e0463976e53e94d5d5b8eeee5faf4837ed8fa2f6b682ee26a03c
+              start_line: 26
+              end_line: 164
+            content_digest: sha256:11d0056a1500b0ae21c996c30a57ccdffff821275d9a41843c2e4bfbb3aab5b4
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
               start_line: 10
               end_line: 10
             content_digest: sha256:bb7e2fb35624a45b0987f6be4a8540debba11c906a1ef48e84ccd8cf4d2715e2
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: cli/README.md
+              start_line: 1
+              end_line: 9
+            content_digest: sha256:f8d4fb7efd914877720b0ab25c2c8329c0a199085b83a5d757f55c761c07cf97
       - id: loop
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/mcpserver/server.go
-              start_line: 44
-              end_line: 75
-            content_digest: sha256:3a1bcdd9ff7d6236ceb766419bb690c9df428504c48d5743f84160a60c053c3a
+              start_line: 115
+              end_line: 146
+            content_digest: sha256:095291258c0acd8b21d4c3bd36976396afab02f43d6a15c2ac2652b5e7633143
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -9665,9 +9973,15 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 160
-              end_line: 168
-            content_digest: sha256:4d68b03e36d09a8270e6912c477ae8198133e6c628ad273eddf48340124332c6
+              start_line: 266
+              end_line: 275
+            content_digest: sha256:027f752e926d4a95e1c131ba8161aef8b0470bab5bf26a35c13d7d26db606b11
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/service/scoped_search.go
+              start_line: 184
+              end_line: 189
+            content_digest: sha256:b89d678f1c8c25a1bcbe5ff7f228d9692c75f7061903fbfd75ba1e35651283e0
   - article_id: 21b1ee4b-5485-4486-8e5c-60598d6e8dea
     path: sop/source-graph/introduction.md
     collection: sop
@@ -9684,8 +9998,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 41
-              end_line: 43
+              start_line: 44
+              end_line: 46
             content_digest: sha256:28ceb0ef086ce3f018cc0c6f1cded04a4db03410a33cb102e3d376ef3dcdaa46
           - source_ref: note:20261021/mcp-query.md
             locator:
@@ -9704,8 +10018,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 38
-              end_line: 40
+              start_line: 41
+              end_line: 43
             content_digest: sha256:4e65fd32597d53da2d21ddfc1b822721e054cfec6c4e81759740dacc83a5b961
       - id: what
         references:
@@ -9713,8 +10027,8 @@ articles:
             locator:
               path: README.md
               start_line: 18
-              end_line: 26
-            content_digest: sha256:6da412a50785706a086b67dadba1f8993682cb72271427f784f514b1ce4546d9
+              end_line: 29
+            content_digest: sha256:e83ed9d50cda8b02cc5fd82d34341ec099082f89a226bef171a2104a26e9d672
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -9730,8 +10044,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -9739,6 +10053,12 @@ articles:
               start_line: 7
               end_line: 13
             content_digest: sha256:8c9f077c5ad9c9fbb5db0b21d182a3341f15ee3ae56ee0e75d787ff2303f1ba4
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: README.md
+              start_line: 26
+              end_line: 28
+            content_digest: sha256:ed6f3dbad6968708c50159410914d8b442aec4ea331f79021cb91779f826f0a5
       - id: context
         references:
           - source_ref: repo:20261012/context
@@ -9764,22 +10084,22 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 81
-              end_line: 92
+              start_line: 94
+              end_line: 105
             content_digest: sha256:2cef9d386679fa728970114b916cfffc91e47d55e4f99d91bb92975588f6c30d
       - id: start
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 41
-              end_line: 64
-            content_digest: sha256:e74c023e50866afb63721289ed103c79c029ea8500d7212dfba2387a2c846390
+              start_line: 44
+              end_line: 77
+            content_digest: sha256:fc472dac63e6167cf9b36b1c07affab7e36d0733b1bdcaceb5746febfae925d5
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 66
-              end_line: 79
+              start_line: 79
+              end_line: 92
             content_digest: sha256:0482940f4976ee9ca7828ecabe6feb726ac76ee96627665317de49e280c83430
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -9793,13 +10113,19 @@ articles:
               start_line: 5
               end_line: 9
             content_digest: sha256:57eca29155dfebc5bb5156ea159d1e73b434844825cef1d1ef01300295d7739a
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: README.md
+              start_line: 67
+              end_line: 75
+            content_digest: sha256:2c0b2525ea664cb7efc7a5051aaabd19c0d75438f720e101dc5b6b6f05fb8c4b
       - id: next
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 96
-              end_line: 114
+              start_line: 109
+              end_line: 127
             content_digest: sha256:1a072519ef64e755aaa9172fb07051242dbf8af0703204719357afcd7f7787de
           - source_ref: note:20261021/mcp-query.md
             locator:
@@ -9823,37 +10149,49 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/worker.go
-              start_line: 25
-              end_line: 57
+              start_line: 27
+              end_line: 59
             content_digest: sha256:fc330c02028f054073a6b1e8b244eb46b261b7c498d7828fe586a128be8b4126
       - id: health
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 136
-              end_line: 166
-            content_digest: sha256:5d4280a7a17057bea1c48819d8e74054e61395443dc4a2f2a6f0e9d48078c8a0
+              start_line: 255
+              end_line: 295
+            content_digest: sha256:d9a952f1915bb868ad2649cc7862d72ada0a65a77eb02d486e937ec31e0950d8
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/querylog/log.go
               start_line: 15
-              end_line: 32
-            content_digest: sha256:d0236644daa7766c1174d4596fc3b01049de1ac6f97c77a811f26a70598d2507
+              end_line: 33
+            content_digest: sha256:5ce90ba553437615ea632ad04bde6b33eb3b5d9d5e678c0690c39d1a404550fe
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
-              start_line: 53
-              end_line: 59
+              start_line: 55
+              end_line: 61
             content_digest: sha256:37bcb7d7cbf81288a96c14c7822660701c8cc9db349e765b829153b656f4269f
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/deployment.md
+              start_line: 25
+              end_line: 25
+            content_digest: sha256:f06926f8bd4f1f0dd20dce09662b8183da373b6457de4e1067d1fee94ff47ec8
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: DEVELOPMENT.md
+              start_line: 46
+              end_line: 46
+            content_digest: sha256:c8f307ef0e542fd424ae32b60cc97f757481a92ed000c55720dea781e4cd6c70
       - id: jobs
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/control/jobs.go
               start_line: 1
-              end_line: 50
-            content_digest: sha256:ffc6fc399f7358d2cfc4649ab4d98e00650eed1ff9ee7aeaabfb5e44b66bda5b
+              end_line: 99
+            content_digest: sha256:d10cd7553fcbbf794ca9e646382743fbbb8c8192abb521cdb726b4f112796f6c
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/control/job_failures.go
@@ -9863,34 +10201,34 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
-              start_line: 53
-              end_line: 57
+              start_line: 55
+              end_line: 59
             content_digest: sha256:444f53d7df7d26205a35dad382476cddceccf7067b34fed0cc32ed14d99877a7
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/worker.go
-              start_line: 163
-              end_line: 189
-            content_digest: sha256:78133a37a38066d681bcdf84bc75ec94daf66be279b06b962214ce618cf7423c
+              start_line: 171
+              end_line: 203
+            content_digest: sha256:1fcc8c82d408398c3685dc43feaa3738b7bfe9644afb53bd1c651c4a487f1717
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/worker.go
-              start_line: 21
-              end_line: 57
+              start_line: 23
+              end_line: 59
             content_digest: sha256:1fd11129bd309a6a42ea15cffc9bb944c863c2f88eae5c1b9396c44016758b67
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 232
-              end_line: 293
-            content_digest: sha256:60ecd4188db6c746047630495c3d1b6b90c412694dee5bbb4ce9cb34a21c5980
+              start_line: 259
+              end_line: 352
+            content_digest: sha256:f9d913991ca55d752bea3b6911f8d8d7d730f4844a4f2c0946f12521f0e83b94
       - id: retention
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/control/jobs.go
-              start_line: 100
-              end_line: 140
+              start_line: 150
+              end_line: 190
             content_digest: sha256:b70650a9c8d7822b7995586a8d9416a3ce9fe3b24872563e8cd4bff939872dbf
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -9907,9 +10245,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 18
-              end_line: 41
-            content_digest: sha256:c2bd7c52a56ac629f61f64004da76513b02d167b189f39b74c49600df03cf960
+              start_line: 20
+              end_line: 43
+            content_digest: sha256:3e11f0e40c1e3f4ae4f1a4b87b7bf796255fed93667d5e99fdcc22a6f0b4e5f2
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -9921,21 +10259,27 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 41
-              end_line: 60
-            content_digest: sha256:3f29a03e212d516bbc93f1618a64b908582d4e9e4c198a84f6eacb33951fd553
+              start_line: 71
+              end_line: 90
+            content_digest: sha256:eb9f8417c7d61d9e066b10cf7e6cb8055d90e2c2835afae97fcc1687abc7bed8
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/website_access.go
-              start_line: 57
-              end_line: 108
-            content_digest: sha256:d83b9d16b221854625f147345f605f57e0cbe9a67002316af7f163b5787ec23c
+              start_line: 61
+              end_line: 167
+            content_digest: sha256:ef0efdd50a1413ecd7bae86e03d7ed211aa33e4d5498e1730ed77e981de944ad
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 134
-              end_line: 134
+              start_line: 141
+              end_line: 141
             content_digest: sha256:537fc2975e3422e11e5c4a6ff3772332091938c1b86863d8559dd9397f988d1f
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/deployment.md
+              start_line: 23
+              end_line: 23
+            content_digest: sha256:e95acb61cc77d755c48d6495b36ccfc1c0077890f4f55b6bd8c3ee87a6385383
       - id: disk
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -9947,27 +10291,27 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 84
-              end_line: 100
-            content_digest: sha256:cf0f9e22c2cb757569cb9f5fd9dfdaf5a20ff4b85566486b337f9a759a083659
+              start_line: 86
+              end_line: 105
+            content_digest: sha256:2510b025173727f3517201793dc210ac2588119d60eebccbd1a3f59dfd29c6a0
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 214
-              end_line: 293
-            content_digest: sha256:7549a6c8bf785e7b425e9014158b24e79508ef4418878e161099b6c6f3509f8c
+              start_line: 237
+              end_line: 352
+            content_digest: sha256:c1a915b081413eed00085fd580de95231aebeaf3bd07fe313e8ede27536c049f
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 333
-              end_line: 363
-            content_digest: sha256:c4031f019d60475809d40af4ccfad43e823231b5070215a21ddd445dd015636d
+              start_line: 646
+              end_line: 686
+            content_digest: sha256:0783c76f4ddb7f87a896310fbdf0ba586aee4f0e53c7955b7be90cad1fe4927e
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/collection.go
-              start_line: 115
-              end_line: 149
-            content_digest: sha256:70f9a1139299addd3ad6ed120879fc2d8f68d6ad119125778985ce7184414c62
+              start_line: 123
+              end_line: 170
+            content_digest: sha256:dfd843e1a490252d7d39f43661b535ed80342e201bb9dd22595d9a2e80625977
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
@@ -9977,9 +10321,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 199
-              end_line: 250
-            content_digest: sha256:2f8e12a02fd04497e85d3c9365bd7e2363f7a6944d11cf65305d154fedd50406
+              start_line: 202
+              end_line: 261
+            content_digest: sha256:6b1d9d2769e9575a955127839d5bde95cc5006a29430946df17e7bf5201ac6d2
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -9997,9 +10341,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/cleanup.go
-              start_line: 17
-              end_line: 35
-            content_digest: sha256:456ac8db124449a04b72d9bd1b1d4d5c8fa13f47ac679faa0be1da3f3db7db79
+              start_line: 18
+              end_line: 39
+            content_digest: sha256:00549cb2dc09c89bcb47d34ad91f14ff6bfc76e700dc15bd72deb0f060855b3d
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/snapshots.md
@@ -10017,27 +10361,21 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/service.go
-              start_line: 316
-              end_line: 377
-            content_digest: sha256:2e17d02946530d5376bbe65112e0f6775b7f98a7f3e0c70f187a96b2e2c8ee25
+              start_line: 588
+              end_line: 655
+            content_digest: sha256:b582d4aedced81e09ba71003f90b878bf34ea605c1687e7776a29ce0b14c4b71
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 232
-              end_line: 293
-            content_digest: sha256:60ecd4188db6c746047630495c3d1b6b90c412694dee5bbb4ce9cb34a21c5980
+              start_line: 259
+              end_line: 352
+            content_digest: sha256:f9d913991ca55d752bea3b6911f8d8d7d730f4844a4f2c0946f12521f0e83b94
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/refs.go
-              start_line: 585
-              end_line: 621
+              start_line: 596
+              end_line: 632
             content_digest: sha256:3d5f8aa831f37a3b0f2d81e082fd8c34cec4939c9dfaa4b79aef97e49f2723f5
-          - source_ref: repo:20261012/sourcegraph
-            locator:
-              path: docs/snapshots.md
-              start_line: 1
-              end_line: 25
-            content_digest: sha256:1c1f7138ade77b1f3ffdfb722f87094400210d9a2462aac2723fa247002ee484
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
@@ -10047,9 +10385,15 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 103
-              end_line: 103
+              start_line: 106
+              end_line: 106
             content_digest: sha256:cc4555884528b0632587e452973463f2dac528e2ab03571e01b73c9f68d2fa66
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/service/scoped_search.go
+              start_line: 184
+              end_line: 189
+            content_digest: sha256:b89d678f1c8c25a1bcbe5ff7f228d9692c75f7061903fbfd75ba1e35651283e0
   - article_id: 56556e26-509e-4b66-a927-11c76940f7e9
     path: sop/source-graph/registering-repositories.md
     collection: sop
@@ -10060,9 +10404,9 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/runtime.go
-              start_line: 319
-              end_line: 319
-            content_digest: sha256:002a938e6ad085ec0b54b4e7e1b42c48c4192c3cd1258888816a87a88497a59e
+              start_line: 536
+              end_line: 536
+            content_digest: sha256:7778d2eaf1a2d742922c0f1b2a20629b84179511fa486e0a36ec8987531abee8
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/managers.go
@@ -10072,29 +10416,47 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 119
-              end_line: 132
-            content_digest: sha256:20f94cc88b8629b73f94d659e5bf09df796f0694971c33a12f77364ba9b059a5
+              start_line: 126
+              end_line: 139
+            content_digest: sha256:62e5f47fb6a06fc8be683a17b54352d0bc152676251e035210cfc9cea4d9a2f1
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 108
+              end_line: 110
+            content_digest: sha256:2627784c9b8439861f022532ab54f104c5d39015d752dfa8262ff95a7b361242
       - id: fields
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/httpserver/registration.go
               start_line: 1
-              end_line: 56
-            content_digest: sha256:43db0fba494fadd936b5b2d10f5b0f9b30d443ceca0c52cad448047621c13906
+              end_line: 58
+            content_digest: sha256:c77c6e29880a027faa830c8ec30eb5ee776bd9cdf05d6be92a3919de11814535
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/service.go
-              start_line: 157
-              end_line: 238
-            content_digest: sha256:a84237a781704d52b7293c3bde4ee248bb43f15b0b357343d7a1662920b681a3
+              start_line: 276
+              end_line: 379
+            content_digest: sha256:0f2c8393612a91eece3c3c27cde9aaa45b8043250b87963d603dadc7a4827542
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/control/model.go
-              start_line: 61
-              end_line: 61
+              start_line: 89
+              end_line: 89
             content_digest: sha256:27edc0b850c8924b428f07e51aa24fd5b0c06cf15ede8ea018ff70c6c769c457
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: internal/httpserver/registration.go
+              start_line: 10
+              end_line: 24
+            content_digest: sha256:0de011878e471403e6751c3490e8f9dc478aeaa053c3b3fb5af5efcba61f7c2c
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: cli/README.md
+              start_line: 44
+              end_line: 46
+            content_digest: sha256:aa31a0240bebd8bfc423eac8dce9ee67539bdcb56bedcb59763ae16776f591c8
       - id: code-sources
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -10107,16 +10469,16 @@ articles:
             locator:
               path: internal/httpserver/registration.go
               start_line: 1
-              end_line: 56
-            content_digest: sha256:43db0fba494fadd936b5b2d10f5b0f9b30d443ceca0c52cad448047621c13906
+              end_line: 58
+            content_digest: sha256:c77c6e29880a027faa830c8ec30eb5ee776bd9cdf05d6be92a3919de11814535
       - id: private
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/codecredentials/manager.go
-              start_line: 99
-              end_line: 160
-            content_digest: sha256:d5bc92230f6ce069fa8018eee26f4e605dbd179ba0c536b17e325bba16704b67
+              start_line: 108
+              end_line: 172
+            content_digest: sha256:7abea82d46e0664878925a3a5709989c2d35607b3166360931e5158aa716be08
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/code-sources.md
@@ -10126,8 +10488,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/interfaces.md
-              start_line: 86
-              end_line: 88
+              start_line: 89
+              end_line: 91
             content_digest: sha256:8f9fb8e0ac9bc96eb6ab58d13f2a931d2f8a0c8fde01c451a3f99a02250bd405
       - id: monorepo
         references:
@@ -10142,32 +10504,32 @@ articles:
               path: internal/gitstore/partial.go
               start_line: 15
               end_line: 59
-            content_digest: sha256:d1b57a380b9c4a2217ab29417009784ce2867f778ceef44a639f6cf59c5c80ce
+            content_digest: sha256:8d24a380371ee0089f27e0608f1b70e71c18218355c6e2b1645d1399e69b51c9
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/scoped_search.go
-              start_line: 90
-              end_line: 107
-            content_digest: sha256:411d7a15871c0409a19249c68fdba694b8d21750362a2701f3aef36c0d165dee
+              start_line: 125
+              end_line: 142
+            content_digest: sha256:e90dedc83622ab966794e97b1789d99853c85eb4435e06a05942e961884b782e
       - id: after
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/schedule.go
-              start_line: 155
-              end_line: 230
-            content_digest: sha256:7c62fd156c0a792cdb777b66d6938f5f2ea05b44299ff5e936c59e909010be12
+              start_line: 209
+              end_line: 260
+            content_digest: sha256:fed37e3b7ca4131c0313fb2164f11f12f53fed5a484fdcf65648d2409e49a90d
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/management.go
-              start_line: 75
-              end_line: 175
-            content_digest: sha256:3571c607425fbf08b2da5dfb7b32ddb9b5117b07c8409ef15fe79cf5746657c2
+              start_line: 84
+              end_line: 204
+            content_digest: sha256:aade7bfaf3101a1f6dccd5efcfa4b5ea7ef141b7b8fbbe1bb5bd87b2cda4a689
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/repo-service/main.go
-              start_line: 174
-              end_line: 183
+              start_line: 178
+              end_line: 187
             content_digest: sha256:08d9719b0384e94e3b2519cc1a9d14138540257860dc59f1a7fef70c5c9035f9
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -10181,6 +10543,12 @@ articles:
               start_line: 34
               end_line: 44
             content_digest: sha256:ebc8d6f6e46ad9b8ec9ead045be65e91f3ac77260b617e127f3cfb4f62ce8b29
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/interfaces.md
+              start_line: 177
+              end_line: 178
+            content_digest: sha256:5e4f034acc7b7c15f30622626d5ac0243b47b390f30ba800a5af0fc9c6417fcd
       - id: snapshots
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -10192,32 +10560,32 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 18
-              end_line: 41
-            content_digest: sha256:c2bd7c52a56ac629f61f64004da76513b02d167b189f39b74c49600df03cf960
+              start_line: 20
+              end_line: 43
+            content_digest: sha256:3e11f0e40c1e3f4ae4f1a4b87b7bf796255fed93667d5e99fdcc22a6f0b4e5f2
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/eviction.go
-              start_line: 282
-              end_line: 282
+              start_line: 329
+              end_line: 329
             content_digest: sha256:d4d92fa5f02922d5699010eb7b6a68ab915b1a6c2d196d8f4afff4f2e56ac227
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/snapshots.go
-              start_line: 103
-              end_line: 128
+              start_line: 159
+              end_line: 184
             content_digest: sha256:0bf00e8d942620beb67e19d3e9a5d60a5bf5f0c83840cd78c8a15b916602d8a2
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/service/management.go
-              start_line: 27
-              end_line: 33
+              start_line: 31
+              end_line: 37
             content_digest: sha256:6a1ee8867a006192fbda81352bd075a5106a5c412b090a674cd5ea22011f495f
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: web/assets/repo-page.js
-              start_line: 205
-              end_line: 205
+              start_line: 254
+              end_line: 254
             content_digest: sha256:0477af2e12b1baf310984b1d203f9e366d66db1a2c7ad924ab17e883c1ab6076
   - article_id: ee8e6608-6a4a-4146-b856-467974297a1d
     path: sop/source-graph/self-hosting.md
@@ -10229,8 +10597,8 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 66
-              end_line: 79
+              start_line: 79
+              end_line: 92
             content_digest: sha256:0482940f4976ee9ca7828ecabe6feb726ac76ee96627665317de49e280c83430
           - source_ref: repo:20261012/sourcegraph
             locator:
@@ -10244,8 +10612,8 @@ articles:
             locator:
               path: DEVELOPMENT.md
               start_line: 5
-              end_line: 49
-            content_digest: sha256:20e1427fafdb1c724e9a651da585c0f64610026b6fcf58eb0f5b24e858628644
+              end_line: 50
+            content_digest: sha256:88caa0533d57d1871237166558ef3ed7312e0b36d6376ad536bf71ee2fea56a6
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/snapshots.md
@@ -10263,15 +10631,15 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: README.md
-              start_line: 82
-              end_line: 93
+              start_line: 95
+              end_line: 106
             content_digest: sha256:f9dde5d59af3e01079197f02c373ca1f91269ae5ffd473cecac13a6ae9e63206
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: internal/gitstore/fetch.go
-              start_line: 217
-              end_line: 234
-            content_digest: sha256:b58549c044af5d4724a737a4a606a7a691a302f0abfd3002f05ef5cf75dbb1d2
+              start_line: 189
+              end_line: 269
+            content_digest: sha256:6c2a8386f3e240c3658c38e879273600cefb14da0fea15dd72501989bd4ac9ec
       - id: single
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -10323,35 +10691,41 @@ articles:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
-              start_line: 33
-              end_line: 37
+              start_line: 35
+              end_line: 39
             content_digest: sha256:0185af01e4995c4a21af42b73dcdae74cbf8e14541b1c088967d4a234c0804a0
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
-              start_line: 61
-              end_line: 72
+              start_line: 63
+              end_line: 74
             content_digest: sha256:f8248f1f5b51b84aaa3200732f127eddd993b4db8289249cda0f446454aa3a04
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: cmd/repo-service/main.go
-              start_line: 64
-              end_line: 132
-            content_digest: sha256:a838eab83ed3633467d62cd4c7fe814f5bf462f3d00ef470abcbd364b54307e2
+              start_line: 65
+              end_line: 136
+            content_digest: sha256:0ed2089bb48dfe3ed7f36f16072a23f90f3c2321d297c3a4640601c44b3a8bf3
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: DEVELOPMENT.md
+              start_line: 33
+              end_line: 33
+            content_digest: sha256:3cf49243533309284c937d7c77d228e09e23f8d5b5c67fa0502706655668b95d
       - id: fly
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: fly.toml
               start_line: 1
-              end_line: 39
-            content_digest: sha256:c54802ab01e1a76c6a4f97dd48b1a0a6149243384acfde2d06f570dd174a99fd
+              end_line: 41
+            content_digest: sha256:3f7c19f526716494ba287e2f81d7f5a1a3b386b6f8a637b96acb25d99fe147b0
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
               start_line: 19
-              end_line: 31
-            content_digest: sha256:67e5305f252e584a1db596aadfaace824ca80ddb0f8bb3d003e57e00d8faee8d
+              end_line: 33
+            content_digest: sha256:fa9be7885fa22f40fbef517ca5bf3661ca502769ee500c850fec912e53a120f5
           - source_ref: note:20261021/mcp-query.md
             locator:
               path: mcp-query.md
@@ -10364,13 +10738,19 @@ articles:
               start_line: 13
               end_line: 24
             content_digest: sha256:a0f55ec34716cb6aeb63f9630c30e4de89a64bd0665a73a6377c2d70e4eae5fe
+          - source_ref: repo:20261012/sourcegraph
+            locator:
+              path: docs/deployment.md
+              start_line: 23
+              end_line: 25
+            content_digest: sha256:924a1ad14ae1310e7babcc42685acc157af79191dc7d4d438f5d4bed2e36d5d4
       - id: backup
         references:
           - source_ref: repo:20261012/sourcegraph
             locator:
               path: docs/deployment.md
-              start_line: 39
-              end_line: 51
+              start_line: 41
+              end_line: 53
             content_digest: sha256:52f2040d29b41c37a7747fbc08bc77f0d9d1f1427ce48ce16ea46e08812b05a3
   - article_id: d885e8ca-37d8-4ab1-83da-83458e7d9e07
     path: sop/updates-and-versions/capturing-from-conversations.md
@@ -10430,14 +10810,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 522
-              end_line: 529
+              start_line: 670
+              end_line: 677
             content_digest: sha256:e2eb7d6235527658d3a685e69e922d211b7ae9e3f70d5d5cf4af63b049767c5b
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 564
-              end_line: 569
+              start_line: 712
+              end_line: 717
             content_digest: sha256:5d4461c79778e0e4ca24cc81066bb5ca4cf9ba9bac58675a03a5044b5cfc8d85
       - id: boundaries
         references:
@@ -10490,19 +10870,19 @@ articles:
             locator:
               path: plugins/context/skills/context/references/routine-update.md
               start_line: 70
-              end_line: 123
-            content_digest: sha256:547bac4572b3d4ea32c9f2c9467d8f761687b138c23637ff0161a617974d5fa9
+              end_line: 142
+            content_digest: sha256:c2bf4e9b60e2b6672eac4936fa389c371fe6c2a42010f49ff545cf9cb1c71ff7
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 131
-              end_line: 149
-            content_digest: sha256:0aad63e5ade93f5a9f4832678dae9008aafd3f33bfc72d9ff5be7099175394a3
+              start_line: 143
+              end_line: 157
+            content_digest: sha256:d84e302385d8c7494498be35c2a943359175a01cd47e276c1e31fe54bd5a66c7
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/SKILL.md
-              start_line: 186
-              end_line: 194
+              start_line: 188
+              end_line: 196
             content_digest: sha256:fd45d694f0dbf43397395ca8f850465761c774c5401c6469bef87f6f94570d29
           - source_ref: repo:20261012/context
             locator:
@@ -10513,8 +10893,8 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 188
-              end_line: 194
+              start_line: 216
+              end_line: 222
             content_digest: sha256:57d5ddc2c5453cedb6c9528bedf6d981613484cc07628bb7e91e13f9398eefc5
       - id: setup
         references:
@@ -10543,26 +10923,26 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 100
-              end_line: 106
-            content_digest: sha256:e0180ea0ae2d52fcb2e9e5c81c9a30d952b57c2268ea88cbef8957424f115264
+              start_line: 103
+              end_line: 111
+            content_digest: sha256:bf31ab2f20f363add1c83bcfc900de96eb77e51d702caff835afd647d570a1e4
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 155
-              end_line: 161
-            content_digest: sha256:5520ea58668854bd49d4f004336ba5ec6d3b3024d2fbfddff8ee23f80521993e
+              start_line: 176
+              end_line: 188
+            content_digest: sha256:31931da59b30c3a61602b7fc37d560c44d2f369d8f8c697c1f2bfca729767ec7
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 162
-              end_line: 169
+              start_line: 188
+              end_line: 195
             content_digest: sha256:3a7658fa8d7e96e6752466931a0beeb550ad0b9583f364b9d9da3d69a1438952
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 191
-              end_line: 193
+              start_line: 219
+              end_line: 221
             content_digest: sha256:fccbc74d906aedaf99380b4eb1f0755d7c6ff9cfcd4145f7437c81b06a36669f
   - article_id: cc5ba25f-12c6-4554-b327-7abf30e64417
     path: sop/updates-and-versions/updating-knowledge.md
@@ -10580,21 +10960,33 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 85
-              end_line: 85
+              start_line: 137
+              end_line: 137
             content_digest: sha256:d4035c07a2fa15944f6ebb87d54b40e74d18fe8f9abf62331d0bfc4c9170bd26
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 74
-              end_line: 74
+              start_line: 126
+              end_line: 126
             content_digest: sha256:6f18e2707630e91f10dcf2d288ff322783cffc3b2d0a3a2241e47f7523f48706
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 80
-              end_line: 80
+              start_line: 132
+              end_line: 132
             content_digest: sha256:98fce4ed4a5fda7f785a49d571333332e12a0a3f9b9d1bb45e27a73cc1deb6bd
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/knowledge-updates.md
+              start_line: 441
+              end_line: 446
+            content_digest: sha256:bc24052ead1c76921d3156129d1f354169f5144ad66d285a6843d98320b34f92
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/knowledge-updates.md
+              start_line: 548
+              end_line: 556
+            content_digest: sha256:170b4e92866eefe1b2e5fc09a712d310caf4bcc1ae72f69e10dc8d91c9f6cb47
       - id: ask
         references:
           - source_ref: repo:20261012/context
@@ -10640,20 +11032,20 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 32
-              end_line: 44
+              start_line: 38
+              end_line: 50
             content_digest: sha256:cb0d5d5ce44ef70216f52f553add5c4b5a2cdc33652190754120f10c4b101a2c
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 55
-              end_line: 67
+              start_line: 69
+              end_line: 81
             content_digest: sha256:b0f4da7ac415545cdc5adc678ee08771cf5d9f4b235d16b49360a989034787df
           - source_ref: repo:20261012/context
             locator:
               path: plugins/context/skills/context/references/routine-update.md
-              start_line: 137
-              end_line: 142
+              start_line: 158
+              end_line: 163
             content_digest: sha256:fe2167ae5db8ca2502dedc49ba6e75c2669f860cee69e0c987971450daf3ffc7
       - id: review
         references:
@@ -10666,26 +11058,26 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context-cli/context-workflow/resources/procedures/source-update.md
-              start_line: 69
-              end_line: 76
+              start_line: 89
+              end_line: 96
             content_digest: sha256:c586726d4cb046c28b242d74a47b8c5b6d8eadb2ed61bb0f6ce0041ba2538d12
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 171
-              end_line: 174
+              start_line: 223
+              end_line: 226
             content_digest: sha256:871aba6717d501f968bd068f3f6f95e79c4f1cc295020567276cd5e39b0431cf
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 62
-              end_line: 62
+              start_line: 114
+              end_line: 114
             content_digest: sha256:0c7731e1559c03fd7391d4c78ed57829537a43edd4d07ac36bb4deee7e54722a
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 78
-              end_line: 78
+              start_line: 130
+              end_line: 130
             content_digest: sha256:d8cafe0d0daadfe1fb6a5639549b916ff1f2b9d095b0eb7e5291ab2503032f82
       - id: only-needed
         references:
@@ -10695,6 +11087,28 @@ articles:
               start_line: 52
               end_line: 62
             content_digest: sha256:565dff9987cdf4d0d654d32cb547630c59d3c93ea91dee39d37e48465de11165
+      - id: several-sources
+        references:
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/knowledge-updates.md
+              start_line: 453
+              end_line: 520
+            content_digest: sha256:9018c5c420e9d2b3f310f7d2bab33d62ed8c4193ad8602b55323a1c3ea6ddd4d
+      - id: without-checkout
+        references:
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/knowledge-updates.md
+              start_line: 522
+              end_line: 599
+            content_digest: sha256:5515fbdc6fdec028bb62c8fcbfd4a9e8c90f15dd65872ad0344fd336b80f00c3
+          - source_ref: repo:20261012/context
+            locator:
+              path: CHANGELOG.md
+              start_line: 12
+              end_line: 19
+            content_digest: sha256:b93e1091f5f999e450a5985471379ce3631788aeee80aa672d2f35213d7f9c08
   - article_id: bc31d513-0dd9-4f53-b6e2-953feada799a
     path: sop/updates-and-versions/versions-and-changelog.md
     collection: sop
@@ -10751,14 +11165,14 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 51
-              end_line: 51
+              start_line: 103
+              end_line: 103
             content_digest: sha256:96702afb0a382d2b149057517245f30bf7a1d3938cc5459dfa28aaed3cc26807
           - source_ref: repo:20261012/context
             locator:
               path: CHANGELOG.md
-              start_line: 66
-              end_line: 66
+              start_line: 118
+              end_line: 118
             content_digest: sha256:c04346286149b93a551ca27f2fbd8d30e0f0776f7b31435fb787d8f72a60bd19
       - id: retries
         references:
@@ -10850,16 +11264,16 @@ articles:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 571
-              end_line: 577
+              start_line: 719
+              end_line: 725
             content_digest: sha256:31efbf4df50146c2e8b6cdb436a950024e0781b46b4d59df3c89dcf561f28315
       - id: write
         references:
           - source_ref: repo:20261012/context
             locator:
               path: packages/context/docs/guides/knowledge-updates.md
-              start_line: 573
-              end_line: 593
+              start_line: 721
+              end_line: 741
             content_digest: sha256:dc4edb96c3aaa046f5e1e80fbe01a9f74443b1936260d0eeb7b6e8bcdf0ef0e6
   - article_id: 307b902e-f337-4e9d-a849-acdc0127be22
     path: sop/workspace-maintenance/preparing.md
@@ -10961,7 +11375,7 @@ processed_scopes:
     processed_version: ee93426527b1ce4dbfb750b03ee9b2965198e5ce
   - requirement_ref: agent-graph-adopters
     source_ref: repo:20261012/context
-    processed_version: b319dd2f7af1ca443361f033d3857b42b867ccc6
+    processed_version: faab5911cc59a80537e8e78d81253c771fec7679
   - requirement_ref: context-adopters
     source_ref: note:20261012/usage-practices.md
     processed_version: sha256:3a838fa0ef87201215af48e87726994930080010abdb6eaa64af18fd17651572
@@ -10970,13 +11384,13 @@ processed_scopes:
     processed_version: sha256:63606db95fae9df0dc5e079263ffe401775e10aff57c3d96146187ab7b69f187
   - requirement_ref: context-adopters
     source_ref: repo:20261012/context
-    processed_version: b319dd2f7af1ca443361f033d3857b42b867ccc6
+    processed_version: faab5911cc59a80537e8e78d81253c771fec7679
   - requirement_ref: source-graph-adopters
     source_ref: note:20261013/demo-deployment.md
     processed_version: sha256:50487aff0bfb0bde1cebf92ac5301f98f50236bdbc7f415af55606ec8f4671b0
   - requirement_ref: source-graph-adopters
     source_ref: repo:20261012/context
-    processed_version: b319dd2f7af1ca443361f033d3857b42b867ccc6
+    processed_version: faab5911cc59a80537e8e78d81253c771fec7679
   - requirement_ref: source-graph-adopters
     source_ref: repo:20261012/sourcegraph
-    processed_version: e670b1c1727a9f37a20fd87da1782cfec1afa264
+    processed_version: 386f416957c72f3b64b461c10013ae32bb72453e

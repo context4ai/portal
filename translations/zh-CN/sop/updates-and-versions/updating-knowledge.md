@@ -4,8 +4,8 @@ description: 将已有页面更新到新的提交或文档版本——指定范�
 translation:
   locale: zh-CN
   artifact_ref: cc5ba25f-12c6-4554-b327-7abf30e64417
-  source_digest: 105038da43642edd1b74a94ef28e2da7de53053fd22fd9ffe9af2567ed735279
-  translated_at: 2026-11-15T02:13:04.336Z
+  source_digest: 227190656935cfeae731771a1581deb313484e821e5ead02be031e75d5527b86
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 更新知识
@@ -22,7 +22,7 @@ flowchart LR
   rev --> build["应用已批准的页面，<br/>重新构建产物"]
 ```
 
-如果你已经用 `context source add repo --ref <sha>` 移动了仓库的固定版本，Agent 会用 `context update --pending` 处理它，无需其他输入。只有引用文字发生变化的页面会被逐个询问；其他引用该仓库的页面，在新增内容影响到它们时也能在同一次决定中修订。这次决定及其修订完成后，新的 commit 才会被记录。来源检出还没有这个 commit 时会先拉取；无法拉取时，更新会停下并要求检出该 commit，而不是把所有引用都当作缺失。在部分克隆中，更新还会下载克隆里还没有的被引用文件内容，每个来源一次请求；下载不了时会停下，并说明来源、文件数和原因。只有 `--pending` 会访问网络：带显式输入文件的更新只读取检出中已有的内容，缺少 commit 或文件内容时会直接说明。查看状态和校验从不拉取任何内容。
+如果你已经用 `context source add repo --ref <sha>` 移动了仓库的固定版本（Context 会先检查这个提交，找不到的会被拒绝，例如输错的 SHA），Agent 会用 `context update --pending` 处理它，无需其他输入。只有引用文字发生变化的页面会被逐个询问；其他引用该仓库的页面，在新增内容影响到它们时也能在同一次决定中修订。这次决定及其修订完成后，新的 commit 才会被记录。来源检出还没有这个 commit 时会先拉取；无法拉取时，更新会停下并要求检出该 commit，而不是把所有引用都当作缺失。在部分克隆中，更新还会下载克隆里还没有的被引用文件内容，每个来源一次请求；下载不了时会停下，并说明来源、文件数和原因。从检出读取时，只有 `--pending` 会访问网络：带显式输入文件的更新只读取检出中已有的内容，缺少 commit 或文件内容时会直接说明；查看状态和校验从不拉取任何内容。[通过 Source Graph](#without-checkout) 读取仓库时，这些命令改为从它读取已登记的提交。
 <!-- /context:section -->
 
 <!-- context:section id="ask" -->
@@ -72,4 +72,30 @@ Agent 首先找出引用文字在新版本中已对不上的页面；文字只�
 ## 只需要更新所用的来源
 
 更新时无需检出不相关的仓库。笔记、仅涉及文档的变更、措辞修正或导航变更完全不需要代码。当所需代码缺失时，Agent 只会在记录的提交上恢复那一个仓库；参见 [代码仓库](../registering-sources/code-repositories.md#checkouts-on-another-machine)。
+<!-- /context:section -->
+
+<!-- context:section id="several-sources" -->
+## 一起刷新多个来源
+
+多个已登记的来源都有了新版本时（例如在[例行更新](scheduled-updates.md)中），Agent 不会一次全部更新。它先在不移动任何固定版本的情况下评估改动，列出每个仓库变化的文件，排除测试、锁文件、生成产物和第三方代码。大仓库、monorepo 或相关改动很多的仓库单独成批；其他来源按引用它们最多的页面所属的需求分组，多个需求共用的来源只移动一次，放在一个批次里。
+
+然后批次逐个运行，每批都走本页的更新流程：Agent 只移动这一批的固定版本，重新采集其中变化的文档，并为它们启动一次更新。除最后一批外，每批审核、应用并重新构建，但不记录版本，下一批可以紧接着开始；最后一批为整次刷新记录唯一的版本和 changelog 条目。受影响页面多的批次会把已检查的页面分组交付，其余的继续等待。
+
+你也可以要求只做更正：只更正页面中错误的地方，不添加新主题，未写的新增内容列在结果中。
+<!-- /context:section -->
+
+<!-- context:section id="without-checkout" -->
+## 不检出代码进行更新
+
+已登记的仓库同时登记在某个 [Source Graph](../source-graph/introduction.md) 站点上时，Agent 可以从那里读取，而不必克隆。这样更新、修订、提交检查、校验和状态查询都不需要检出，结果与从检出读取完全一致：Context 读取已登记提交上每个被引用的文件并用其 Git 对象 ID 校验，按变化的路径比较提交。用 `CONTEXT_SOURCE_MODE`（或命令上的 `--source-mode`）选择仓库的读取方式：
+
+| 模式 | 效果 |
+| --- | --- |
+| `local` | 默认：只用检出，与以前完全相同；不向 Source Graph 发送任何请求 |
+| `remote` | 所有仓库都从 Source Graph 读取。它无法提供的仓库——没有在那里登记、路径分组不包含已登记的目录、提交暂时读不到——会被排除在这次更新之外，列出原因，并保持之前的版本 |
+| `auto` | 每个仓库优先用 Source Graph；它无法提供的仓库从检出读取 |
+
+第一个需要 Source Graph 的命令会请求一次授权。Agent 调用它已在使用的 Source Graph MCP 服务的 `authorize_cli` 工具，把一次性授权码交给 `context source sourcegraph-auth`，后者换取一个临时只读令牌，保存在工作区的临时文件中——从不打印、从不提交——并在过期前一直复用。在开发机或 CI 上，也可以改为设置 `SOURCEGRAPH_URL` 和 `SOURCEGRAPH_API_TOKEN`。
+
+新登记的提交暂时读不到时，`context update --pending` 会请 Source Graph 准备它，并有限地等待。只是之前处理过的提交已不可用时，更新照常进行，但没有页面引用的改动会报告为未知，而不是不存在。写新页面和解析代码仍然需要检出；在远程模式下，`status`、`verify` 和修订都会访问 Source Graph。
 <!-- /context:section -->

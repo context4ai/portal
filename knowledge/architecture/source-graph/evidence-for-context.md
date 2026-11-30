@@ -4,7 +4,7 @@ description: How Context knowledge and Source Graph combine into version-pinned
   evidence — the evidence plugin attaches each section's sources, and the query
   Skill reads cited code at its recorded commit without a checkout.
 type: Guide
-timestamp: 2026-11-07T13:54:53.020Z
+timestamp: 2026-11-30T05:16:53.545Z
 ---
 # Evidence for Context
 
@@ -69,6 +69,14 @@ For remote knowledge, the Skill resolves a branch once and pins the returned ful
 For code, the Skill passes the exact repository from the source registration, the recorded full commit as the revision, and a repository-root-relative path that already includes any registered subpath. It reads directly when the file is known and searches that repository and commit when it is not, without a discovery pass before every query. It never replaces a missing baseline with the default branch.
 
 Each piece of evidence keeps four things together: the repository, the returned full commit, the path and the returned line range. Multi-step reads stay on the same commit, follow the continuation range the service returns, and treat `Partial`, `Truncated` and coverage as limits rather than proof of absence. With `read_many`, every item's content and error are checked separately.
+<!-- /context:section -->
+
+<!-- context:section id="maintenance" -->
+
+## Keeping knowledge current without a checkout
+
+The same Source Graph registration also serves Context's own maintenance. With `CONTEXT_SOURCE_MODE` set to `remote` or `auto`, updates, revisions, submission checks, verification and status read the registered repositories there instead of from a checkout: the raw file at the registered commit, checked against its Git object ID, and a names-only diff between the processed and registered commits. Citations, changed references and uncited changes come out the same as from a checkout. The command line gets its own temporary read-only token through the Source Graph MCP tool `authorize_cli`, so the token never passes through the conversation. Modes, authorization and limits are in [Updating Knowledge](../../sop/updates-and-versions/updating-knowledge.md#without-checkout).
+
 <!-- /context:section -->
 
 <!-- context:section id="next" -->

@@ -3,7 +3,7 @@ title: Release Notes
 type: Wiki
 description: What changed in recent Context and Agent Graph releases, which
   changes need action when you upgrade, and where the complete changelogs live.
-timestamp: 2026-11-25T02:35:51.926Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Release Notes
 
@@ -13,6 +13,31 @@ These notes summarize recent product releases by what readers and Agents notice.
 
 To upgrade Context, run the same two commands as a first installation — `npm install -g @c4a/context-cli@latest` and `context plugin install` — and restart the Agent session, or let the Agent do it when you next start production; see [Installation](../getting-started/installation.md#versions). An active knowledge workspace needs no migration step: the next `context status` returns a fresh Route for the upgraded CLI, and workflow read receipts are kept when a task resumes.
 
+<!-- /context:section -->
+
+<!-- context:section id="context-0808" -->
+## Context 0.7.102 to 0.7.108 (2026-11-24 to 2026-11-30)
+
+**Keeping knowledge current**
+
+- Registered repositories can be read through Source Graph instead of a local checkout: with `CONTEXT_SOURCE_MODE` set to `remote` or `auto`, updates, revisions, verification and status read the registered commits remotely with the same citations and results as a checkout. The default `local` mode is unchanged. The Agent authorizes once through the Source Graph MCP tool, and the CLI keeps a temporary read-only token in the workspace (0.7.107). See [Updating Knowledge](../../sop/updates-and-versions/updating-knowledge.md).
+- Refreshing several registered sources is sized first and run in batches by requirement, a large repository on its own; every batch but the last skips the version step, so the whole refresh records one version (0.7.106 – 0.7.108). A routine update follows the same steps, and a request for corrections only adds no new topics (0.7.106). See [Set Up Routine Updates](../../sop/updates-and-versions/scheduled-updates.md).
+- Registering a repository commit checks it first: a mistyped SHA is refused, and in a remote mode Source Graph must read the commit or a branch or tag must point at it (0.7.108). See [Code Repositories](../../sop/registering-sources/code-repositories.md).
+- Updates read citations of a checkout kept outside the workspace, explain why a kept citation no longer resolves, and the batch preview reports stale citations before submission; `context update --schema` prints the update input (0.7.106).
+
+**Sites and packages**
+
+- `kbPackage` accepts `rules` to decide which `standards` and `test` articles AI tools receive as rules, which always apply, and how large rules may be; the build reports oversized rules for you to decide on (0.7.104). See [Knowledge Packages](../../sop/outputs-and-sites/knowledge-packages.md).
+- The website build checks internal links and anchors on custom pages, and knowledge from another team is followed as a versioned source rather than copied into custom pages (0.7.103). See [Customizing Pages and Themes](../../sop/outputs-and-sites/page-and-theme-customization.md).
+
+**Lark sources**
+
+- A resource that times out or meets a gateway error is retried by itself without stopping the document, a retry keeps resources already saved and downloads only the missing ones, and attachments or whiteboards can be kept as references (0.7.105). A production stage waits only for its own documents (0.7.103). See [Lark Documents](../../sop/registering-sources/lark-documents.md).
+
+**Installation**
+
+- `context status` and `context version inspect` report a workspace SDK older than the CLI, and the upgrade is committed with its lock file — or delivered by itself when a routine update finds no knowledge change (0.7.103). See [Installation](../getting-started/installation.md).
+- `context source add repo` replaces a link to a checkout that no longer exists (0.7.102).
 <!-- /context:section -->
 
 <!-- context:section id="context-0801" -->

@@ -4,7 +4,7 @@ description: How to add a documentation website to a knowledge package, what
   readers get, how navigation and homepage cards are set up, and how to preview
   and deploy the site.
 type: Guide
-timestamp: 2026-11-24T21:42:41.958Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Documentation Sites
 
@@ -76,6 +76,7 @@ The values come from real sources, never from guesses: settings you have confirm
 <!-- /context:section -->
 
 <!-- context:section id="build" -->
+
 ## Previewing
 
 Ask the Agent to preview the site:
@@ -84,7 +85,10 @@ Ask the Agent to preview the site:
 
 The Agent serves the website folder through a local HTTP server. The website is generated in a staging folder first, so a failed build keeps the previous package and site. The Agent's completion report lists the package, the website and LLM text separately — each as generated, failed or not selected — with navigation coverage and the preview URL it checked.
 
+The build also checks the internal links and anchors in your custom pages and fails, listing each one, when a link has no target; see [Customizing Pages and Themes](page-and-theme-customization.md) for how heading anchors are formed.
+
 A build does not re-read your source repositories, so you can build and deploy without them checked out. Before deploying, the Agent still checks whether cited sources have changed, moved or gone missing, and tells you if any pages need an update.
+
 <!-- /context:section -->
 
 <!-- context:section id="deploy" -->

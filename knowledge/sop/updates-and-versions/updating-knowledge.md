@@ -4,7 +4,7 @@ description: Bring existing pages up to a new commit or document version — nam
   the scope, let the Agent find the affected pages, review the changes and know
   when the update is finished.
 type: Guide
-timestamp: 2026-11-15T02:10:58.658Z
+timestamp: 2026-11-30T05:16:53.545Z
 ---
 # Updating Knowledge
 
@@ -21,7 +21,7 @@ flowchart LR
   rev --> build["Approved pages applied,<br/>outputs rebuilt"]
 ```
 
-If you have already moved a repository's pin with `context source add repo --ref <sha>`, the Agent processes it with `context update --pending`, which needs no other input. Only pages whose cited text changed are asked about one by one; every other page that cites the repository can still be revised in the same decision when an addition affects it, and the new commit is recorded once that decision and its revisions are done. When the source checkout does not have that commit yet, it is fetched first; if it cannot be fetched, the update stops and asks for the commit to be checked out instead of treating every citation as missing. In a partial clone, the update also downloads the contents of cited files the clone does not have yet, in one request per source; if they cannot be downloaded, it stops and names the source, the number of files and the reason. Only `--pending` uses the network: an update with an explicit input file reads what the checkouts already have and says so when a commit or contents are missing. Checking status or verifying never fetches anything.
+If you have already moved a repository's pin with `context source add repo --ref <sha>` — Context checks that commit first and refuses one it cannot find, such as a mistyped SHA — the Agent processes it with `context update --pending`, which needs no other input. Only pages whose cited text changed are asked about one by one; every other page that cites the repository can still be revised in the same decision when an addition affects it, and the new commit is recorded once that decision and its revisions are done. When the source checkout does not have that commit yet, it is fetched first; if it cannot be fetched, the update stops and asks for the commit to be checked out instead of treating every citation as missing. In a partial clone, the update also downloads the contents of cited files the clone does not have yet, in one request per source; if they cannot be downloaded, it stops and names the source, the number of files and the reason. Reading from checkouts, only `--pending` uses the network: an update with an explicit input file reads what the checkouts already have and says so when a commit or contents are missing, and checking status or verifying never fetches anything. When repositories are read [through Source Graph](#without-checkout), those commands read the registered commits from it instead.
 
 <!-- /context:section -->
 
@@ -78,4 +78,30 @@ On pages that were kept as they are, citations whose text merely moved in the ne
 ## Only the sources the update needs
 
 Unrelated repositories do not need to be checked out for an update. A note, a document-only change, a wording fix or a navigation change needs no code at all. When required code is missing, the Agent restores only that repository at its recorded commit; see [Code Repositories](../registering-sources/code-repositories.md#checkouts-on-another-machine).
+<!-- /context:section -->
+
+<!-- context:section id="several-sources" -->
+## Refreshing several sources together
+
+When several registered sources have moved on — for example in a [routine update](scheduled-updates.md) — the Agent does not update them all at once. It sizes the changes first without moving any pin, listing the changed files of each repository and leaving out tests, lock files, generated output and third-party code. A large repository, a monorepo or one with many relevant changes gets a batch of its own; the other sources are grouped by the requirement whose pages cite them most, and a source shared by several requirements moves once, in one batch.
+
+The batches then run one at a time, each through the update flow on this page: the Agent moves only that batch's pins, re-captures its changed documents and starts one update for them. Every batch but the last is reviewed, applied and rebuilt without recording a version, so the next batch can start right away; the last batch records the one version and changelog entry of the whole refresh. A batch with many affected pages delivers checked pages in groups while the rest stay pending.
+
+You can also ask for corrections only: the pages are corrected where they are wrong, no new topics are added, and the additions left out are listed in the result.
+<!-- /context:section -->
+
+<!-- context:section id="without-checkout" -->
+## Updating without a checkout
+
+When the registered repositories are also registered on a [Source Graph](../source-graph/introduction.md) site, the Agent can read them there instead of cloning them. Updates, revisions, submission checks, verification and status then need no checkout, and the result is the same as from one: Context reads each cited file at the registered commit and checks it against its Git object ID, and compares commits by their changed paths. Choose how repositories are read with `CONTEXT_SOURCE_MODE` (or `--source-mode` on a command):
+
+| Mode | What happens |
+| --- | --- |
+| `local` | The default: checkouts only, exactly as before; nothing is sent to Source Graph |
+| `remote` | Every repository is read from Source Graph. One it cannot serve — not registered there, a path group that does not contain the registered directory, a commit it cannot read yet — is left out of the update and listed with its reason, and keeps its previous version |
+| `auto` | Source Graph first, per repository; one it cannot serve is read from its checkout |
+
+The first command that needs Source Graph asks for authorization once. The Agent calls the `authorize_cli` tool of the Source Graph MCP server it already uses and hands the one-time code to `context source sourcegraph-auth`, which exchanges it for a temporary read-only token kept in the workspace's temporary files — never printed and never committed — and reused until it expires. On a development machine or in CI, `SOURCEGRAPH_URL` and `SOURCEGRAPH_API_TOKEN` can be set instead.
+
+When the newly registered commit is not readable yet, `context update --pending` asks Source Graph to prepare it and waits a bounded time. When only the previously processed commit is gone, the update still runs, but changes no page cites are reported as unknown rather than absent. Writing a new page and parsing code still need a checkout, and in a remote mode `status`, `verify` and revisions contact Source Graph.
 <!-- /context:section -->

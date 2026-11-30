@@ -5,8 +5,8 @@ description: 使用 Docker 或从源码运行你自己的 Source Graph 实例，
 translation:
   locale: zh-CN
   artifact_ref: ee8e6608-6a4a-4146-b856-467974297a1d
-  source_digest: 877603af50570f7c6daecf984f19d9e977f56f507dab8f3d98a4e112af204fba
-  translated_at: 2026-11-09T01:07:08.071Z
+  source_digest: f0d8c8b09d2f38751481a427133bf993505ce14f382ca1407eb18c85b6ff1242
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # 运维：自行部署 Source Graph
@@ -102,7 +102,7 @@ flowchart TB
 | PostgreSQL | `postgres` | 分片实例的共享状态，或已有的托管数据库。使用可串行化事务 |
 | MongoDB | `mongodb` | 在 MongoDB 上保存共享状态。登录准入需要事务，因此请使用副本集或托管集群 |
 
-通过 `DATABASE_URL` 传入连接信息：SQLite 文件路径、PostgreSQL DSN 或 MongoDB URI。更换数据库不会迁移数据，因此请从空的目标库开始，或执行经过单独评审的导出与导入。外部数据库无法替代实例的持久化卷，卷上仍保存着 Git 镜像和索引。
+通过 `DATABASE_URL` 传入连接信息：SQLite 文件路径、PostgreSQL DSN，或 `mongodb://`、`mongodb+srv://` URI，其路径指定数据库名（默认 `c4a`）。更换数据库不会迁移数据，因此请从空的目标库开始，或执行经过单独评审的导出与导入。外部数据库无法替代实例的持久化卷，卷上仍保存着 Git 镜像和索引。
 
 ### 应用密钥
 
@@ -148,6 +148,8 @@ Portal 通过 Fly 私有网络把整个 `/sourcegraph/` 前缀转发给 Source G
 `context4ai/portal` 正是本文档站的知识工作区，所以演示实例把知识和它引用的代码放在了一起：Agent 可以远程读取两者，即使只用普通的 MCP 客户端也可以，做法见 [在 Agent 中通过 MCP 查询](../querying-knowledge/querying-via-mcp.md)。演示仓库自身的流水线会在 `main` 构建成功后部署到 Fly。
 
 如果把 Source Graph 放在其他站点之后，请代理整个前缀，并保留查询字符串、Cookie 和授权信息，保持配置的外部源地址不变，且不要缓存登录、API 或 MCP 响应。
+
+门户以单跳 `X-Forwarded-For` 转发每个客户端的地址，Source Graph App 的 `fly.toml` 设置 `SOURCEGRAPH_TRUSTED_PROXIES = 'fdaa::/16'`，让实例信任它：匿名限流和查询错误日志因此看到的是各个客户端，而不是门户。Source Graph 响应 `/robots.txt` 和 `/sourcegraph/robots.txt`，只允许爬虫读取首页；同域的门户应在自己的 `/robots.txt` 提供相同的规则。
 <!-- /context:section -->
 
 <!-- context:section id="backup" -->

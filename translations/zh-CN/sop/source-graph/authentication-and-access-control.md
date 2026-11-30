@@ -5,8 +5,8 @@ description: 面向自托管 Source Graph 的管理员——配置 Google 或 Gi
 translation:
   locale: zh-CN
   artifact_ref: 16b2009e-443b-447e-9823-202cc6090d42
-  source_digest: fac8db9f536a831d0fd463328ee81d699d10795f295addb093cca739a990cd73
-  translated_at: 2026-11-07T13:29:32.690Z
+  source_digest: 40609ae9cb373305e8238a11d516b263bfaecf5b4f7e7da4bd3a985a889054a9
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # 运维：登录与权限
@@ -19,6 +19,7 @@ translation:
 - **管理员**：拥有管理员角色的已登录用户。可读取所有仓库，登记和维护所有仓库，并管理站点设置、用户和全局凭据。
 - **仓库管理者**：被列为某个仓库管理者的已登录用户。可以读取和维护该仓库，详见 [谁可以登录](#who-may-sign-in)。
 - **个人 API Key**（`sgk_…`）：供以其所有者身份运行的脚本和 Agent 使用；详见 [会话与 API Key](#sessions-and-api-keys)。
+- **临时只读 Token**：通过 MCP 工具 `authorize_cli` 签发给命令行；只能搜索、读取和准备内容。
 - **服务令牌**：实例的服务凭据，首次启动时由 `SOURCEGRAPH_API_TOKEN` 提供初始值，之后保存在数据库中，供你掌控的自动化使用。可对所有仓库执行所有 HTTP 和 MCP 操作。
 
 每类调用方能看到哪些仓库，见 [公开仓库与私有仓库](#public-and-private-repositories)。其他任何 `Authorization` 值都会被拒绝并返回 `401 AUTHENTICATION_REQUIRED`；无效凭据绝不会悄悄降级为匿名访问。调用方如何获取和发送各类凭据，见“接入”中的 [选择凭据](connecting.md#choose-a-credential)。
@@ -88,7 +89,11 @@ GitHub 登录只用于识别用户，并不授予仓库访问权限。私有仓�
 
 个人 API Key 供以你的身份运行的脚本和 Agent 使用。在用户设置中创建 Key 时需填写名称，可选设置过期时间；每个 Key 都以 `sgk_` 开头，之后也可以在同一页面再次复制。Key 在以下情况会失效：到期、被你删除、你的账号被停用，或注册已关闭且你不是管理员。
 
-Key 能读取的内容与其所有者以已登录用户身份能读取的相同，但管理员的 Key 例外，它看不到所有仓库：只能看到公开仓库以及其所有者创建或管理的私有仓库。除读取外，Key 只能调用建索引准备，即 MCP 的 `prepare` 或 `POST /sourcegraph/api/admin/v1/repo/prepare`。它可以为其所有者管理的仓库执行准备；当所有者当前是管理员时，可以为它能看到的任何仓库执行准备；每次调用都会校验这一点。只有所有者是管理员或至少管理一个仓库的 Key，MCP 才会列出 `prepare` 工具，该状态在一分钟内刷新。Key 每分钟最多调用 10 次 prepare，见 [运维：日常运维与排障](operations.md#rate-limits)；其他所有管理路由都返回 `403 ACCESS_DENIED`。
+Key 代表其所有者：它通过与所有者会话相同的检查，因此能管理所有者管理的仓库；所有者是管理员时，还能使用管理员路由；站点设置仍需要浏览器会话。读取方面，管理员的 Key 看不到所有仓库：只能看到公开仓库以及其所有者创建或管理的私有仓库。每次请求都会检查 Key 及其所有者的状态和角色，因此删除 Key、停用账号或变更角色会立即生效；检索请求可能在短时间内复用最近一次检查的结果。只有所有者是管理员或至少管理一个仓库的 Key，MCP 才会列出 `prepare` 工具，该状态在一分钟内刷新；Key 每分钟最多调用 10 次 prepare，见 [运维：日常运维与排障](operations.md#rate-limits)。
+
+Key 还可以收窄到带指定标签的仓库，并可选择只包含非公开仓库；范围外的仓库返回 `403 REPOSITORY_OUTSIDE_TOKEN_SCOPE`。设置了范围的 Key 不能创建、修改或删除 Key（`TOKEN_SCOPE_LOCKED`）；请在网站上或用未设范围的 Key 修改范围。
+
+只配置了 MCP 的 Agent 可以通过 MCP 工具 `authorize_cli` 给身边的命令行一个临时只读 Token。它沿用父 Key 的范围，空闲 3 小时过期、最长在签发后 24 小时过期，从不带管理员权限，并随父 Key 一起删除。它只能搜索、读取和准备内容；其他请求返回 `403 TOKEN_READ_ONLY`。每个用户最多持有 20 个未过期的临时 Token。
 
 服务令牌通过 `SOURCEGRAPH_API_TOKEN` 设置，长度至少 32 个字符，以恒定时间比较，并授予完全访问权限。请像对待 root 凭据一样对待它，不要放进共享配置中。
 <!-- /context:section -->
@@ -101,7 +106,10 @@ Key 能读取的内容与其所有者以已登录用户身份能读取的相同�
 | 错误码 | 状态码 | 含义 |
 | --- | --- | --- |
 | `AUTHENTICATION_REQUIRED` | 401 | 没有可用凭据，或凭据无效、已过期、已停用 |
-| `ACCESS_DENIED` | 403 | 凭据有效但无权访问此处，例如用个人 Key 访问 prepare 以外的管理路由 |
+| `ACCESS_DENIED` | 403 | 凭据有效但无权访问此处，例如所有者不是管理员的 Key 访问管理员路由 |
+| `TOKEN_READ_ONLY` | 403 | 用临时只读 Token 做了搜索、读取或准备内容以外的事 |
+| `REPOSITORY_OUTSIDE_TOKEN_SCOPE` | 403 | 仓库不在该 Key 的标签或公开仓库范围内 |
+| `TOKEN_SCOPE_LOCKED` | 403 | 设置了范围的 Key 试图创建、修改或删除 Key |
 | `REGISTRATION_CLOSED` | 403 | 登录仅限管理员 |
 | `REGISTRATION_DISABLED` | 403 | 未开启用户登记仓库时，非管理员尝试登记仓库 |
 | `REPOSITORY_MANAGEMENT_DENIED` | 403 | 调用方既不是该仓库的管理者，也不是管理员 |

@@ -4,8 +4,8 @@ description: 近期 Context 与 Agent Graph 版本有哪些变化、升级时哪
 translation:
   locale: zh-CN
   artifact_ref: sha256:6633b4690c3eb582de872f2146b3f64e4a9875065aaadf45701e590516810fd8
-  source_digest: e577a84101ad84a980e5a955f1d57f4056b733f330ca67e2d46d0286e1f2a4d1
-  translated_at: 2026-11-25T03:52:09.880Z
+  source_digest: 4bd77c690f21a8bc40808b370225334b2169d10d1c8f922e570ce4a102665fbd
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 发布说明
@@ -14,6 +14,31 @@ translation:
 这里按读者和 Agent 能感知到的变化，汇总近期的产品版本。完整历史见 [Context CHANGELOG](https://github.com/context4ai/context/blob/main/CHANGELOG.md) 和 [Agent Graph CHANGELOG](https://github.com/context4ai/agent-graph/blob/main/CHANGELOG.md)。“更多”菜单里本站自己的 **Changelog** 是另一回事：它列出的是这套文档的版本，而不是产品版本。
 
 升级 Context 时，运行与首次安装相同的两条命令——`npm install -g @c4a/context-cli@latest` 和 `context plugin install`——然后重启 Agent 会话；也可以在下次开始生产时让 Agent 来做。参见 [安装](../getting-started/installation.md#versions)。进行中的知识工作区不需要迁移步骤：下一次 `context status` 会为升级后的 CLI 返回新的 Route，任务恢复时也会保留工作流的读取回执。
+<!-- /context:section -->
+
+<!-- context:section id="context-0808" -->
+## Context 0.7.102 至 0.7.108（2026-11-24 至 2026-11-30）
+
+**保持知识最新**
+
+- 已登记的仓库可以通过 Source Graph 读取，不再需要本地检出：把 `CONTEXT_SOURCE_MODE` 设为 `remote` 或 `auto` 后，更新、修订、校验和状态查询远程读取已登记的提交，引用和结果与检出相同；默认的 `local` 模式不变。Agent 通过 Source Graph MCP 工具授权一次，命令行在工作区中保存一个临时只读令牌（0.7.107）。参见[更新知识](../../sop/updates-and-versions/updating-knowledge.md)。
+- 刷新多个已登记来源时先评估规模，再按需求分批运行，大仓库单独成批；除最后一批外都跳过版本记录，整次刷新只记录一个版本（0.7.106 – 0.7.108）。例行更新按同样的步骤进行，要求只做更正时不添加新主题（0.7.106）。参见[设置例行更新](../../sop/updates-and-versions/scheduled-updates.md)。
+- 登记仓库提交时先检查：输错的 SHA 会被拒绝；在远程模式下，Source Graph 必须能读取该提交，或有分支或标签指向它（0.7.108）。参见[代码仓库](../../sop/registering-sources/code-repositories.md)。
+- 更新能读取保存在工作区之外的检出中的引用，说明保留的引用为什么无法解析，批量预览会在提交前报告过期的引用；`context update --schema` 输出更新的输入格式（0.7.106）。
+
+**站点与知识包**
+
+- `kbPackage` 支持 `rules`，决定哪些 `standards` 和 `test` 文章作为规则交给 AI 工具、哪些始终生效、规则可以多大；构建会报告过大的规则，由你决定如何处理（0.7.104）。参见[知识包](../../sop/outputs-and-sites/knowledge-packages.md)。
+- 网站构建会检查自定义页面中的内部链接和锚点；其他团队的知识作为带版本的来源跟随，而不是复制到自定义页面（0.7.103）。参见[定制页面与主题](../../sop/outputs-and-sites/page-and-theme-customization.md)。
+
+**飞书来源**
+
+- 超时或遇到网关错误的资源会自行重试，不中断文档；重试会保留已保存的资源，只下载缺少的部分；附件和画板可以只保留引用（0.7.105）。生产阶段只等待自己需要的文档（0.7.103）。参见[飞书文档](../../sop/registering-sources/lark-documents.md)。
+
+**安装**
+
+- `context status` 和 `context version inspect` 会报告比命令行旧的工作区 SDK；升级与锁文件一起提交，例行更新没有知识变化时则单独交付（0.7.103）。参见[安装](../getting-started/installation.md)。
+- `context source add repo` 会替换指向已不存在的检出的链接（0.7.102）。
 <!-- /context:section -->
 
 <!-- context:section id="context-0801" -->

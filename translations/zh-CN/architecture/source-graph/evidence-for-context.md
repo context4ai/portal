@@ -5,8 +5,8 @@ description: Context 知识与 Source Graph 如何结合成固定版本的证据
 translation:
   locale: zh-CN
   artifact_ref: 92010645-02ae-41e0-93f2-09c204c9f2fb
-  source_digest: a82f9b3f6eaa949150b6c43824889f7282b7f3b3f003789f6bd90417f145488e
-  translated_at: 2026-11-07T13:55:43.910Z
+  source_digest: dd421d80053d534ee58e60b3e4e17ca357b9d92012be3932e300b6bfd8ee3b26
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 与 Context 协同
@@ -72,6 +72,12 @@ context evidence install --format json
 对于代码，该 Skill 传入来源登记信息中的确切仓库、作为版本参数的已记录完整提交，以及一个相对于仓库根目录、已包含任何已登记子路径的路径。文件已知时直接读取，未知时在该仓库和提交上搜索，不会在每次查询前都先做一轮发现。它从不用默认分支替代缺失的基线。
 
 每条证据都把四项信息放在一起：仓库、返回的完整提交、路径和返回的行范围。多步读取始终停留在同一提交上，遵循服务返回的续读范围，并把 `Partial`、`Truncated` 和覆盖范围视为限制，而不是不存在的证明。使用 `read_many` 时，每一项的内容和错误都会分别检查。
+<!-- /context:section -->
+
+<!-- context:section id="maintenance" -->
+## 不检出代码也能保持知识最新
+
+同一份 Source Graph 登记也服务于 Context 自身的维护。把 `CONTEXT_SOURCE_MODE` 设为 `remote` 或 `auto` 后，更新、修订、提交检查、校验和状态查询都从这里读取已登记的仓库，而不读本地检出：读取已登记提交上的原始文件并用其 Git 对象 ID 校验，再比较已处理提交与已登记提交之间只含路径的差异。引用、变化的引用和未被引用的改动，结果都与从检出读取时一致。命令行通过 Source Graph MCP 工具 `authorize_cli` 获得自己的临时只读令牌，令牌不经过对话。模式、授权方式和限制见[更新知识](../../sop/updates-and-versions/updating-knowledge.md#without-checkout)。
 <!-- /context:section -->
 
 <!-- context:section id="next" -->

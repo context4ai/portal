@@ -4,8 +4,8 @@ description: 如何编写 Source Graph 搜索：rg 风格的模式、字面量�
 translation:
   locale: zh-CN
   artifact_ref: 6ef2f1b6-f9a4-499e-9db4-24e747ffd44b
-  source_digest: 85c2555f582bcb5b40515801721e555422a93ab8ab362ed7c4b3080550212c1b
-  translated_at: 2026-10-14T02:46:29.384Z
+  source_digest: da014f852514132b75009d2df228989b9f60b3008f8eaaa5f4f10a9a72596979
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # 搜索语法
@@ -70,6 +70,7 @@ glob 遵循 `rg -g` 和 gitignore 的约定：
 | --- | --- |
 | `Partial` | 引擎提前停止，例如达到 10,000 条匹配上限，或跳过了部分分片 |
 | `Truncated` | 实际存在的文件或匹配多于返回的数量 |
+| `Hybrid`、`Unindexed` | 该提交没有自己的索引：答案来自附近一个已建索引的提交加上之后变化的文件，或来自对该提交文件的扫描 |
 | `Coverage` | 索引的覆盖范围：索引模式、已登记的路径和路径组、不含符号的纯文本配置，以及被跳过的不支持路径 |
 
 搜索没有命中，并不能证明在该覆盖范围之外或超出限制的部分不存在相关内容。被索引跳过的文本文件（例如生成文件或超大文件），仍可在读取限制内直接按该提交读取。

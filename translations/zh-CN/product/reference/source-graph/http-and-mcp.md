@@ -4,8 +4,8 @@ description: Source Graph 全部 HTTP 路由与 MCP 工具：路径、输入、�
 translation:
   locale: zh-CN
   artifact_ref: 7d36464b-bcce-4ff6-b9e0-9904140bd929
-  source_digest: 59b3560603f9e65a502b798adb710a32d4848434c046e95ba43ae8c0e369533b
-  translated_at: 2026-11-09T01:07:08.071Z
+  source_digest: f6e5e1b75f61636f1b5aa42bb006bf378a89265362fbdad53e8fdcea62c96a5c
+  translated_at: 2026-11-30T05:48:44.967Z
 ---
 
 # HTTP 与 MCP 接口
@@ -33,7 +33,7 @@ translation:
 
 | 方法 | 路径 | 请求体 | 返回 |
 | --- | --- | --- | --- |
-| GET | `/v1/capabilities` | — | 协议与支持的操作：`search`、`read`、`list`、`diff`、`resolve`、`refs`、`availability`、`commits` 和 `prepare` |
+| GET | `/v1/capabilities` | — | 协议与支持的操作：`search`、`read`、`list`、`diff`、`resolve`、`refs`、`availability`、`commits`、`prepare`，以及远程读取 `diff-metadata`、`blob`、`blobs`、`scope-availability`、`directories` 和 `prepare-content`；读者可以准备内容时还有 `prepare-content-reader`，配置了登录时还有 `cli-authorization` |
 | GET | `/v1/repos` | —（用 `after` 翻到下一页） | 调用方可见的仓库，每页 100 个；已登录调用方还会得到每个仓库的 `managers` |
 | GET | `/v1/repo/availability` | — | 单个仓库：保留的版本、分支最新提交、路径组和任务，以及它的 `code_provider` 和登记时固定的 `code_host`，附带 `ETag` |
 | GET | `/v1/repo/commits` | — | 与 availability 相同 |
@@ -43,9 +43,13 @@ translation:
 | POST | `/api/search` | `{"Revision","Pattern","FixedStrings","IgnoreCase","Glob","Paths","Output"}` | 搜索命中和 `Meta`；见 [搜索语法](query-syntax.md) |
 | POST | `/v1/repo/read` | `{"Revision","Path","StartLine","EndLine"}` | 一个文件的指定行范围 |
 | POST | `/v1/repo/list` | `{"Revision","Path","First","After"}` | 单个目录的直接子项 |
-| POST | `/v1/repo/diff` | `{"Base","Head","Paths","First","After"}` | 两个提交之间变更的文件与补丁 |
+| POST | `/v1/repo/diff` | `{"Base","Head","Paths","First","After","NamesOnly"}` | 两个提交之间变更的文件与补丁；带 `NamesOnly` 时只返回路径、变更类型、对象 ID 和 mode，每页最多 1,000 个 |
+| POST | `/v1/repo/blob` | `{"Revision","Path"}` | 一个文件的原始字节，其对象 ID、提交和类型（`file` 或 `symlink`）放在 `X-Sourcegraph-*` 响应头中 |
+| POST | `/v1/repo/blobs` | `{"Revision","Paths"}`（1–100 个） | 一次分帧响应返回多个文件的原始字节，最多 16 MiB；每个路径单独报告错误 |
+| POST | `/v1/repo/scope-availability` | `{"Revision","Paths"}` | 该提交能否在此读取、每个路径所在的路径组和覆盖情况、内容和索引是否就绪，以及排队或运行中的任务 |
+| POST | `/v1/repo/directories` | `{"Revision","Path","First","After"}` | 某路径下的所有目录（递归），每页 1–1,000 个 |
 
-除 `diff` 外，`Revision` 均为可选；`diff` 必须提供 `Base` 和 `Head`。只有 `resolve` 接受未被监控的分支名和标签名；其他路由都只接受监控分支或完整 SHA，因此其他分支或标签要先解析，再使用返回的 SHA。`read_many` 没有 HTTP 路由，只以 MCP 工具的形式提供。
+除 `diff` 外，`Revision` 均为可选；`diff` 必须提供 `Base` 和 `Head`。只有 `resolve` 接受未被监控的分支名和标签名；其他路由都只接受监控分支或完整 SHA，因此其他分支或标签要先解析，再使用返回的 SHA。`read_many` 没有 HTTP 路由，只以 MCP 工具的形式提供。原始读取、可用性检查和目录路由服务于不检出代码就更新知识的客户端（例如 Context），完整规则见服务的[接口文档](https://github.com/context4ai/sourcegraph/blob/main/docs/interfaces.md#remote-reads)。
 
 <!-- /context:section -->
 
@@ -115,7 +119,7 @@ translation:
 <!-- context:section id="admin" -->
 ## 管理路由
 
-这些路由需要服务令牌或管理员的浏览器会话。仓库的管理者也可以对该仓库使用所有带 `?repo=` 的路由，其他人会得到 `403 REPOSITORY_MANAGEMENT_DENIED`。站点允许已登录用户登记仓库时，任何已登录用户都可以登记仓库并成为其管理者；否则登记会返回 `403 REGISTRATION_DISABLED`。用户、站点设置、全局代码源令牌和其他站点级路由仍仅限管理员。个人 API Key 在这里只能调用 `POST /api/admin/v1/repo/prepare`，范围是其所有者管理的仓库；若所有者是管理员，则为该 Key 能看到的任何仓库。其他所有管理路由都返回 `403 ACCESS_DENIED`。少数读取路由（`GET /api/admin/v1/repos`、`GET /api/admin/v1/repo` 和 `GET /api/admin/v1/statistics`）也对匿名读取开放，但仅限调用方能看到的内容；统计信息会略去调用方看不到的仓库名称。
+这些路由需要服务令牌或管理员的浏览器会话。仓库的管理者也可以对该仓库使用所有带 `?repo=` 的路由，其他人会得到 `403 REPOSITORY_MANAGEMENT_DENIED`。站点允许已登录用户登记仓库时，任何已登录用户都可以登记仓库并成为其管理者；否则登记会返回 `403 REGISTRATION_DISABLED`。用户、站点设置、全局代码源令牌和其他站点级路由仍仅限管理员。个人 API Key 在这些路由上代表其所有者，与所有者的会话相同，只有站点设置需要浏览器会话。临时只读 Token（见 [MCP 端点](#mcp-endpoint)）只能准备内容；其他所有管理路由都返回 `403 TOKEN_READ_ONLY`。少数读取路由（`GET /api/admin/v1/repos`、`GET /api/admin/v1/repo` 和 `GET /api/admin/v1/statistics`）也对匿名读取开放，但仅限调用方能看到的内容；统计信息会略去调用方看不到的仓库名称。
 
 | 方法 | 路径 | 请求体或请求头 | 用途 |
 | --- | --- | --- | --- |
@@ -126,7 +130,7 @@ translation:
 | GET | `/api/admin/v1/repo` | — | 仓库信息，附带 `ETag` |
 | PATCH | `/api/admin/v1/repo` | 更新字段；`If-Match` 版本 | 修改分支、保留窗口、可见性、同步间隔、路径组、固定快照和存储预算；启用、停用或删除 |
 | POST | `/api/admin/v1/repo/preview` | 更新字段 | 预览一次更新 |
-| POST | `/api/admin/v1/repo/prepare` | `{"kind","commit","group"}`；可选 `Idempotency-Key` | 排队执行 `sync` 或 `index` 工作（`202`） |
+| POST | `/api/admin/v1/repo/prepare` | `{"kind","commit","group"}`；可选 `Idempotency-Key` | 排队执行 `sync`、`index` 或 `content` 工作（`202`）；`content` 只下载某个完整 SHA 的内容而不建索引，站点允许读者准备时，不管理该仓库的读者也可以请求 |
 | GET | `/api/admin/v1/repo/commit-options` | —（可选 `branch`） | 可供选择的最近已同步提交 |
 | POST | `/api/admin/v1/repo/index/preview`、`/api/admin/v1/repo/index` | `{"branch","commit"}`；后者还需 `preview` 和 `If-Match` | 为某个提交添加索引 |
 | POST | `/api/admin/v1/repo/cleanup/preview`、`/api/admin/v1/repo/cleanup` | `{"preview"}`，后者还需 `If-Match` | 删除旧索引，保留分支最新提交和已固定快照的索引 |
@@ -151,6 +155,8 @@ translation:
 | `GET /access-policy` | 开放 | `public_read`、`public_prepare`（始终为 `false`）和 `sso_enabled` |
 | `GET /site-settings` | 开放 | 公开的仓库默认值 |
 | `GET /v1/code-sources` | 开放 | 按显示顺序列出已配置的代码源——`id`、`name`、`host`、`username`、`anonymous`、`editable`，以及列出启动文件所设字段的 `locked`；从不返回令牌 |
+| `POST /auth/cli/exchange` | 开放 | 用 MCP `authorize_cli` 返回的一次性授权码换取临时只读 Token |
+| `GET /robots.txt` | 开放 | 只允许爬虫读取首页，不允许读取代码页、搜索结果、仓库页或 API |
 | `/auth/…` | 浏览器 | 登录提供方、登录与回调、当前用户、退出登录、`api-keys`、用户管理 |
 | `/auth/code-credentials` | 已登录会话 | 你自己的 GitHub 和自定义 Git 令牌 |
 | `/api/admin/settings/…` | 仅限管理员会话 | 站点设置各分区，包括 `code_source`（用 `PATCH` 提交 `revision` 和 `values` 中的 `name`、`host`、`username`），以及 `code-credentials`、`query-errors`、`jobs/clear`、`storage` |
@@ -165,12 +171,15 @@ translation:
 
 | 凭据 | 工具 |
 | --- | --- |
-| 匿名（已开启公开读取） | 只读：除 `prepare` 外的全部工具 |
-| 所有者是管理员或至少管理一个仓库的个人 Key | 只读工具加上 `prepare`，范围是所有者管理的仓库；若所有者是管理员，则为该 Key 能看到的任何仓库；限流为每个 Key 每分钟 10 次、总计每分钟 60 次 |
-| 其他个人 Key | 只读：除 `prepare` 外的全部工具 |
+| 匿名（已开启公开读取） | 只读工具；`prepare` 和 `authorize_cli` 只回答需要登录（`LOGIN_REQUIRED`） |
+| 所有者是管理员或至少管理一个仓库的个人 Key | 只读工具；`prepare`，范围是所有者管理的仓库，若所有者是管理员，则为该 Key 能看到的任何仓库（限流为每个 Key 每分钟 10 次、总计每分钟 60 次）；以及 `authorize_cli` |
+| 其他个人 Key | 只读工具和 `authorize_cli`；站点允许读者准备时，还可以对完整 SHA 使用带 `content_only` 的 `prepare` |
+| 临时只读 Token | 只读工具；在所有者可以准备的仓库上，使用带 `content_only` 的 `prepare`；没有 `authorize_cli` |
 | 服务令牌 | 全部工具 |
 
 Key 的所有者是否管理某个仓库最多缓存一分钟，因此新添加的管理者可能要稍等片刻才能看到 `prepare`。每次 `prepare` 调用仍会按当前的角色和管理者名单进行检查。
+
+`authorize_cli`（可选 `client`，显示名称）让 Agent 身边的命令行以同一用户的身份只读调用 HTTP API，Key 不经过模型。它返回 10 分钟内有效的一次性 `code`，以及本次请求所用的 `host`；命令行把授权码提交到 `<host>/auth/cli/exchange`，换得一个空闲 3 小时过期、最长在换取后 24 小时过期的 Token。每个用户每分钟最多授权 30 次，最多持有 20 个未过期的临时 Token（`TEMPORARY_TOKEN_LIMIT`）。临时 Token 沿用父 Key 的可见范围，并随父 Key 一起删除。
 
 可选的连接参数 `?plugins=` 用于设置 `read` 和 `read_many` 的默认插件选择：`auto`、`off`，或最多 16 个以逗号分隔的名称。无效值返回 `400 INVALID_PLUGINS`。
 <!-- /context:section -->
@@ -188,10 +197,13 @@ Key 的所有者是否管理某个仓库最多缓存一分钟，因此新添加�
 | `read` | `repo`、`path` | `revision`、`start_line`（1）、`end_line`（起始行 + 499）、`plugins` |
 | `read_many` | `repo`、`files`（1–10 项，每项含 `path`、`start_line`、`end_line`） | `revision`（整批只解析一次）、`plugins` |
 | `list` | `repo`、`first`（1–1000） | `revision`、`path`、`after` |
-| `diff` | `repo`、`base`、`head`、`first`（1–100） | `paths`、`after` |
-| `prepare` | `repo`、`idempotency_key`（8–128 字节） | `revision`、`group` |
+| `diff` | `repo`、`base`、`head`、`first`（1–100；带 `names_only` 时 1–1000） | `paths`、`after`、`names_only`（只返回路径、变更类型、对象 ID 和 mode） |
+| `prepare` | `repo`、`idempotency_key`（8–128 字节） | `revision`、`group`、`content_only`（只让该版本可读，不建索引） |
+| `authorize_cli` | — | `client` |
 
 `resolve` 和 `refs` 的行为见 [分支、标签与 resolve](#branches-tags-and-resolve)。其他工具接受监控分支或完整 SHA，对其他分支返回 `BRANCH_NOT_MONITORED`：需要时先用 `refs` 找到它，再用 `resolve` 解析，然后传入返回的 SHA。`indexed` 为 false 时，由有权准备该仓库的人先准备该 SHA。
+
+输入 Schema 把可选值标为可空：省略或传 `null` 都保持默认值。`read_many.files` 必须包含 1–10 项。
 
 `plugins` 是一个列表，例如 `[{"name":"context-evidence"}]`；传 `[]` 会在本次调用中关闭增强，而以 `plugins=off` 打开的连接始终关闭增强。`prepare` 接受省略版本（默认分支）、监控分支，或 40 位完整 SHA。尚未同步的 SHA 会作为普通快照拉取：准备不会固定它，因此保留策略和存储预算会像对待其他快照一样按顺序释放它，只有 `pinned_commits` 才能永久保留它，详见 [登记和管理仓库](../../../sop/source-graph/registering-repositories.md)。它是异步的：重复的相同请求会返回已排队或正在运行的任务，30 秒内的其他新请求会返回 `RATE_LIMITED` 及需要等待的秒数，之后请轮询 `availability`。
 

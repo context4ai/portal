@@ -5,23 +5,25 @@ description: Connect your Agent to Source Graph so Context can read cited code
   choose the right credential, pick the branch, tag or commit to read and follow
   the search-then-read loop.
 type: Guide
-timestamp: 2026-11-09T00:57:46.373Z
+timestamp: 2026-11-30T05:46:05.090Z
 ---
 # Connecting Agents, Scripts and the CLI to Source Graph
 
 <!-- context:section id="goal" -->
+
 Connecting gives your Agent, script or terminal code search and reading at a pinned commit, without cloning the repository first. Most Context users need only one thing: connect their Agent over MCP, as described in the next section, so the Agent can read the code behind an answer remotely. [What Is Source Graph](introduction.md) explains why that matters, when you need it and how to try the live demo.
 
-Every Source Graph instance serves four entry points under the `/sourcegraph/` path of its origin. Pick the one that fits the caller; all of them run the same operations with the same rules, except that only MCP reads several ranges in one call and the CLI has no command for listing branches and tags.
+Every Source Graph instance serves four entry points under the `/sourcegraph/` path of its origin. Pick the one that fits the caller; all of them run the same operations with the same rules, except that the HTTP API has no call that reads several ranges at once and the thin `sourcegraph-cli` has no command for listing branches and tags.
 
 | Caller | Entry point |
 | --- | --- |
 | A person | The website at `/sourcegraph/` — search, code reading, repositories and the **Connect** page |
 | An AI Agent or MCP client | `/sourcegraph/mcp` — Streamable HTTP, stateless, JSON responses |
 | A script or service | The HTTP API — `/sourcegraph/v1/…` for repository reads and `/sourcegraph/api/search` for search |
-| A terminal | `sourcegraph-cli`, a small HTTP client for the same routes |
+| A terminal | `sourcegraph`, installed with `npm i -g @c4a/sourcegraph`, or the thin `sourcegraph-cli` built with the service |
 
 The website's **Connect** page always shows ready-to-copy configuration for the instance you are on, including the right address and whether a token is needed. Prefer it over hand-written examples when they differ.
+
 <!-- /context:section -->
 
 <!-- context:section id="mcp" -->
@@ -45,7 +47,9 @@ For any other client that supports Streamable HTTP, point it at the `/mcp` endpo
 }
 ```
 
-For an instance that needs a credential, add `"headers": { "Authorization": "Bearer <token>" }`. The optional `plugins` query parameter controls repository plugins for the whole connection: `auto` (default selection), `off`, or up to 16 comma-separated plugin names. Anonymous connections get the read-only tools. A personal key gets `prepare` as well when its owner is an administrator or manages at least one repository, and the service token gets every tool. Use MCP tool discovery for the current input schemas — the [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md) reference lists them.
+For an instance that needs a credential, add `"headers": { "Authorization": "Bearer <token>" }`. The optional `plugins` query parameter controls repository plugins for the whole connection: `auto` (default selection), `off`, or up to 16 comma-separated plugin names. Anonymous connections get the read-only tools. A personal key gets `prepare` as well when its owner is an administrator or manages at least one repository, and `authorize_cli`, which gives a command line next to the Agent a temporary read-only token without the key passing through the conversation; the service token gets every tool. Use MCP tool discovery for the current input schemas — the [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md) reference lists them.
+
+To teach the Agent when to use MCP and when the CLI, install the Sourcegraph Skill: `npx skills add context4ai/sourcegraph --skill sourcegraph` works for Claude Code, Codex, Cursor and others, and in Claude Code the repository is also a plugin marketplace (`/plugin install sourcegraph --marketplace context4ai/sourcegraph`).
 
 <!-- /context:section -->
 
@@ -74,7 +78,8 @@ If search or reading cannot find a repository you need, either it is not registe
 | Credential | How to get it | What it allows |
 | --- | --- | --- |
 | None (anonymous) | — | Read-only access to public repositories, when the site allows public reading; rate-limited per client |
-| Personal API key (`sgk_…`) | Sign in, open your user settings and create an API token | Reads public repositories and the private repositories you created or manage, over HTTP or MCP; an administrator's key is not widened to every repository. It can also request indexing for repositories you manage, or for any repository it can see when you are an administrator |
+| Personal API key (`sgk_…`) | Sign in, open your user settings and create an API token | Acts as you: reads public repositories and the private repositories you created or manage (an administrator's key is not widened to every repository), manages the repositories you manage and, while you are an administrator, administers the site. It can be narrowed to repositories with given tags or to non-public ones |
+| Temporary read-only token | An Agent calls the MCP tool `authorize_cli`, and the command line exchanges the returned code; `sourcegraph` and Context do this for you | Search, read and contents preparation as the key's owner, within the key's scope; it expires after 3 idle hours and at most 24 hours |
 | Service token | The instance's service credential, at least 32 characters. `SOURCEGRAPH_API_TOKEN` seeds it on first start (it is generated when unset); afterwards the value saved in the database is used | Every HTTP and MCP operation on every repository, including registration and indexing — for automation you control |
 
 Send keys and tokens as `Authorization: Bearer <value>`. An invalid credential is rejected with `AUTHENTICATION_REQUIRED`; it never falls back to anonymous access. Keep credentials in your client's secret store or environment, never in shared configuration files. [Ops: Sign-in and Permissions](authentication-and-access-control.md) explains each mode in detail.
@@ -124,9 +129,18 @@ curl -s -X POST 'https://context4ai.org/sourcegraph/v1/repo/resolve?repo=context
 <!-- /context:section -->
 
 <!-- context:section id="cli" -->
+
 ## Use the command-line client
 
-`sourcegraph-cli` is built with the service and reads two environment variables: `SOURCEGRAPH_URL`, the instance's `/sourcegraph` base address (default `https://context4ai.org/sourcegraph`, and it must be HTTPS), and the optional `SOURCEGRAPH_API_TOKEN`. Search flags follow `rg`:
+For everyday use, install `sourcegraph` from npm and sign in once; it stores a 90-day personal token per site and covers searching, reading, `refs`, `read-many` and repository and token management:
+
+```bash
+npm i -g @c4a/sourcegraph
+sourcegraph login
+sourcegraph search -r context4ai/context -g '*.ts' 'OnboardingVersion' packages
+```
+
+The thin `sourcegraph-cli` is built with the service and reads two environment variables: `SOURCEGRAPH_URL`, the instance's `/sourcegraph` base address (default `https://context4ai.org/sourcegraph`, and it must be HTTPS), and the optional `SOURCEGRAPH_API_TOKEN`. Search flags follow `rg`:
 
 ```bash
 export SOURCEGRAPH_URL="https://context4ai.org/sourcegraph"
@@ -136,6 +150,7 @@ sourcegraph-cli read -repo context4ai/context -revision <commit> \
 ```
 
 `resolve` accepts the same branch, tag and `refs/heads/` or `refs/tags/` forms as the HTTP route, while the other commands take a monitored branch or a full SHA. The CLI has no `refs` command; find branches and tags through the HTTP route or the MCP tool. It prints the raw JSON response and exits with `3` when a request is accepted but not ready yet. All commands and flags are in the [CLI](../../product/reference/source-graph/cli.md) reference.
+
 <!-- /context:section -->
 
 <!-- context:section id="loop" -->
@@ -149,6 +164,6 @@ Agents get the most from Source Graph with a short loop:
 3. **Read** the decisive ranges at that commit — directly when the file is known, several at once with `read_many`. Keep the repository, full commit SHA and path together for each range, use paths returned by search or list, and group a `read_many` call by repository and commit; `end_line` is an absolute line number, not a count.
 4. **Continue** from the returned next line if the file goes on, and treat `Partial`, `Truncated` and coverage flags as limits, not as proof that something is absent.
 
-List repositories, look up branches and tags, or resolve the revision only when the repository or version is unknown or a request fails, not before every query. If a request fails — for example `409 INDEX_NOT_READY` when a commit has not been indexed yet — look up the code in [Ops: Day-to-Day Operations](operations.md#common-errors) for what it means and what to do.
+List repositories, look up branches and tags, or resolve the revision only when the repository or version is unknown or a request fails, not before every query. A commit without an index of its own is still searched — the result says so with `Hybrid` or `Unindexed` — so search rarely has to wait. If a request fails — for example `409 REVISION_NOT_SEARCHABLE` when a commit can be neither searched from an index nor scanned — look up the code in [Ops: Day-to-Day Operations](operations.md#common-errors) for what it means and what to do.
 
 <!-- /context:section -->

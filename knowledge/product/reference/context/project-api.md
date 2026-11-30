@@ -4,7 +4,7 @@ description: What src/index.ts can declare with the @c4a/context SDK — sources
   capture phases, custom phases, packages and site options — and how it relates
   to src/indexers.yaml.
 type: Wiki
-timestamp: 2026-11-24T21:42:41.958Z
+timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Project API
 
@@ -106,6 +106,7 @@ For project orchestration that neither publishes knowledge nor bypasses the Inde
 <!-- /context:section -->
 
 <!-- context:section id="packages" -->
+
 ## Packages
 
 ```ts
@@ -130,11 +131,13 @@ llmsPackage({
 | `select` | No | `collections`, `okfRoots`, `include`, `exclude`; omit for all approved knowledge |
 | `navigation` | No | Directory-index policy; default `{ foldDirectoryIndexes: true, maxInlineEntries: 50 }` |
 | `assets` | No | `{ delivery: "bundle" }` (default), `"git-raw"` with `urlPrefix`, or `"omit"`; optional `optimize` |
+| `rules` | No (`kbPackage` only) | Which `standards`/`test` articles ship under `rules/`: `exclude` ships matching articles under `guides/` instead, `alwaysApply` marks matching rules `alwaysApply: true`, `limits` (`fileKb`, `totalKb`; default 16 and 64) sets the size above which the build reports a `rules` warning. Patterns are knowledge paths with `*`/`**` globs; the build only warns, and older workspace SDKs ignore `rules`. See [Knowledge Packages](../../../sop/outputs-and-sites/knowledge-packages.md) |
 | `site` | No (`kbPackage` only) | Adds a documentation site at `dist/<base>-site/`, where `<base>` is the name without one trailing `-kb` |
 
-Navigation comes from the knowledge map in `src/knowledge-map.yaml`. An entry with `hidden: true` keeps itself and its descendants out of the website menus and the "All articles" list; their articles still count as placed and stay in package navigation and LLM Docs. Add the paths to the website package's `select.exclude` to leave those pages off the website.
+Navigation comes from the knowledge map in `src/knowledge-map.yaml`, which is changed with `context task adjust` (the file carries a revision the CLI computes; never edit it by hand). An entry with `hidden: true` keeps itself and its descendants out of the website menus and the "All articles" list; their articles still count as placed and stay in package navigation and LLM Docs. Add the paths to the website package's `select.exclude` to leave those pages off the website.
 
 Packages read approved `knowledge/` only; `dist/` is generated. Details are in [Package Templates](./package-templates.md).
+
 <!-- /context:section -->
 
 <!-- context:section id="site" -->

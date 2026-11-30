@@ -4,8 +4,8 @@ description: 修正单个页面——无论是仍在审核中的草稿，还是�
 translation:
   locale: zh-CN
   artifact_ref: 7e11e6c2-7029-4e7f-a717-47566aa4153f
-  source_digest: 8878957d626b7fbd33509762216c6a5b3bbf39ae961b054bebccd6c62d6179d6
-  translated_at: 2026-11-15T02:13:04.336Z
+  source_digest: 5df805f454ba5f294470632a22213b9f28d374b4cd1b223cdf378bfd8a443d47
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 修订页面
@@ -35,6 +35,7 @@ translation:
 ## Agent 会做什么
 
 - 先通读整个页面，保留仍然正确的讲解，包括你此前贡献的内容。
+- 你要求只做更正时，不添加指令没有要求的内容。
 - 仅修改措辞时，只依据已批准的文本；不会重新读取来源。
 - 修改事实时，读取相关的已登记材料。只存在于你指令中的新事实，会先保存为一条 [笔记](../registering-sources/notes.md)，以便页面引用它。
 - 可以编辑单个章节或整个页面。未改动的章节保留其文本和来源引用。

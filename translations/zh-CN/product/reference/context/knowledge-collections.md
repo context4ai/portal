@@ -4,8 +4,8 @@ description: 已批准的知识归入哪些分类、每个分类存放什么内�
 translation:
   locale: zh-CN
   artifact_ref: bd4e84ed-7413-4eaf-aad0-2b9c0fde8020
-  source_digest: a06e58f29ec4617d472f24288248d6c6d68f7b6a032ed41c89fac31806465bbc
-  translated_at: 2026-10-20T05:13:06.930Z
+  source_digest: b74e137c0afdee9f3c3226950f887fb6679bac3a2f0abaef62586eaa65cac6d5
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # 知识分类
@@ -66,6 +66,8 @@ Indexer 根据读者的需求而不是来源类型来建议知识分类：同一
 | 理解某个选择 | 决策、备选方案、理由与后果 |
 | 从事故中学习 | 影响、观察、原因与响应 |
 | 解读一项测试 | 方法、范围以及结果能证明什么 |
+
+`standards` 和 `test` 只用于简短、有约束力的规则。知识包把它们放在 `rules/` 下，有些 AI 工具会把这个目录复制到自己的规则目录，并在每次会话中加载。配置字典、枚举表或方法论这类参考资料应放在 `product` 或 `architecture`，或者留在 `standards`，通过知识包的规则设置放到 `guides/` 下交付；见[知识包](../../../sop/outputs-and-sites/knowledge-packages.md)。
 
 之后你可以用 `context revise <target> --move-to <path>` 把已批准的文章移到其他知识分类，文章标识保持不变。
 <!-- /context:section -->

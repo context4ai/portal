@@ -5,8 +5,8 @@ description: src/index.ts 可以用 @c4a/context SDK 声明哪些内容——来
 translation:
   locale: zh-CN
   artifact_ref: feb636b9-aed2-4aa4-886e-639810b734fc
-  source_digest: f52ca324393f28e6156a2cd6fb62e6bcc11d222eeaa528f74db370266c70077e
-  translated_at: 2026-11-25T03:52:09.880Z
+  source_digest: 661f77a6a68c5114404f6b294b5e7bd76d3069b5f2bdd818fc0d1c233a4f6492
+  translated_at: 2026-11-30T05:19:52.079Z
 ---
 
 # Project API
@@ -133,9 +133,10 @@ llmsPackage({
 | `select` | 否 | `collections`、`okfRoots`、`include`、`exclude`；省略时包含全部已批准的知识 |
 | `navigation` | 否 | 目录索引策略；默认为 `{ foldDirectoryIndexes: true, maxInlineEntries: 50 }` |
 | `assets` | 否 | `{ delivery: "bundle" }`（默认）、搭配 `urlPrefix` 的 `"git-raw"`，或 `"omit"`；可选 `optimize` |
+| `rules` | 否（仅限 `kbPackage`） | 哪些 `standards`/`test` 文章放在 `rules/` 下交付：`exclude` 让匹配的文章改放到 `guides/` 下，`alwaysApply` 把匹配的规则标为 `alwaysApply: true`，`limits`（`fileKb`、`totalKb`；默认 16 和 64）设定超过多大时构建报告 `rules` 警告。模式是带 `*`/`**` 通配的知识路径；构建只发出警告，较旧的工作区 SDK 会忽略 `rules`。见[知识包](../../../sop/outputs-and-sites/knowledge-packages.md) |
 | `site` | 否（仅限 `kbPackage`） | 在 `dist/<base>-site/` 生成文档站点，其中 `<base>` 是去掉末尾一个 `-kb` 后的名称 |
 
-导航来自 `src/knowledge-map.yaml` 中的知识地图。带有 `hidden: true` 的条目及其后代不会出现在网站菜单和“全部文章”列表中；其文章仍算作已放置，并保留在知识包导航和 LLM Docs 中。把这些路径加入网站包的 `select.exclude`，即可让这些页面完全不出现在网站上。
+导航来自 `src/knowledge-map.yaml` 中的知识地图，用 `context task adjust` 修改（该文件带有命令行计算的修订值，不要手工编辑）。带有 `hidden: true` 的条目及其后代不会出现在网站菜单和“全部文章”列表中；其文章仍算作已放置，并保留在知识包导航和 LLM Docs 中。把这些路径加入网站包的 `select.exclude`，即可让这些页面完全不出现在网站上。
 
 知识包只读取已批准的 `knowledge/`；`dist/` 是生成产物。详见 [包模板](./package-templates.md)。
 <!-- /context:section -->
