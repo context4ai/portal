@@ -4,7 +4,7 @@ type: Guide
 description: How Context compares with the knowledge wiki from Anthropic's
   Managed Agents quickstart when both build a knowledge base from the same
   documents and agents answer the same questions from it.
-timestamp: 2026-12-01T16:46:42.804Z
+timestamp: 2026-12-01T17:25:50.496Z
 ---
 # Knowledge Evaluation vs Anthropic Wiki
 
@@ -33,6 +33,8 @@ The documents are the quickstart's own core set: eight public SEC filings about 
 **Answering.** Every question was answered 3 times with Haiku and 3 times with Sonnet on each side, 120 answers in all. Each answer came from a fresh sub-agent with the same analyst prompt; only the paragraph describing the knowledge differed. The Context answerer followed Context's query procedure (`context-inspect-search`) on local files. It is allowed to trace a registered source document, but none of the 120 answers needed to.
 
 **Grading.** A Claude Opus 5.5 judge with no background on either system graded the anonymized answers criterion by criterion. The main score is the share of required criteria an answer passed, citation included, out of 100. Each answer also received one level: fully solved, partly solved, substantive error or unsolved. Costs come from the token counts in the transcripts, priced at official list prices.
+
+**Time.** Measured times depend on network latency, API load and the test machine. Both sides ran at the same time on the same machine and network: the two builds started 11 seconds apart, and so did the two answer runs, so the comparison between the sides holds. Absolute times are not comparable with the quickstart's own figures, which were recorded on Managed Agents, possibly in a faster environment.
 
 The [scoring page](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/scoring) gives the criteria, the error rules and the rulings made during grading, and the [reproduction page](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/reproduce) explains how to run the evaluation again.
 <!-- /context:section -->
@@ -89,9 +91,50 @@ Context used fewer than half as many sub-agents and cost slightly less, but took
 <!-- context:section id="answering" -->
 ## Why Context answers read less
 
-A Haiku answer on the Context side made 6.3 tool calls on average against 7.5, read 31 KB of knowledge against 56 KB, and carried about 199,000 prompt tokens against 294,000. The difference comes from how the knowledge is organized. Context's [14 topic pages](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/kb/), 17–32 KB each, put the facts a question needs in one or two places. The wiki spreads the same facts over 179 files, and its index alone is 40 KB.
+The gap is largest with Haiku. A Haiku answer on the Context side made 6.3 tool calls on average against 7.5, read 31 KB of knowledge against 56 KB, and carried about 199,000 prompt tokens against 294,000. With Sonnet the two sides read about the same:
 
-With Sonnet the gap closes. On both sides 52–67% of an answer's cost is the fixed cost of starting a fresh sub-agent, which is also why the absolute costs here are 1.6–1.9 times the quickstart's own figures. The [answering page](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/toolcalls) breaks the tool calls down.
+```mermaid
+xychart-beta
+  title "Knowledge read per answer (KB)"
+  x-axis ["Wiki · Haiku", "Context · Haiku", "Wiki · Sonnet", "Context · Sonnet"]
+  y-axis "KB" 0 --> 60
+  bar [56.2, 31.1, 24.6, 26.2]
+```
+
+The difference comes from where an answer starts:
+
+| Side · model | Tool calls | Knowledge read | Where the reading goes |
+| --- | ---: | ---: | --- |
+| Anthropic Wiki · Haiku | 7.5 | 56 KB | the 40.7 KB index opened about twice (22 KB read), the red-flag digest (12 KB), 1.6 searches (15 KB), one page (7 KB) |
+| Context · Haiku | 6.3 | 31 KB | the query procedure once (9 KB), 1.8 searches (12 KB), one page (8 KB), the workspace map in half the answers (3 KB) |
+| Anthropic Wiki · Sonnet | 5.3 | 25 KB | the index about once (10 KB), 1.2 searches (6 KB), the digest in half the answers |
+| Context · Sonnet | 5.5 | 26 KB | the query procedure once (9 KB), 1.6 searches (8 KB), one page (9 KB) |
+
+The quickstart's analyst rules start every answer from the wiki's index. Context's query procedure, `context-inspect-search`, instead has the agent search the approved knowledge with business terms and symbols, and tells it not to download the whole navigation first. The agent lands directly on a reviewed, organized page: Context's [14 topic pages](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/kb/), 17–32 KB each, put the facts a question needs in one or two places, while the wiki spreads them over 179 files. A smaller model like Haiku benefits most, because it does not have to work its way through the index. Sonnet reads selectively on either knowledge base, so the two sides cost the same.
+
+The advantage is in cost and speed, not accuracy. With Haiku alone, Context fully solved 22 of 30 answers with 4 substantive errors and the Anthropic Wiki 25 of 30 with 2; across both models accuracy is level. On both sides 52–67% of an answer's cost is the fixed cost of starting a fresh sub-agent, which is also why the absolute costs here are 1.6–1.9 times the quickstart's own figures. The [answering page](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/toolcalls) breaks the tool calls down.
+<!-- /context:section -->
+
+<!-- context:section id="scale" -->
+## As the knowledge base grows
+
+This evaluation is small: 10 documents produced the following knowledge on each side.
+
+| | Anthropic Wiki | Context |
+| --- | ---: | ---: |
+| Knowledge | 179 Markdown files | [14 knowledge pages](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/kb/), packaged as 26 files |
+| Size | 1.07 MB | 450 KB package; pages of 17–32 KB |
+| Where an answer starts | `_index.md`, 40.7 KB | a search over the pages, after a 9 KB query procedure |
+
+```mermaid
+xychart-beta
+  title "Knowledge built from the same 10 documents (KB)"
+  x-axis ["Anthropic Wiki", "Anthropic Wiki index", "Context package"]
+  y-axis "KB" 0 --> 1100
+  bar [1070, 40.7, 450]
+```
+
+The following is reasoning from the two designs, not something this evaluation measured. The wiki's index lists every node, so it grows with the knowledge base. An answerer that starts from the index reads more of it as the base grows, especially once code knowledge with many modules, symbols and files is added; queries get slower and more expensive, and the right node gets harder to find. Context does not need the agent to read a whole index before it answers: the agent searches the knowledge directly and opens the pages it finds, which is meant to keep the reading per answer bounded as the knowledge base grows. How Context performs on a production codebase is covered in [Knowledge Evaluation vs LLM-Wiki](knowledge-retrieval.md).
 <!-- /context:section -->
 
 <!-- context:section id="building" -->

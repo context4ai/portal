@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.1 — 2026-12-01
+
+### Knowledge Evaluation vs Anthropic Wiki: answering detail and knowledge size
+
+- Why Context answers read less breaks tool calls and reading down by model with a chart: the gap is largest with Haiku, because Context searches the knowledge directly while the wiki starts from a 40.7 KB index and reads the red-flag digest; the advantage is cost and speed, not accuracy.
+- New section, As the knowledge base grows: a table and chart of the current knowledge on both sides, and reasoning, labelled as such, about how an index-first wiki grows with the knowledge base, especially with code. How the evaluation was run adds a note about time. Chinese translation updated.
+
+Trigger: note: Benchmark note adds answering detail, knowledge size and a note about time
+User: qiansc (git)
+
 ## 0.18.0 — 2026-12-01
 
 ### New page: Knowledge Evaluation vs Anthropic Wiki

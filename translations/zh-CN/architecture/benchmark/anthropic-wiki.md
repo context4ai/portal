@@ -5,8 +5,8 @@ description: 用同一批文档分别建成 Context 知识库和 Anthropic Manag
 translation:
   locale: zh-CN
   artifact_ref: sha256:4533dcd9a6e0b5df1fbf6a48461a189a463cd44391b700870a8bb7f6a95f659b
-  source_digest: 3cd93a449662fa195a900c3eef29ecd09caf9ebef0150426c203133f43354edc
-  translated_at: 2026-12-01T16:47:25.077Z
+  source_digest: e02bc971dbc5d62a53d78d8b6aa21c9464dfaf5cbbc110c4282eeb0182bfdd75
+  translated_at: 2026-12-01T17:26:18.433Z
 ---
 
 # 知识测评 vs Anthropic Wiki
@@ -36,6 +36,8 @@ Anthropic 的 Managed Agents 示例中有一个知识 Wiki 快速入门：主 Ag
 **作答。** 每边的每道题都由 Haiku 和 Sonnet 各回答 3 次，共 120 个答案。每个答案都由一个全新的子 Agent 用相同的分析提示词作答，只有描述知识的那一段不同。Context 一侧按 Context 的查询流程（`context-inspect-search`）读取本地文件；它可以追溯已登记的来源文档，但 120 个答案都没有用到。
 
 **评分。** Claude Opus 5.5 裁判不了解两个系统的任何背景，对匿名答案逐条评判。主分是答案通过的必选条件（含引用）所占的比例，满分 100。每个答案还会得到一个等级：完全解决、部分解决、实质错误或未解决。成本根据会话记录中的 Token 数，按官方标价计算。
+
+**耗时。** 测得的耗时会受网络延迟、API 负载和测试机器影响。两边是在同一台机器、同一网络下同时运行的：两次建库相隔 11 秒启动，两轮作答也一样，所以两边之间的比较成立。绝对耗时不能和示例自身的数据比，那些数据是在 Managed Agents 上测得的，运行环境可能更好。
 
 [评分页面](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/scoring)给出了判定标准、错误规则和评分期间的裁定；[复现页面](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/reproduce)说明了如何重新运行。
 <!-- /context:section -->
@@ -92,9 +94,50 @@ Context 用的子 Agent 不到一半，成本略低，但多花了 13 分钟。
 <!-- context:section id="answering" -->
 ## 为什么 Context 作答读得少
 
-Context 一侧的 Haiku 答案平均调用工具 6.3 次，对方是 7.5 次；读取知识 31 KB，对方 56 KB；提示 Token 约 19.9 万，对方约 29.4 万。差别来自知识的组织方式：Context 的 [14 篇主题页面](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/kb/)每篇 17–32 KB，把一道题需要的事实集中在一两处；Wiki 则把这些事实分散在 179 个文件里，光索引就有 40 KB。
+差距在 Haiku 上最大。Context 一侧的 Haiku 答案平均调用工具 6.3 次，对方是 7.5 次；读取知识 31 KB，对方 56 KB；提示 Token 约 19.9 万，对方约 29.4 万。用 Sonnet 时，两边读的量差不多：
 
-用 Sonnet 时差距消失。两边每个答案 52%–67% 的成本都是启动全新子 Agent 的固定开销，这也是这里的绝对成本是示例自身数据 1.6–1.9 倍的原因。[作答页面](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/toolcalls)给出了工具调用的明细。
+```mermaid
+xychart-beta
+  title "每题读取的知识（KB）"
+  x-axis ["Wiki · Haiku", "Context · Haiku", "Wiki · Sonnet", "Context · Sonnet"]
+  y-axis "KB" 0 --> 60
+  bar [56.2, 31.1, 24.6, 26.2]
+```
+
+差别来自作答从哪里开始：
+
+| 方案 · 模型 | 工具调用 | 读取知识 | 读在了哪里 |
+| --- | ---: | ---: | --- |
+| Anthropic Wiki · Haiku | 7.5 | 56 KB | 40.7 KB 的索引打开约两次（读了 22 KB），风险提示汇总（12 KB），搜索 1.6 次（15 KB），一个页面（7 KB） |
+| Context · Haiku | 6.3 | 31 KB | 查询流程一次（9 KB），搜索 1.8 次（12 KB），一个页面（8 KB），约一半答案读了工作区地图（3 KB） |
+| Anthropic Wiki · Sonnet | 5.3 | 25 KB | 索引约一次（10 KB），搜索 1.2 次（6 KB），一半答案读了风险提示汇总 |
+| Context · Sonnet | 5.5 | 26 KB | 查询流程一次（9 KB），搜索 1.6 次（8 KB），一个页面（9 KB） |
+
+示例的分析规则要求每次作答都从 Wiki 的索引开始。Context 的查询流程 `context-inspect-search` 则让 Agent 直接用业务词和符号搜索已审核的知识，并且明确不要先把整个导航下载下来。Agent 直接落到经过审核、组织好的页面上：Context 的 [14 篇主题页面](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/kb/)每篇 17–32 KB，把一道题需要的事实集中在一两处，而 Wiki 把它们分散在 179 个文件里。Haiku 这样的小模型受益最大，因为它不必先在索引里摸索。Sonnet 在哪一边都会有选择地读，所以两边成本相同。
+
+优势在成本和速度上，而不在准确率上。单看 Haiku，Context 完全解决 30 个答案中的 22 个、实质错误 4 个，Anthropic Wiki 是 25 个和 2 个；两种模型合起来，准确率持平。两边每个答案 52%–67% 的成本都是启动全新子 Agent 的固定开销，这也是这里的绝对成本是示例自身数据 1.6–1.9 倍的原因。[作答页面](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/#/toolcalls)给出了工具调用的明细。
+<!-- /context:section -->
+
+<!-- context:section id="scale" -->
+## 知识库变大以后
+
+这次测评的规模很小：10 份文档在两边分别建出了下面这些知识。
+
+| | Anthropic Wiki | Context |
+| --- | ---: | ---: |
+| 知识 | 179 个 Markdown 文件 | [14 篇知识页面](https://context4ai.github.io/benchmark-context-vs-anthropic-wiki/kb/)，打包为 26 个文件 |
+| 体积 | 1.07 MB | 知识包 450 KB；每篇页面 17–32 KB |
+| 作答从哪里开始 | `_index.md`，40.7 KB | 读完 9 KB 的查询流程后，直接搜索页面 |
+
+```mermaid
+xychart-beta
+  title "同样 10 份文档建出的知识（KB）"
+  x-axis ["Anthropic Wiki", "Anthropic Wiki 索引", "Context 知识包"]
+  y-axis "KB" 0 --> 1100
+  bar [1070, 40.7, 450]
+```
+
+下面是根据两种设计做的推演，不是这次测评测到的。Wiki 的索引列出每一个节点，会随知识库一起变大。从索引开始作答的 Agent，知识库越大就要读越多的索引，加入代码知识、出现大量模块、符号和文件之后更是如此；查询会变慢、变贵，也更难找到正确的节点。Context 不要求 Agent 在作答前先读完一份完整的索引：Agent 直接搜索知识、打开搜到的页面，目的是在知识库变大时，让每次作答的读取量保持有限。Context 在生产代码库上的表现见 [知识测评 vs LLM-Wiki](knowledge-retrieval.md)。
 <!-- /context:section -->
 
 <!-- context:section id="building" -->
