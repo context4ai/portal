@@ -1,5 +1,5 @@
 schema_version: context.approved-structure.v1
-input_hash: sha256:6c2ba1155f67ed955e23c215a07463adf162de7f5ddae13eb8151dda7a036994
+input_hash: sha256:2926d9aea7aa0dd454b2898dc6319c582c349c082d32fdce37e50714098fb309
 articles:
   - article_id: a09e1db9-5ce1-4429-9d40-c4c8a6903c0a
     path: architecture/agent-graph/agent-graph-in-context.md
@@ -607,7 +607,7 @@ articles:
     collection: architecture
     visibility: public
     sections:
-      - id: summary
+      - id: background
         references:
           - source_ref: note:20261201/anthropic-wiki-benchmark.md
             locator:
@@ -618,15 +618,9 @@ articles:
           - source_ref: note:20261201/anthropic-wiki-benchmark.md
             locator:
               path: anthropic-wiki-benchmark.md
-              start_line: 21
-              end_line: 35
-            content_digest: sha256:5175c7a0955d233600cfd473f51f8f7160d478465f689e6f94d31937e305ebf3
-          - source_ref: note:20261201/anthropic-wiki-benchmark.md
-            locator:
-              path: anthropic-wiki-benchmark.md
-              start_line: 37
-              end_line: 44
-            content_digest: sha256:fa46967e8e5d905e4f2320f9b7a51e6776a13bb16d5757ed0a7cd50f1f49acf6
+              start_line: 13
+              end_line: 19
+            content_digest: sha256:cacbb8b5e027470db9e911fc95c86c0dce2e41d87e17ca34287d2363aeea3608
       - id: setup
         references:
           - source_ref: note:20261201/anthropic-wiki-benchmark.md
@@ -647,6 +641,20 @@ articles:
               start_line: 46
               end_line: 53
             content_digest: sha256:ff61f7c833d202cee9312635d5cf6c3af930d873212ff26918653beb5748ab2a
+      - id: results
+        references:
+          - source_ref: note:20261201/anthropic-wiki-benchmark.md
+            locator:
+              path: anthropic-wiki-benchmark.md
+              start_line: 21
+              end_line: 35
+            content_digest: sha256:5175c7a0955d233600cfd473f51f8f7160d478465f689e6f94d31937e305ebf3
+          - source_ref: note:20261201/anthropic-wiki-benchmark.md
+            locator:
+              path: anthropic-wiki-benchmark.md
+              start_line: 37
+              end_line: 44
+            content_digest: sha256:fa46967e8e5d905e4f2320f9b7a51e6776a13bb16d5757ed0a7cd50f1f49acf6
       - id: answering
         references:
           - source_ref: note:20261201/anthropic-wiki-benchmark.md
@@ -669,20 +677,6 @@ articles:
               start_line: 37
               end_line: 44
             content_digest: sha256:fa46967e8e5d905e4f2320f9b7a51e6776a13bb16d5757ed0a7cd50f1f49acf6
-      - id: limits
-        references:
-          - source_ref: note:20261201/anthropic-wiki-benchmark.md
-            locator:
-              path: anthropic-wiki-benchmark.md
-              start_line: 37
-              end_line: 44
-            content_digest: sha256:fa46967e8e5d905e4f2320f9b7a51e6776a13bb16d5757ed0a7cd50f1f49acf6
-          - source_ref: note:20261201/anthropic-wiki-benchmark.md
-            locator:
-              path: anthropic-wiki-benchmark.md
-              start_line: 46
-              end_line: 53
-            content_digest: sha256:ff61f7c833d202cee9312635d5cf6c3af930d873212ff26918653beb5748ab2a
   - article_id: 723a14a4-848e-4ff3-9734-4c14552f8703
     path: architecture/benchmark/knowledge-retrieval.md
     collection: architecture
