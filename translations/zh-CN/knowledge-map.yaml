@@ -87,6 +87,9 @@ entries:
   guides-practices:
     title: 实践与测评
     source_digest: eb49120b37915ed6d68ab2493c19be0b46e181e223a05d8e91b1d54c761ea126
+  guides-practices/anthropic-wiki:
+    title: 知识测评 vs Anthropic Wiki
+    source_digest: db4543bcebd4546f98c09d3a5ce4731a73c05959f77a21d56346af237bcd5900
   guides-practices/best-practices:
     title: 最佳实践
     source_digest: e6c55f371fd36367890e2dd5f92a5bdc7b1cdac1d0bc29e3e1120a31ce0718ce

@@ -162,6 +162,12 @@ entries:
     parent: guides
     title: Practices and Evaluation
     order: 90
+  - key: guides-practices/anthropic-wiki
+    parent: guides-practices
+    title: Knowledge Evaluation vs Anthropic Wiki
+    order: 65
+    target:
+      artifact_ref: sha256:4533dcd9a6e0b5df1fbf6a48461a189a463cd44391b700870a8bb7f6a95f659b
   - key: guides-practices/best-practices
     parent: guides-practices
     title: Best Practices
@@ -670,4 +676,4 @@ entries:
     order: 3
     target:
       artifact_ref: 6ef2f1b6-f9a4-499e-9db4-24e747ffd44b
-revision: sha256:96ebeee043c4636ed498e0175d9ae7df6accf5e6e18346e2e546a1538c96941f
+revision: sha256:109b00e648926220a1024f874266b7d7295166a568cc70cc5f854a6b70be2ce9

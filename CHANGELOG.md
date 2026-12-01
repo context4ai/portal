@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.0 — 2026-12-01
+
+### New page: Knowledge Evaluation vs Anthropic Wiki
+
+- New evaluation page, Knowledge Evaluation vs Anthropic Wiki: Context against the knowledge wiki from Anthropic's Managed Agents quickstart on the same documents, questions, models and judge, covering accuracy, error kinds, answer and build cost and time, what the longer build buys and the limits; it links the benchmark website, the knowledge site Context built and the repository.
+- The navigation adds the page after Knowledge Evaluation vs LLM-Wiki, the homepage results add a "vs Anthropic" link, and the Chinese translation is added.
+
+Trigger: note: New public benchmark: Context vs Anthropic Wiki; navigation: Navigation adds the evaluation page
+User: qiansc (git)
+
 ## 0.17.11 — 2026-12-01
 
 ### Evaluation page becomes Knowledge Evaluation vs LLM-Wiki
