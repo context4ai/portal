@@ -162,6 +162,12 @@ entries:
     parent: guides
     title: Practices and Evaluation
     order: 90
+  - key: guides-practices/anthropic-wiki
+    parent: guides-practices
+    title: Knowledge Evaluation vs Anthropic Wiki
+    order: 65
+    target:
+      artifact_ref: sha256:4533dcd9a6e0b5df1fbf6a48461a189a463cd44391b700870a8bb7f6a95f659b
   - key: guides-practices/best-practices
     parent: guides-practices
     title: Best Practices
@@ -188,7 +194,7 @@ entries:
       artifact_ref: 4cefdc74-779a-435a-8d47-0a9794f8144c
   - key: guides-practices/knowledge-retrieval
     parent: guides-practices
-    title: Knowledge Retrieval Benchmark
+    title: Knowledge Evaluation vs LLM-Wiki
     order: 60
     target:
       artifact_ref: 723a14a4-848e-4ff3-9734-4c14552f8703
@@ -670,4 +676,4 @@ entries:
     order: 3
     target:
       artifact_ref: 6ef2f1b6-f9a4-499e-9db4-24e747ffd44b
-revision: sha256:9754fecef0b9e03dfc01071e6cdace68b4c2f305d9ee933d987a22b548624516
+revision: sha256:109b00e648926220a1024f874266b7d7295166a568cc70cc5f854a6b70be2ce9

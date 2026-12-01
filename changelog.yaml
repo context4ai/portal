@@ -1,4 +1,46 @@
 entries:
+  - version: 0.18.0
+    date: 2026-12-01T16:47:39.329Z
+    title: "New page: Knowledge Evaluation vs Anthropic Wiki"
+    changes:
+      - "New evaluation page, Knowledge Evaluation vs Anthropic Wiki: Context
+        against the knowledge wiki from Anthropic's Managed Agents quickstart on
+        the same documents, questions, models and judge, explaining the
+        background, how it was run, the results (accuracy, error kinds, answer
+        and build cost and time) and why the sides differ; it links the
+        benchmark website, the knowledge site Context built and the repository."
+      - The navigation adds the page after Knowledge Evaluation vs LLM-Wiki, the
+        homepage results add a "vs Anthropic" link, and the Chinese translation
+        is added.
+    triggers:
+      - kind: note
+        description: "New public benchmark: Context vs Anthropic Wiki"
+      - kind: navigation
+        description: Navigation adds the evaluation page
+    actor:
+      name: qiansc
+      kind: git
+  - version: 0.17.11
+    date: 2026-12-01T16:22:30.754Z
+    title: Evaluation page becomes Knowledge Evaluation vs LLM-Wiki
+    changes:
+      - "The evaluation page is retitled Knowledge Evaluation vs LLM-Wiki: the
+        opening defines an LLM-Wiki and states that the page compares an
+        existing LLM-Wiki knowledge base with a Context knowledge base; figures,
+        structure and links are unchanged, and the baseline is spelled LLM-Wiki
+        throughout."
+      - The navigation title and the eight pages that link to the evaluation use
+        the new title; the homepage results link reads Knowledge Evaluation vs
+        LLM-Wiki and the baseline label reads LLM-Wiki.
+      - Chinese translations are updated to match.
+    triggers:
+      - kind: repair
+        description: Reframe and retitle the evaluation page ahead of further comparisons
+      - kind: navigation
+        description: Navigation title updated
+    actor:
+      name: qiansc
+      kind: git
   - version: 0.17.10
     date: 2026-11-30T05:49:03.587Z
     title: Source Graph remote reads, tokens and the npm CLI

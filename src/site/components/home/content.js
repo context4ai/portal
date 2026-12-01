@@ -9,6 +9,7 @@ const PAGES = {
   knowledgeService: page("f5d6d79f9a3763c3da3d1efa26331988"),
   documentationSites: page("089c3c9e0212ca13bb27c8e8d2fe6080"),
   knowledgeRetrieval: page("06602fd2c6c83d3113540066149a34b9"),
+  anthropicWiki: page("69059027f39baa012720634f26b3a032"),
   knowledgeForAgents: page("5481df1096e6386ed0dcfac3aa3f96ff"),
   evidenceChains: page("d2f41bdf9360d05ff944e1b475267498"),
   pinnedReads: page("9b8f7c105b990cf29a3a7936dc0ff462"),
@@ -89,9 +90,9 @@ const en = {
   },
   results: {
     title: "On the same real questions: more accurate, faster, cheaper",
-    deck: "Real developer questions from a large team and production monorepo, against a plain LLM Wiki setup with the code repositories",
-    more: { text: "How it was measured", href: PAGES.knowledgeRetrieval },
-    from: "LLM Wiki",
+    deck: "Real developer questions from a large team and production monorepo, against an existing LLM-Wiki knowledge base with the code repositories",
+    more: [{ text: "Knowledge Evaluation vs LLM-Wiki", href: PAGES.knowledgeRetrieval }, { text: "vs Anthropic", href: PAGES.anthropicWiki }],
+    from: "LLM-Wiki",
     to: "Context",
     cards: [
       { label: "Fully resolved", from: 19, to: 23, unit: "", change: "+16.7 points" },
@@ -209,9 +210,9 @@ const zh = {
   },
   results: {
     title: "同一批真实问题，更准、更快、更省",
-    deck: "大型团队和生产 Monorepo 的真实开发者问题，对照纯 LLM Wiki 方案 + 代码库方案",
-    more: { text: "测评方法", href: PAGES.knowledgeRetrieval },
-    from: "LLM Wiki",
+    deck: "大型团队和生产 Monorepo 的真实开发者问题，对照现有 LLM-Wiki 知识库 + 代码库方案",
+    more: [{ text: "知识测评 vs LLM-Wiki", href: PAGES.knowledgeRetrieval }, { text: "vs Anthropic", href: PAGES.anthropicWiki }],
+    from: "LLM-Wiki",
     to: "Context",
     cards: [
       { label: "完全解决", from: 19, to: 23, unit: "题", change: "+16.7 个百分点" },

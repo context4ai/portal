@@ -4,8 +4,8 @@ description: Context 把代码、文档、笔记和会话整理成经过审核�
 translation:
   locale: zh-CN
   artifact_ref: e510e5c1-951c-4073-9607-efcf7caee18e
-  source_digest: 83af6f8a7c3b259f2827e35737b909d2899b85d3ecab82bb6d89eeada30af064
-  translated_at: 2026-11-07T13:55:43.910Z
+  source_digest: 04ce844b92fb17a763184b8ef556f6d439011aa28514a4bfd578730a594a19db
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
 # Context 是什么
@@ -62,7 +62,7 @@ Context 不是一次性的摘要工具。来源快照、审核状态、已批准
 - 把多个仓库和多套文档合并成一个经过审核的知识包；
 - 在来源变化时更新已有的知识工作区，而不必全部重建。
 
-在来自一个大型生产 monorepo 的 24 个真实开发者问题上，结合 Context 知识与 Source Graph 的 Agent，比阅读 LLM Wiki（由 LLM 一次性生成、Agent 在本地检索阅读的 Wiki）的 Agent 完全解决了更多问题，用时不到一半，估算成本约为九分之一。仅使用 Context 并在本地检索时，同样解决了更多问题，而且工具调用次数少得多。参见 [知识检索测评](../../architecture/benchmark/knowledge-retrieval.md)。
+在来自一个大型生产 monorepo 的 24 个真实开发者问题上，结合 Context 知识与 Source Graph 的 Agent，比阅读 LLM-Wiki（由 LLM 一次性生成、Agent 在本地检索阅读的 Wiki）的 Agent 完全解决了更多问题，用时不到一半，估算成本约为九分之一。仅使用 Context 并在本地检索时，同样解决了更多问题，而且工具调用次数少得多。参见 [知识测评 vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)。
 <!-- /context:section -->
 
 <!-- context:section id="companions" -->

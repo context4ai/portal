@@ -3,7 +3,7 @@ title: The Workflow at a Glance
 description: The five steps of a Context task, the two decisions that are yours,
   and why you can stop and resume at any point.
 type: Wiki
-timestamp: 2026-10-15T03:52:07.709Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # The Workflow at a Glance
 
@@ -43,7 +43,7 @@ Each step is chosen from the knowledge workspace's actual state, not from the co
 
 Production is the longest step: on average each writing task takes about a minute. Ask for a preview whenever you want to see pages in a browser. The work-start report and the review report are the two moments where your judgment shapes the result most; the Guides section on review explains what to look for.
 
-Token cost, from experience: a knowledge base of about 200 documents used roughly 600M input tokens (about 97% served from cache) and 6M output tokens. At Opus 5.5 API prices that averages $1–2 per document. This is the estimated cost of the first build; with a subscription quota (for example a Claude or GPT Max 20 plan) it drops to about 20%. In practice, you can do the first build locally and push the knowledge repository, then run later additions and iterations remotely. Once the knowledge base exists, updating a page costs about $0.1–0.2 each time, and answering a question averages $0.2–0.3; the [Knowledge Retrieval benchmark](../../architecture/benchmark/knowledge-retrieval.md) shows how answering cost compares.
+Token cost, from experience: a knowledge base of about 200 documents used roughly 600M input tokens (about 97% served from cache) and 6M output tokens. At Opus 5.5 API prices that averages $1–2 per document. This is the estimated cost of the first build; with a subscription quota (for example a Claude or GPT Max 20 plan) it drops to about 20%. In practice, you can do the first build locally and push the knowledge repository, then run later additions and iterations remotely. Once the knowledge base exists, updating a page costs about $0.1–0.2 each time, and answering a question averages $0.2–0.3; the [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md) shows how answering cost compares.
 <!-- /context:section -->
 
 <!-- context:section id="lanes" -->

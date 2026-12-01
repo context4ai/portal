@@ -83,7 +83,7 @@ onBeforeUnmount(() => observer?.disconnect())
   <section class="context-home-section cxh-sec" :aria-labelledby="idPrefix + 'results'">
     <div class="cxh-split cxh-reveal">
       <h2 :id="idPrefix + 'results'" class="cxh-h2">{{ t.results.title }}</h2>
-      <p class="cxh-lede">{{ t.results.deck }}<a v-if="t.results.more" class="cxh-more" :href="t.results.more.href" :target="linkTarget(t.results.more.href)">{{ t.results.more.text }} →</a></p>
+      <p class="cxh-lede">{{ t.results.deck }}<a v-for="m in [].concat(t.results.more || [])" :key="m.href" class="cxh-more" :href="m.href" :target="linkTarget(m.href)">{{ m.text }} →</a></p>
     </div>
     <div class="cxh-cards cxh-reveal">
       <div v-for="c in t.results.cards" :key="c.label" class="cxh-card">

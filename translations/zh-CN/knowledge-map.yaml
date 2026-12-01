@@ -87,6 +87,9 @@ entries:
   guides-practices:
     title: 实践与测评
     source_digest: eb49120b37915ed6d68ab2493c19be0b46e181e223a05d8e91b1d54c761ea126
+  guides-practices/anthropic-wiki:
+    title: 知识测评 vs Anthropic Wiki
+    source_digest: db4543bcebd4546f98c09d3a5ce4731a73c05959f77a21d56346af237bcd5900
   guides-practices/best-practices:
     title: 最佳实践
     source_digest: e6c55f371fd36367890e2dd5f92a5bdc7b1cdac1d0bc29e3e1120a31ce0718ce
@@ -100,8 +103,8 @@ entries:
     title: 测评评分与计时标准
     source_digest: 9b89b6b7af639eedb398e126cf86a8b51b5f8fa51f8f7cb53b654b056516706a
   guides-practices/knowledge-retrieval:
-    title: 知识检索测评
-    source_digest: db14efeb4167f6ea87dac983493b7a7a64c80983e10df8f66a54044c4cd6457f
+    title: 知识测评 vs LLM-Wiki
+    source_digest: 82e9e17ab9b55a8c40ceb4f95bfa04602a0889af4d0b1cbe5169c3ad7f38dc56
   guides-practices/operational-knowledge:
     title: 把运维手册写成知识
     source_digest: 4f5d12170a54c725344aed5838cccf57f306d229d9bf3fc12f8a7fe011b86724

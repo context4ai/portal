@@ -5,14 +5,14 @@ description: How to design an evaluation of a knowledge base on real questions �
   running, blind grading, finding causes and reporting — and how to hand the
   design to an Agent.
 type: Guide
-timestamp: 2026-10-19T18:48:05.928Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # Evaluating Your Knowledge Base
 
 <!-- context:section id="goal" -->
 Answer quality and speed depend on the knowledge — its accuracy, completeness and links to evidence — but also on the model, the runtime, retrieval planning and how tools are executed. A good evaluation compares your knowledge base against an alternative, or against its own earlier version, on real questions, and then uses the run traces to find out *why* answers were slow or wrong.
 
-This page is the design guide: follow it, or hand it to an Agent, to plan an evaluation for your own business. The exact grading, calibration, statistics and timing rules are in [Scoring and Timing Standard](./evaluation-standard.md); a complete worked run is [Knowledge Retrieval Benchmark](../../architecture/benchmark/knowledge-retrieval.md).
+This page is the design guide: follow it, or hand it to an Agent, to plan an evaluation for your own business. The exact grading, calibration, statistics and timing rules are in [Scoring and Timing Standard](./evaluation-standard.md); a complete worked run is [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md).
 
 ```mermaid
 flowchart LR
@@ -120,7 +120,7 @@ An Agent can draft the whole plan if it reads this page and the standard first. 
 ```text
 Read the "Practices and Evaluation" group of the Context documentation at
 https://context4ai.org/context/llms.txt — "Evaluating Your Knowledge Base",
-"Scoring and Timing Standard" and "Knowledge Retrieval Benchmark".
+"Scoring and Timing Standard" and "Knowledge Evaluation vs LLM-Wiki".
 Then design an evaluation of [knowledge base or assistant] against [baseline or
 earlier version] for [business area].
 

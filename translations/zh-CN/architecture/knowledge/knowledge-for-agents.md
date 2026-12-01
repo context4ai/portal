@@ -4,8 +4,8 @@ description: 为什么 Context 为来源建立索引、只保留能回答读者�
 translation:
   locale: zh-CN
   artifact_ref: c83a2ef8-1964-48dc-a3cb-ec5eeadc1acf
-  source_digest: c0d2010e0ac87bea63df58ded0fb16bd487eb8c60e6866088b0069393f907da2
-  translated_at: 2026-10-20T06:16:49.422Z
+  source_digest: d21678691e6b649aa3a456c2c680ef23ef5b7b7dd0dcefb3df6907c1c7b70d70
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
 # 写给 Agent 的知识
@@ -49,7 +49,7 @@ Indexer 不会从全量符号扫描或完整关系图开始。在计划阶段，
 | 契约层 | 入口、路由、IDL、服务标识和配置 | 预先写 |
 | 实现层 | 某个具体行为实际怎么计算 | 不预先写；问题需要时在固定提交上读取 |
 
-为什么不让 Agent 每次都重新读代码？没有前两层，它两眼一抹黑：不知道该打开哪个仓库、哪个模块，落到哪里多少有些随机。有了这两层，它知道术语以及它们对应的仓库和路径，每次搜索都会被拉向正确的模块，强模型和弱一点的模型都是如此。对耗时和工具调用的实测效果见 [知识检索测评](../benchmark/knowledge-retrieval.md)。
+为什么不让 Agent 每次都重新读代码？没有前两层，它两眼一抹黑：不知道该打开哪个仓库、哪个模块，落到哪里多少有些随机。有了这两层，它知道术语以及它们对应的仓库和路径，每次搜索都会被拉向正确的模块，强模型和弱一点的模型都是如此。对耗时和工具调用的实测效果见 [知识测评 vs LLM-Wiki](../benchmark/knowledge-retrieval.md)。
 
 难点在粒度。Code Indexer 停在骨架这一层（清单文件、注册点、公开入口、接口和路由），不逐个枚举符号，也不构建关系图。这也让保鲜成本很低：更新时只重看受来源变化影响的文章，见 [知识的持续更新](keeping-knowledge-current.md)。
 
@@ -64,7 +64,7 @@ Indexer 不会从全量符号扫描或完整关系图开始。在计划阶段，
 这个数字有两点限制：
 
 - 只统计了部分已登记的来源，因此实际比例更高；
-- 该比例衡量的是体量，而不是覆盖度或质量。质量另行在 [知识检索测评](../benchmark/knowledge-retrieval.md) 中衡量。
+- 该比例衡量的是体量，而不是覆盖度或质量。质量另行在 [知识测评 vs LLM-Wiki](../benchmark/knowledge-retrieval.md) 中衡量。
 
 这些知识并非无损，也不“覆盖全部代码”。它保留回答问题所需的事实，每条都带有指回代码行或文档章节的指针。参见 [证据链与索引优先](evidence-chains.md)。
 <!-- /context:section -->

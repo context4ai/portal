@@ -6,12 +6,12 @@ description: The single set of rules for grading, calibrating, counting and
   end-to-end timing, percentiles, tool calls and run evidence — and the industry
   methods they draw on.
 type: Guide
-timestamp: 2026-10-19T18:48:05.928Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # Scoring and Timing Standard
 
 <!-- context:section id="overview" -->
-This page is the rulebook for [Evaluating Your Knowledge Base](./evaluating-your-knowledge-base.md), and the one place where grading, calibration and timing rules are defined. Use it as written, or adapt it and say what you changed. It covers how one answer is graded, how graders are checked, how grades become rates, and how time, tool calls and run evidence are recorded. [Knowledge Retrieval Benchmark](../../architecture/benchmark/knowledge-retrieval.md) applies it.
+This page is the rulebook for [Evaluating Your Knowledge Base](./evaluating-your-knowledge-base.md), and the one place where grading, calibration and timing rules are defined. Use it as written, or adapt it and say what you changed. It covers how one answer is graded, how graders are checked, how grades become rates, and how time, tool calls and run evidence are recorded. [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md) applies it.
 <!-- /context:section -->
 
 <!-- context:section id="industry" -->

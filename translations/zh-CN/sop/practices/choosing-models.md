@@ -4,8 +4,8 @@ description: 生产和查询 Context 知识时该用哪类模型，2026 年 10 �
 translation:
   locale: zh-CN
   artifact_ref: 2a85ff63-f20d-46ed-ad05-5d5f8cb6cd7a
-  source_digest: 28b1b1cbee29c83fe580b5944434547ea084264449e63cbf82173b4d30df7163
-  translated_at: 2026-10-21T11:18:58.549Z
+  source_digest: d8616414080f7452256c4be010ea39c3a6237833788d23b96293e77100a05b87
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
 # 模型选择
@@ -29,7 +29,7 @@ Context 可以搭配你的 Agent 所用的任何模型。知识到位之后，�
 <!-- context:section id="evidence" -->
 ## 测评结果说明了什么
 
-[知识检索测评](../../architecture/benchmark/knowledge-retrieval.md)让七轮运行基于同一份 Context 知识回答同样的 24 个真实研发问题，结果与上面的角色划分一致：
+[知识测评 vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)让七轮运行基于同一份 Context 知识回答同样的 24 个真实研发问题，结果与上面的角色划分一致：
 
 - **质量相差不大**。每一轮都完全解决了 21 到 24 题。Muse Wonder 加 Source Graph 全部解决；Claude Opus 5.5、Grok 4.7 和 DeepSeek 各解决 23 题。
 - **速度和成本差距大得多**。DeepSeek V4.1 Flash 1017 加 Source Graph 平均每题约 1 分钟，费用约 \$0.03；Claude Opus 5.5 加 Source Graph 约 1 分半钟，费用约 \$0.27；Grok 4.7 约 5 分钟，更长的探索并没有多解决问题。

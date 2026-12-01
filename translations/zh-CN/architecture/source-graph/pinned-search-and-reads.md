@@ -4,8 +4,8 @@ description: Source Graph 如何把每个请求解析到一个提交、保留一
 translation:
   locale: zh-CN
   artifact_ref: c1591da5-5eaf-4cf9-86dc-976fc5b2bc40
-  source_digest: 3d0875d1a3196934f989ec95661fbc265025b3ea9b856137fb6cc7269318a605
-  translated_at: 2026-11-30T05:48:44.967Z
+  source_digest: 9fb7aafcf25e7d9e7adfe6116dc859b09b2e598d356ba437147996fafeb3b6e1
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
 # 固定版本的搜索与阅读
@@ -100,5 +100,5 @@ sequenceDiagram
 
 服务端时间是引擎报告的搜索耗时。本地工具运行在 Apple M4 Pro 上，页缓存已预热。端到端延迟还需加上网络往返——同一地域内为几毫秒。仓库越大，差距越明显；而且该服务还省去了把每个仓库按正确版本检出的需要。
 
-速度取决于本地性：每个实例都把自己的 Git 镜像和索引保存在自己的磁盘上，因此应把实例部署在与调用它的 Agent 相同的地域。Context 自己关于使用与不使用 Source Graph 作答的对比测量，见 [知识检索](../benchmark/knowledge-retrieval.md)。
+速度取决于本地性：每个实例都把自己的 Git 镜像和索引保存在自己的磁盘上，因此应把实例部署在与调用它的 Agent 相同的地域。Context 自己关于使用与不使用 Source Graph 作答的对比测量，见 [知识测评 vs LLM-Wiki](../benchmark/knowledge-retrieval.md)。
 <!-- /context:section -->
