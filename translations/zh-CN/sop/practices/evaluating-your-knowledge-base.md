@@ -4,8 +4,8 @@ description: 如何在真实问题上设计一次知识库测评：测什么、�
 translation:
   locale: zh-CN
   artifact_ref: 14905f09-233b-41a2-b725-c1c1137d8ebb
-  source_digest: 38a2792d150b082f5b3605af3669bd4f072ce8204de3d7fbeaf89611068784f1
-  translated_at: 2026-10-20T06:16:49.422Z
+  source_digest: 640a27a0de08b2f4d2e2c6402e91bf7d2abe9b346f21569aac251acf6148adb4
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
 # 评测知识库效果
@@ -13,7 +13,7 @@ translation:
 <!-- context:section id="goal" -->
 回答的质量和速度取决于知识本身（是否准确、完整、能链接到证据），也取决于模型、运行环境、检索规划和工具的执行方式。好的测评会在真实问题上，把你的知识库与另一种方案或它自己的早期版本做比较，再借助运行轨迹找出回答慢或错的*原因*。
 
-本页是设计指南：可以照着做，也可以交给 Agent，为你自己的业务规划一次测评。具体的判分、校准、统计和计时规则见 [测评评分与计时标准](./evaluation-standard.md)；完整的实测示例见 [知识检索测评](../../architecture/benchmark/knowledge-retrieval.md)。
+本页是设计指南：可以照着做，也可以交给 Agent，为你自己的业务规划一次测评。具体的判分、校准、统计和计时规则见 [测评评分与计时标准](./evaluation-standard.md)；完整的实测示例见 [知识测评 vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)。
 
 ```mermaid
 flowchart LR
@@ -120,7 +120,7 @@ flowchart LR
 
 ```text
 请先阅读 Context 文档 https://context4ai.org/context/llms.txt 中“实践与测评”分组的
-“评测知识库效果”“测评评分与计时标准”和“知识检索测评”三篇文章。
+“评测知识库效果”“测评评分与计时标准”和“知识测评 vs LLM-Wiki”三篇文章。
 然后为 [business area] 设计一项测评，将 [knowledge base or assistant] 与 [baseline or
 earlier version] 进行比较。
 

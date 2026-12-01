@@ -3,7 +3,7 @@ title: What is Context
 description: Context turns code, documents, notes and conversations into
   reviewed, traceable knowledge for Agents, Bots and people.
 type: Wiki
-timestamp: 2026-11-07T13:54:53.020Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # What is Context
 
@@ -61,7 +61,7 @@ Context helps when knowledge exists but is not yet ready for an Agent to use. It
 - combine several repositories and document sets into one reviewed knowledge package;
 - update an existing knowledge workspace when its sources change, without rebuilding everything.
 
-On 24 real developer questions from a large production monorepo, Agents using Context knowledge together with Source Graph fully solved more questions than Agents reading an LLM Wiki (a wiki an LLM generated once, which the Agent searches and reads locally), in less than half the time and at about a ninth of the estimated cost. Context alone, with local retrieval, also solved more questions with far fewer tool calls. See [Knowledge Retrieval Benchmark](../../architecture/benchmark/knowledge-retrieval.md).
+On 24 real developer questions from a large production monorepo, Agents using Context knowledge together with Source Graph fully solved more questions than Agents reading an LLM-Wiki (a wiki an LLM generated once, which the Agent searches and reads locally), in less than half the time and at about a ninth of the estimated cost. Context alone, with local retrieval, also solved more questions with far fewer tool calls. See [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md).
 <!-- /context:section -->
 
 <!-- context:section id="companions" -->

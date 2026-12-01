@@ -3,7 +3,7 @@ title: Knowledge for Agents
 description: Why Context indexes sources and keeps only what answers readers'
   questions, instead of copying everything into long prose.
 type: Guide
-timestamp: 2026-10-14T10:24:19.082Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # Knowledge for Agents
 
@@ -45,7 +45,7 @@ Code knowledge is a map, not a copy. It works in three layers:
 | Contracts | Entries, routes, IDL, service identifiers and configuration | Up front |
 | Implementation | How a specific behavior is actually computed | Not pre-written; read at a pinned commit when a question needs it |
 
-Why not let the Agent re-read the code every time? Without the first two layers it starts blind: it does not know which repository or module to open, and where it lands is partly chance. With them it knows the terms and the repositories and paths they map to, so every search is pulled toward the right module — by a strong model and by a weaker one alike. The measured effect on time and tool calls is in the [Knowledge Retrieval Benchmark](../benchmark/knowledge-retrieval.md).
+Why not let the Agent re-read the code every time? Without the first two layers it starts blind: it does not know which repository or module to open, and where it lands is partly chance. With them it knows the terms and the repositories and paths they map to, so every search is pulled toward the right module — by a strong model and by a weaker one alike. The measured effect on time and tool calls is in the [Knowledge Evaluation vs LLM-Wiki](../benchmark/knowledge-retrieval.md).
 
 The hard part is granularity. The Code Indexer stops at the skeleton — manifests, registrations, public entries, interfaces and routes — and does not enumerate every symbol or build a relationship graph. That also keeps freshness cheap: an update revisits only the articles affected by a source change, as described in [Keeping Knowledge Current](keeping-knowledge-current.md).
 
@@ -61,7 +61,7 @@ In a large production full-stack monorepo, the two repositories that could be co
 Two limits apply to that figure:
 
 - only part of the registered sources was counted, so the real ratio is higher;
-- the ratio measures size, not coverage or quality. Quality is measured separately in the [Knowledge Retrieval benchmark](../benchmark/knowledge-retrieval.md).
+- the ratio measures size, not coverage or quality. Quality is measured separately in the [Knowledge Evaluation vs LLM-Wiki](../benchmark/knowledge-retrieval.md).
 
 The knowledge is not lossless and does not "cover all code". It keeps the facts needed to answer questions, each with a pointer back to the code line or document section. See [Evidence Chains and Index First](evidence-chains.md).
 <!-- /context:section -->

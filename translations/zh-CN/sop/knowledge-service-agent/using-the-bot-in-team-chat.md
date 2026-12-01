@@ -4,8 +4,8 @@ description: 团队如何在聊天中与 Context 知识 Bot 协作——问什�
 translation:
   locale: zh-CN
   artifact_ref: cadb9370-2f17-4d24-8482-f4e4696d0812
-  source_digest: 707d7ad885ef9044400b5e8db1fdf90aeff2178a797e56b3c88b9110c9e22981
-  translated_at: 2026-10-20T05:13:06.930Z
+  source_digest: 53d284532cfc9e570cdf73252d6b52bbe4f050f63b32560dff8deee0d077c87f
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
 # 在团队聊天中使用 Bot
@@ -64,7 +64,7 @@ Bot 会先提出计划，运行更新，然后给你一份相对网站的 Diff �
 ## 速度
 
 - **冷启动**是首次回答慢的主要原因。在运行时中预装 CLI、知识包和知识工作区，让会话不必每次都安装和克隆。
-- **先读知识**，只有证据不够时才远程读取原文——通过 Source Graph 按提交获取代码，而不是在沙箱里克隆仓库。实测效果见 [知识检索测评](../../architecture/benchmark/knowledge-retrieval.md)。
+- **先读知识**，只有证据不够时才远程读取原文——通过 Source Graph 按提交获取代码，而不是在沙箱里克隆仓库。实测效果见 [知识测评 vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)。
 - 简单问题的目标是一分钟内给出回答。
 <!-- /context:section -->
 

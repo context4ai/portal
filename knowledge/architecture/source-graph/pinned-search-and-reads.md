@@ -4,7 +4,7 @@ description: How Source Graph resolves every request to one commit, keeps a
   window of indexed versions, bounds each search and read, and why that beats
   scanning a checkout.
 type: Guide
-timestamp: 2026-11-30T05:46:05.090Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # Pinned Search and Reads
 
@@ -106,5 +106,5 @@ In a full-repository registration, reads go straight to Git and do not wait for 
 
 Server time is the search duration the engine reports. The local tools ran on an Apple M4 Pro with a warm page cache. Add the network round trip — a few milliseconds within one region — for end-to-end latency. The gap widens as repositories grow, and the service also removes the need to check out every repository at the right revision.
 
-Speed depends on locality: each instance keeps its Git mirrors and indexes on its own disk, so deploy instances in the same region as the Agents that call them. How Context's own measurements compare answering with and without Source Graph is covered in [Knowledge Retrieval](../benchmark/knowledge-retrieval.md).
+Speed depends on locality: each instance keeps its Git mirrors and indexes on its own disk, so deploy instances in the same region as the Agents that call them. How Context's own measurements compare answering with and without Source Graph is covered in [Knowledge Evaluation vs LLM-Wiki](../benchmark/knowledge-retrieval.md).
 <!-- /context:section -->

@@ -4,7 +4,7 @@ description: Which kind of model to use for producing and querying Context
   knowledge, what an October 2026 benchmark showed about model choice, and how
   to check a model on your own questions.
 type: Guide
-timestamp: 2026-10-21T11:17:07.932Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # Choosing Models
 
@@ -27,7 +27,7 @@ You do not need to orchestrate several Agents for large work. Whether writing ru
 <!-- context:section id="evidence" -->
 ## What the benchmark shows
 
-The [Knowledge Retrieval Benchmark](../../architecture/benchmark/knowledge-retrieval.md) had seven runs answer the same 24 real developer questions from the same Context knowledge. Its results support the roles above:
+The [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md) had seven runs answer the same 24 real developer questions from the same Context knowledge. Its results support the roles above:
 
 - **Quality was close.** Every run fully solved 21 to 24 questions. Muse Wonder with Source Graph solved all 24; Claude Opus 5.5, Grok 4.7 and DeepSeek each solved 23.
 - **Speed and cost differed much more.** DeepSeek V4.1 Flash 1017 with Source Graph took about a minute per question on average, at about \$0.03. Claude Opus 5.5 with Source Graph took about a minute and a half at about \$0.27. Grok 4.7 took about five minutes; its longer investigations did not solve more questions.

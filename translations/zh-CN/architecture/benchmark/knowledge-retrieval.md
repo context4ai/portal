@@ -1,30 +1,30 @@
 ---
-title: 知识检索测评
-description: 用 24 个真实研发问题，对比 Agent 基于 LLM Wiki、Context 以及 Context 加 Source Graph
-  作答的效果；在同一份 Context 知识上比较不同模型；分析剩余错误的成因，并说明这些结果不能证明什么。
+title: 知识测评 vs LLM-Wiki
+description: 用 24 个真实研发问题，对比 Agent 基于现有 LLM-Wiki 知识库、Context 以及 Context 加 Source
+  Graph 作答的效果；在同一份 Context 知识上比较不同模型；分析剩余错误的成因，并说明这些结果不能证明什么。
 translation:
   locale: zh-CN
   artifact_ref: 723a14a4-848e-4ff3-9734-4c14552f8703
-  source_digest: f435187ff098597075667f3aefcee6a7630ed42bf16e5f024f6ab827624cd3b1
-  translated_at: 2026-10-21T11:18:58.549Z
+  source_digest: c40d8a7a3a92319f760cfa635ba548e3aafb5599faee07eb208739fadc45be46
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
-# 知识检索测评
+# 知识测评 vs LLM-Wiki
 
 <!-- context:section id="summary" -->
 ## 结果速览
 
-让 Agent 阅读整理好的知识，而不是直接翻原始材料，能不能更好地回答真实的研发问题？为了回答这个问题，我们从一个大型生产级全栈 Monorepo 中取了 24 个真实研发问题，让 Agent 在不同配置下作答，并按事先写好的判据逐题评分。
+很多团队已经有一份 **LLM-Wiki**：由 LLM 根据代码和文档一次性生成的 Wiki，Agent 在本地检索阅读。经过审核、并关联到来源的 Context 知识库，能不能更好地回答真实的研发问题？为了回答这个问题，我们从一个大型生产级全栈 Monorepo 中取了 24 个真实研发问题，让 Agent 分别基于 LLM-Wiki 和 Context 作答，并按事先写好的判据逐题评分。
 
 结论可以分成三点，本页后文会逐一给出证据：
 
-1. **知识取代了盲目探索**。在同一模型下，基于 Context 知识作答的 Agent 完全解决了 21 题，基于 LLM Wiki 的是 19 题，而工具调用只有后者的三分之一左右。
+1. **知识取代了盲目探索**。在同一模型下，基于 Context 知识作答的 Agent 完全解决了 21 题，基于 LLM-Wiki 的是 19 题，而工具调用只有后者的三分之一左右。
 2. **Source Graph 取代了本地准备**。改为按固定版本远程读取代码后，作答耗时缩短了三分之一，质量不变。
 3. **在同一份知识上，不同模型在速度和成本上的差距远大于质量上的差距**。七轮不同模型的运行都完全解决了 21 到 24 题，平均耗时却从约 1 分钟到约 5 分钟不等。
 
-综合起来，Context 加 Source Graph 的作答耗时不到 LLM Wiki 的一半，预估成本约为其九分之一：
+综合起来，Context 加 Source Graph 的作答耗时不到 LLM-Wiki 的一半，预估成本约为其九分之一：
 
-| | LLM Wiki | Context | Context + Source Graph |
+| | LLM-Wiki | Context | Context + Source Graph |
 | --- | ---: | ---: | ---: |
 | 作答模型 | GPT 5.6 SOL | GPT 5.6 SOL | Claude Opus 5.5 |
 | 完全解决 | 19 / 24 | 21 / 24 | 23 / 24 |
@@ -35,7 +35,7 @@ translation:
 ```mermaid
 xychart-beta
   title "每题平均工具调用次数"
-  x-axis ["LLM Wiki", "Context", "Context + Source Graph"]
+  x-axis ["LLM-Wiki", "Context", "Context + Source Graph"]
   y-axis "工具调用次数" 0 --> 80
   bar [77.5, 24.5, 7.8]
 ```
@@ -59,7 +59,7 @@ xychart-beta
 
 每一轮运行都对每道题作答一次，每题使用新的会话，只发送原题。评审由模型（GPT-6 Astra Ultra）完成：它不知道答案来自哪种配置，按判据把每个回答评为完全解决、部分解决、实质错误或未作答，没有经过人工校准。耗时按端到端计算，即从提问到调用方看到完整回答，统计平均值、中位数（P50）和 P90。工具调用只统计 Agent 可见的调用。由于题目难度不同，每组对比还会单独看该组所有运行都完全解决的题目。
 
-没有一轮运行拿到了逐题的完整账单，所以费用都是估算。GPT 5.6 SOL、Grok 4.7 和本地读取的 Claude Opus 5.5 是逐个还原模型请求，再按厂商标准 API 单价计价，不计缓存折扣；LLM Wiki 和 Claude Opus 5.5 加 Source Graph 两轮，则按工具调用次数从前面几轮等比例推算。Muse Wonder 和 DeepSeek 按实际消耗的 Token 计价，前者用预算单价，后者用真实账单的平均单价。自部署的 Qwen 没有 API 支出。
+没有一轮运行拿到了逐题的完整账单，所以费用都是估算。GPT 5.6 SOL、Grok 4.7 和本地读取的 Claude Opus 5.5 是逐个还原模型请求，再按厂商标准 API 单价计价，不计缓存折扣；LLM-Wiki 和 Claude Opus 5.5 加 Source Graph 两轮，则按工具调用次数从前面几轮等比例推算。Muse Wonder 和 DeepSeek 按实际消耗的 Token 计价，前者用预算单价，后者用真实账单的平均单价。自部署的 Qwen 没有 API 支出。
 
 本测评衡量的是用已部署的知识**作答**，知识的生产和更新还没有测评过。想用自己的问题做类似的评测，请看[评测知识库效果](../../sop/practices/evaluating-your-knowledge-base.md)和[测评评分与计时标准](../../sop/practices/evaluation-standard.md)。
 <!-- /context:section -->
@@ -69,15 +69,15 @@ xychart-beta
 
 请从左往右读这张表：每一步主要只改变一件事，只有第三步换了模型。
 
-| | LLM Wiki | Context | Context，换模型 | Context + Source Graph |
+| | LLM-Wiki | Context | Context，换模型 | Context + Source Graph |
 | --- | ---: | ---: | ---: | ---: |
-| 改变了什么 | 起点 | LLM Wiki → Context | GPT 5.6 SOL → Claude Opus 5.5 | 本地读取 → Source Graph |
+| 改变了什么 | 起点 | LLM-Wiki → Context | GPT 5.6 SOL → Claude Opus 5.5 | 本地读取 → Source Graph |
 | 完全解决 | 19 | 21 | 23 | 23 |
 | 部分解决 / 实质错误 | 2 / 3 | 2 / 1 | 0 / 1 | 0 / 1 |
 | 平均 / P50 / P90 耗时 | 223.2 / 137.2 / 464.7 秒 | 157.1 / 136.8 / 256.2 秒 | 139.3 / 141.4 / 188.7 秒 | 93.2 / 89.0 / 123.0 秒 |
 | 平均工具调用 | 77.5 次 | 24.5 次 | 11.6 次 | 7.8 次 |
 
-**从 LLM Wiki 到 Context**。使用 LLM Wiki 时，Agent 在 24 道题里一共执行了约 1,800 次 Shell 命令、搜索和文件读取；换成 Context 后只需要约 590 次，因为知识已经告诉它该去哪里找。目标地址根本不在宿主仓库里时，知识直接给出了“页面 → 远程 SDK → 接口”这条链路；遇到新旧版本差异类的问题，知识也记录了对比的是哪两个提交。在 LLM Wiki、Context 和 Context 加 Source Graph 都完全解决的 17 道题上，平均耗时分别是 232.6 秒、160.7 秒和 93.5 秒，可见差距并不只是因为题目难易不同。
+**从 LLM-Wiki 到 Context**。使用 LLM-Wiki 时，Agent 在 24 道题里一共执行了约 1,800 次 Shell 命令、搜索和文件读取；换成 Context 后只需要约 590 次，因为知识已经告诉它该去哪里找。目标地址根本不在宿主仓库里时，知识直接给出了“页面 → 远程 SDK → 接口”这条链路；遇到新旧版本差异类的问题，知识也记录了对比的是哪两个提交。在 LLM-Wiki、Context 和 Context 加 Source Graph 都完全解决的 17 道题上，平均耗时分别是 232.6 秒、160.7 秒和 93.5 秒，可见差距并不只是因为题目难易不同。
 
 **从本地读取到 Source Graph**。两轮都使用 Claude Opus 5.5 时，接入 Source Graph 后仍完全解决 23 题，平均耗时缩短 33.1%。原来用于准备仓库、执行 Shell 命令、搜索和读文件的 256 次本地调用，被 164 次远程读取取代。其中有 8 次远程调用没有通过参数校验，Agent 都自行恢复了。
 
@@ -142,7 +142,7 @@ xychart-beta
 - **稳定性**。每轮运行中每道题只作答一次，而且后面几轮使用的是已经见过的题目。
 - **模型本身的影响**。每一轮都是一套完整的配置：除了模型，运行日期、Context 版本、Agent 环境、系统提示、并发和超时设置也不相同。本地命令行运行按每题选中的那次作答计时，不含失败的尝试；DeepSeek 有一题采用了指定的复测结果，Qwen 则混合使用了 64K 和 128K 两种上下文窗口。
 - **经过校准的评分**。所有回答都由同一个模型评审，没有经过人工校准。
-- **实际支出**。费用均为估算。按相同单价（输入 \$4、输出 \$20 / 百万 Token）计算，每题 Token 从 LLM Wiki 的约 56.7 万降到 Context 加 Source Graph 的约 6.3 万，降低 88.9%。
+- **实际支出**。费用均为估算。按相同单价（输入 \$4、输出 \$20 / 百万 Token）计算，每题 Token 从 LLM-Wiki 的约 56.7 万降到 Context 加 Source Graph 的约 6.3 万，降低 88.9%。
 
 知识体积是另一项指标：知识约为来源体积的 1/115，但这本身并不代表质量。详见[写给 Agent 的知识](../knowledge/knowledge-for-agents.md)。
 <!-- /context:section -->

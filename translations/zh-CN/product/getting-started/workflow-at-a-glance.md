@@ -4,8 +4,8 @@ description: Context 任务的五个步骤、需要你做出的两个决定，�
 translation:
   locale: zh-CN
   artifact_ref: db32d01a-0cfe-494c-bfc0-644be1583c78
-  source_digest: 0d44df68836251a3360de8d6a8e1e074a8221344a0ad1fb1affcea549df679b8
-  translated_at: 2026-10-20T06:16:49.422Z
+  source_digest: 187ed8839accd530f1b8385e9f428be7ae6ba61ddf33c3b7f6fa923f8ba10b8b
+  translated_at: 2026-12-01T16:21:55.074Z
 ---
 
 # 工作流概览
@@ -46,7 +46,7 @@ flowchart LR
 
 生产是耗时最长的一步：平均每个写作任务约一分钟。想在浏览器里查看页面时，随时可以要求预览。开工报告和审核报告是两个最需要你拍板的环节；指南中关于审核的章节说明了需要关注什么。
 
-Token 消耗的经验值：约 200 篇文档的知识库，输入约 600M tokens（缓存命中率约 97%），输出约 6M tokens。按 Opus 5.5 API 计费，平均每篇文档 1–2 美元。这是首次建立知识库的预估成本；如果使用订阅额度（例如 Claude 或 GPT 的 Max 20 档套餐），成本可降至约 20%。按实践经验，可以先在本地完成首次建立并推送知识仓库，后续的新增和迭代再在远程进行。知识库建立后，每次更新一个页面约 0.1–0.2 美元，回答一个问题平均约 0.2–0.3 美元；回答成本的对比见 [知识检索测评](../../architecture/benchmark/knowledge-retrieval.md)。
+Token 消耗的经验值：约 200 篇文档的知识库，输入约 600M tokens（缓存命中率约 97%），输出约 6M tokens。按 Opus 5.5 API 计费，平均每篇文档 1–2 美元。这是首次建立知识库的预估成本；如果使用订阅额度（例如 Claude 或 GPT 的 Max 20 档套餐），成本可降至约 20%。按实践经验，可以先在本地完成首次建立并推送知识仓库，后续的新增和迭代再在远程进行。知识库建立后，每次更新一个页面约 0.1–0.2 美元，回答一个问题平均约 0.2–0.3 美元；回答成本的对比见 [知识测评 vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)。
 <!-- /context:section -->
 
 <!-- context:section id="lanes" -->

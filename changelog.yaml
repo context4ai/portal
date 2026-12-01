@@ -1,4 +1,25 @@
 entries:
+  - version: 0.17.11
+    date: 2026-12-01T16:22:30.754Z
+    title: Evaluation page becomes Knowledge Evaluation vs LLM-Wiki
+    changes:
+      - "The evaluation page is retitled Knowledge Evaluation vs LLM-Wiki: the
+        opening defines an LLM-Wiki and states that the page compares an
+        existing LLM-Wiki knowledge base with a Context knowledge base; figures,
+        structure and links are unchanged, and the baseline is spelled LLM-Wiki
+        throughout."
+      - The navigation title and the eight pages that link to the evaluation use
+        the new title; the homepage results link reads Knowledge Evaluation vs
+        LLM-Wiki and the baseline label reads LLM-Wiki.
+      - Chinese translations are updated to match.
+    triggers:
+      - kind: repair
+        description: Reframe and retitle the evaluation page ahead of further comparisons
+      - kind: navigation
+        description: Navigation title updated
+    actor:
+      name: qiansc
+      kind: git
   - version: 0.17.10
     date: 2026-11-30T05:49:03.587Z
     title: Source Graph remote reads, tokens and the npm CLI

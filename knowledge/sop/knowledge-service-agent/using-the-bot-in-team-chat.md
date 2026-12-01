@@ -4,7 +4,7 @@ description: How a team works with a Context knowledge Bot in chat — what to
   ask, what you see in the thread, answers with sources, saving knowledge, speed
   and boundaries.
 type: Guide
-timestamp: 2026-10-19T18:48:05.928Z
+timestamp: 2026-12-01T16:20:23.935Z
 ---
 # Using the Bot in Team Chat
 
@@ -62,7 +62,7 @@ You can also ask for an update of the whole knowledge base or part of it. The Bo
 ## Speed
 
 - **Cold start** is the main reason a first answer is slow. Preinstall the CLI, the knowledge packages and the knowledge workspace in the runtime so that sessions do not install and clone each time.
-- **Read knowledge first**, and read originals remotely only when the evidence is not enough — fetch code by commit through Source Graph instead of cloning repositories in the sandbox. Measured effects are in [Knowledge Retrieval Benchmark](../../architecture/benchmark/knowledge-retrieval.md).
+- **Read knowledge first**, and read originals remotely only when the evidence is not enough — fetch code by commit through Source Graph instead of cloning repositories in the sandbox. Measured effects are in [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md).
 - The target for a simple question is an answer within a minute.
 <!-- /context:section -->
 
