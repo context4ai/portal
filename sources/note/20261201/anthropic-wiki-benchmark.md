@@ -51,3 +51,31 @@ Two ways of turning the same documents into a knowledge base that agents answer 
 - The Anthropic Wiki side runs on Claude Code sub-agents, not the Managed Agents runtime; absolute time and cost are not comparable with the official figures (23 min, $16.02 for the recorded build), but both sides ran in the same environment.
 - The official evaluation (21 questions, two judges) reports 91.9 ± 0.7 for Claude Haiku 5.5 from the wiki at $0.0056 an answer and 92.6 ± 0.6 for Claude Sonnet 5.5 from the wiki at $0.064; it uses different questions, criteria and judges, so it is not comparable with these results.
 - The benchmark uses only Context's text-processing capability, to match what the quickstart evaluates; code repositories, online documents, notes and session summaries are outside its scope.
+
+## Answering detail by model
+
+From the benchmark's tool-call analysis (`analysis/answer-toolcalls.json`, website answering page `#/toolcalls`), mean per answer:
+
+| Side · model | Tool calls | Knowledge read | Main reads |
+| --- | ---: | ---: | --- |
+| Anthropic Wiki · Haiku | 7.5 | 56 KB | index map 1.9 times (21.9 KB of the 40.7 KB `_index.md`), red-flag digest 1.0 (11.6 KB), search 1.6 (15.4 KB), wiki page 1.0 (7.3 KB) |
+| Context · Haiku | 6.3 | 31 KB | query procedure 1.0 (9.2 KB), search 1.8 (11.5 KB), knowledge page 1.0 (7.7 KB), workspace map 0.5 (2.7 KB) |
+| Anthropic Wiki · Sonnet | 5.3 | 25 KB | index map 1.1 (10.3 KB), search 1.2 (5.6 KB), red-flag digest 0.5 (3.2 KB), wiki page 0.5 (5.5 KB) |
+| Context · Sonnet | 5.5 | 26 KB | query procedure 1.0 (9.3 KB), search 1.6 (8.0 KB), knowledge page 0.9 (9.0 KB) |
+
+- The gap is largest with Haiku. Context's query procedure (`context-inspect-search`) tells the agent to search the approved knowledge with business terms and symbols and not to download the whole navigation as a prerequisite, so the model goes straight to a reviewed, organized page. The quickstart's analyst rules start from the wiki's `_index.md`; Haiku opens that 40 KB index about twice per answer and almost always reads the red-flag digest. Sonnet, a stronger model, reads selectively on both sides and costs about the same.
+- The advantage is in cost and speed (fewer calls, less reading), not accuracy. With Haiku alone, Context fully solved 22 of 30 with 4 substantive errors, the Anthropic Wiki 25 of 30 with 2; overall accuracy is comparable.
+
+## Knowledge size
+
+| | Anthropic Wiki | Context |
+| --- | ---: | ---: |
+| Files | 179 Markdown files | 14 knowledge pages (package of 26 files) |
+| Size | 1.07 MB | 450 KB package; pages 17–32 KB each |
+| Entry point an answer starts from | `_index.md`, 40.7 KB | search over the pages; 9 KB query procedure |
+
+Design consequence (reasoning from the two designs, not measured in this benchmark, whose corpus is only 10 documents): the wiki's index lists every node, so it grows with the knowledge base, and an index-first answerer reads more of it as the base grows, especially once code knowledge with many symbols and files is added. That raises query cost and time and makes the right node harder to find. Context does not require reading a whole index before answering; the agent searches the knowledge directly, which is meant to keep per-answer reading bounded as the knowledge base grows.
+
+## About time
+
+Times depend on network latency, API load and the test machine. Both sides ran at the same time on the same machine and network: the two builds started 11 s apart, and so did the two answer runs, so the comparison between the sides holds. Absolute times are not comparable with the official figures, which were recorded on Managed Agents, possibly in a faster environment.
