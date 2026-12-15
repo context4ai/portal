@@ -4,14 +4,14 @@ description: 如何在首次构建前接受或调整知识包模板（入口页�
 translation:
   locale: zh-CN
   artifact_ref: 145efe1c-4969-48ef-8514-1e016773a775
-  source_digest: 90c941138093519239060128bc32545aa4e409017956a9294e393dcd73f72113
-  translated_at: 2026-10-28T03:56:06.139Z
+  source_digest: e55968c94940225647330f0d0213ab84653a13ac24163cd00932f3dbacf9c224
+  translated_at: 2026-12-15T11:56:37.347Z
 ---
 
 # 定制输出模板
 
 <!-- context:section id="goal" -->
-每个知识包都由你的知识工作区中的一个**知识包模板**渲染而成，默认位于 `src/package-templates/kb/`。模板提供知识包的入口页、查询 Skill 以及给 Agent 的各种说明；构建会渲染模板并加入选中的已批准页面。生成的默认模板是一个可用的通用起点。当你的知识包需要项目术语、精选导航、路由规则或面向特定任务的 Skill 时，再对它进行定制，例如：
+每个知识包都由工作区中的**知识包模板**渲染生成（默认 `src/package-templates/kb/`），由模板提供入口页、查询 Skill 和 Agent 说明，再由构建注入选中的已批准页面。默认生成的模板开箱即用；只有需要注入业务术语、精选入口导航、路由提示或专用任务 Skill 时再定制：
 
 > 把查询 Skill 重命名为 `android-query`，并让入口页按模块分组。
 
@@ -26,13 +26,13 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="review" -->
-## 首次构建前接受或修改
+## 首次构建前先接受或定制
 
-新生成的模板必须先原样接受或进行修改，才能进行首次构建。Agent 会请你确认：接受通用默认模板，或修改 `src/package-templates/` 下的文件（你自己修改，或请 Agent 修改）。Context 会记录你接受了哪些模板文件；它不会评判模板的文字内容。
+第一次构建之前，Agent 会请你选择**原样接受默认模板**或**调整 `src/package-templates/` 下的文件**（自己改或让 Agent 改）。Context 会记录你确认过的模板文件，但不评判模板文案。
 <!-- /context:section -->
 
 <!-- context:section id="layout" -->
-## 模板包含什么
+## 模板结构与必选文件
 
 ```text
 src/package-templates/
@@ -52,15 +52,19 @@ src/package-templates/
     └── llms.txt
 ```
 
-知识包模板至少必须包含一个 `SKILL.md` 和 `wikis/index.md`；只有 `AGENTS.md` 的模板会被拒绝。每个渲染出的 Skill 都位于 `skills/<skill-name>/SKILL.md`，且 frontmatter 中的 `name` 与之匹配；Context 绝不会根据知识包名称推导 Skill 名称。只有当你需要知识查找之外的行为时，才添加其他 Skill。
+**硬性结构规则：**
+
+- 至少包含一个 `SKILL.md` 与 `wikis/index.md`（仅有 `AGENTS.md` 会被拒）。
+- 每个渲染后的 Skill 位于 `skills/<skill-name>/SKILL.md` 且 frontmatter 中的 `name` 与目录名一致（Context 绝不从包名自动推导 Skill 名）。
+- 仅在需要超出常规知识检索的能力时才新增额外 Skill。
 <!-- /context:section -->
 
 <!-- context:section id="entry" -->
-## 入口页与导航
+## 入口页与目录索引
 
-`wikis/index.md` 是知识包的入口页。请告诉读者这个知识包覆盖什么、面向谁，以及如何查询它。每个选中的根目录（`wikis/`、`guides/`、`rules/`、`feats/`）始终都会有一个索引。默认情况下，小目录会折叠到最近的已生成上级索引中，只有当某个目录会向其父级暴露超过 50 个条目时，才会获得自己的 `index.md`；你可以要求为每个目录生成一个索引，或使用不同的阈值。
+`wikis/index.md` 是知识包大门——写清覆盖范围、目标读者与查询方式。每个启用的根目录（`wikis/`、`guides/`、`rules/`、`feats/`）都会生成索引。默认情况下，小子目录折叠进最近的上级索引，只有当某目录会向父级暴露 **> 50 条目** 时才生成独立 `index.md`（阈值可配置）。
 
-如需精选导航，可在 `wikis/index.md` 中遍历内置变量：
+在 `wikis/index.md` 中借助 Handlebars 内置变量编排自定义导航：
 
 ```handlebars
 {{#each knowledgeGroups}}
@@ -71,35 +75,35 @@ src/package-templates/
 {{/each}}
 ```
 
-| 变量 | 提供的内容 |
+| 变量 | 提供内容 |
 | --- | --- |
-| `{{displayName}}`、`{{packageName}}` | 知识包显示名称和名称 |
-| `{{knowledgeCount}}`、`{{knowledgeTimestamp}}` | 选中页面的数量和最新时间戳 |
-| `{{knowledgeItems}}` | 供循环使用的选中页面元数据 |
-| `{{knowledgeGroups}}` | 按根目录和一级目录分组的页面 |
-| `{{knowledgeTreeNodes}}`、`{{knowledgeTree}}` | 嵌套树，或其 Markdown 预览 |
-| `{{wikisRoot}}` … `{{featsRoot}}` | 相对于知识包的根路径，用于 Skill 内的链接 |
+| `{{displayName}}`、`{{packageName}}` | 知识包显示名与包名 |
+| `{{knowledgeCount}}`、`{{knowledgeTimestamp}}` | 选中页面总数与最新时间戳 |
+| `{{knowledgeItems}}` | 选中页面扁平元数据列表 |
+| `{{knowledgeGroups}}` | 按根目录与一级子目录分组的页面 |
+| `{{knowledgeTreeNodes}}`、`{{knowledgeTree}}` | 嵌套目录树或 Markdown 树预览 |
+| `{{wikisRoot}}` … `{{featsRoot}}` | 相对包根路径，便于 Skill 内链接 |
 
-包括循环、条件和辅助函数在内的完整列表见 [模板变量](../../product/reference/context/template-variables.md)。你自己的值可以作为自定义变量传给模板。
+完整辅助函数、条件判断与自定义传参见[模板变量](../../product/reference/context/template-variables.md)。
 <!-- /context:section -->
 
 <!-- context:section id="skill" -->
-## 查询 Skill
+## 不破坏共享查询 Skill 的前提下调优检索
 
-默认的 `context-knowledge-query` Skill 内置了结构优先的查询规范和搜索兜底，并且在每个 Context 知识包中都相同，因此安装一份即可服务所有知识包。它由 Context 管理：如果模板中的副本较旧或被修改过，`context build` 会替换它，所以在其中做的修改不会保留。
+默认的 `context-knowledge-query` Skill 由 **Context 统一托管**且跨所有知识包一致（装一份即可服务全部知识包），因此 `context build` 会自动覆盖旧版或手改过的副本，直接改它不会保留。
 
-请改为在 `others/context/search-guide.md` 中为你的知识包调整检索：项目术语和同义词、常见问题，以及每类任务的首选入口页面。Skill 在检索前会先读取这份指南。如果某个知识包需要自己的查询 Skill，请把它放在不同的目录下并使用不同的 `name`，这样它会与共享 Skill 并列安装。
+正确做法是把全部包专属调优写进 **`others/context/search-guide.md`**（业务术语表、同义词、高频问题、每类任务的首选入口页），Skill 在检索前会优先阅读它。若确需独立查询逻辑，请在另一目录以不同 `name` 并列添加新 Skill。
 
-使用早期 `skills/knowledge-query/` 模板创建的工作区会在下一次构建时迁移：Context 会用同一语言的 `context-knowledge-query` 替换它，在缺少检索指南时添加一份，并报告这次替换。请把旧 Skill 中针对该知识包的措辞移到检索指南中。
+> **从旧版 `skills/knowledge-query/` 升级：** 下次构建时 Context 会自动将其替换为同语言的 `context-knowledge-query`、补齐缺失的 `search-guide.md` 并报告替换结果，方便你把旧 Skill 的定制提示迁入 `search-guide.md`。
 <!-- /context:section -->
 
 <!-- context:section id="rules" -->
-## 构建强制执行的规则
+## 每次构建强制校验的四条规则
 
-- **不能有第二个知识来源。** 描述覆盖范围、范围边界、已知缺口或限制的模板文字，必须有已批准的知识、知识包清单或渲染后的结构数据作为依据；否则构建会报告。事实应放在已批准的页面中。
-- **不能冲突。** 模板文件会先渲染；渲染后的路径不能落在选中的页面或生成的索引上。请重命名模板文件，或把该页面排除出知识包。
-- **链接必须有效。** 每个根索引和生成的子索引中的链接都必须能在知识包内解析；失效的链接会被报告。
-- **在源头修复。** 修复模板、已批准的页面或知识包声明，然后重新构建；永远不要修补 `dist/`。
+1. **禁止第二套知识真源：** 模板中描述覆盖范围、边界、缺口或限制的文字必须有已批准知识、包清单或结构数据支撑——事实请写入已批准页面。
+2. **禁止路径冲突：** 模板先于页面渲染，不得与任何选中页面或自动生成的索引撞路径（请重命名模板文件或排除对应页面）。
+3. **链接必须有效：** 根索引和子索引中的每条相对链接都必须能在包内解析。
+4. **永远在源头修复：** 修改模板、已批准页面或 `src/index.ts` 后重建，绝不手补 `dist/`。
 
-这些检查覆盖的是结构，而不是选中的知识对你的读者是否有意义，请自己检查产出。模板 API 见 [包模板](../../product/reference/context/package-templates.md)。
+自动检查只保结构正确，不替代人工判断内容对读者是否真有用——务必抽查构建产物。完整 API 见[包模板](../../product/reference/context/package-templates.md)。
 <!-- /context:section -->

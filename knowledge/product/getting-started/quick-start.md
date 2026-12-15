@@ -9,30 +9,30 @@ timestamp: 2026-10-19T18:55:52.431Z
 # Quick Start
 
 <!-- context:section id="goal" -->
-This walkthrough turns one code module and one local documentation folder into a reviewed knowledge package with a browsable site. You give instructions in plain language and the Agent runs the commands the workflow returns, so the examples below show only what you say.
+In six short steps, you will turn one code repository and one local document folder into a reviewed Agent knowledge package plus a browsable documentation site — using plain language while the Agent runs the workflow commands behind the scenes.
 
-Make sure [Installation](installation.md) is done, including Node.js 20 and Bun, which installs the new knowledge workspace's dependencies, and that you have restarted the Agent session so the plugin is loaded.
+**Before starting:** complete [Installation](installation.md) (Node.js 20+, Bun for workspace dependencies, and the Context CLI + plugin) and restart your Agent host so the entries load.
 <!-- /context:section -->
 
 <!-- context:section id="init" -->
 ## 1. Create the knowledge workspace
 
-Tell the Agent where the Context knowledge workspace should live and what it is for:
+Tell your Agent where the workspace should live, what it covers, and who will read it:
 
 ```text
 /c4a:context Create a Context knowledge workspace in ./context for our component library
 and its product docs. Readers are frontend developers new to the library.
 ```
 
-The Agent creates the directory and installs its dependencies. You get this layout:
+The Agent creates the workspace directory and runs `bun install`, producing:
 
 ```text
 context/
 ├── AGENTS.md       # guidance for the Agent
-├── src/            # source, phase and package declarations
+├── src/            # source, phase, and package declarations
 ├── sources/        # registered sources and captured evidence
 ├── knowledge/      # approved knowledge (empty for now)
-├── dist/           # built packages (ignored by Git)
+├── dist/           # built outputs (ignored by Git)
 └── .tmp/           # runtime state and reports (ignored by Git)
 ```
 <!-- /context:section -->
@@ -40,38 +40,38 @@ context/
 <!-- context:section id="register" -->
 ## 2. Point it at your sources
 
-Name the material and anything the Agent should skip:
+Name the repositories or folders to include, plus anything to skip:
 
 ```text
 Use ../component-lib for code and ../docs for product documents.
 Skip the deprecated v1 folder.
 ```
 
-The Agent registers each boundary. Registration records what is in scope; it does not decide what to write.
+The Agent registers each source boundary. Registration only defines what is in scope — nothing is written yet.
 
-For a monorepo, pick the package or service your readers need. Unneeded material costs reading time and tokens, but do not exclude something just because its filename looks old.
-
-> To start building a complex knowledge base for a whole domain or business, see [Planning Large Projects in Stages](../../sop/planning-and-production/planning-large-projects.md).
+> **Tip for monorepos:** Narrow scope to the specific package or service your readers care about to save reading time and tokens, but don't exclude a file solely because its name looks old.
+>
+> Building a large multi-repo or domain-wide knowledge base? Start with [Planning Large Projects in Stages](../../sop/planning-and-production/planning-large-projects.md).
 <!-- /context:section -->
 
 <!-- context:section id="plan" -->
 ## 3. Confirm the work-start report
 
-The Agent reads representative material, asks about anything that would change the scope, records the reader purpose, and presents a **work-start report** with:
+The Agent samples representative material, asks clarifying questions if anything affects scope, records reader goals, and presents a **work-start report** covering:
 
-- the confirmed sources and scope;
-- the Indexer skills it will use;
-- the first pages you should expect and where they will sit in the site.
+- Confirmed sources and exclusions
+- Which Indexer skills it will run
+- The first planned pages and where they sit in the documentation map
 
-Nothing is written until you approve the report. If the plan is off, say what to change, for example "merge the two API pages" or "add a troubleshooting page", and the Agent revises it. See [Confirming the Work-Start Report](../../sop/planning-and-production/start-reports.md).
+Nothing is written until you approve. Ask for changes directly in chat — e.g., *"merge the two API pages"* or *"add a troubleshooting page"* — and the Agent updates the plan. See [Confirming the Work-Start Report](../../sop/planning-and-production/start-reports.md).
 <!-- /context:section -->
 
 <!-- context:section id="produce" -->
 ## 4. Let it write, then review
 
-After approval, the Agent writes each page with references to exact source lines and submits them for checks on coverage and stale inputs. Expect roughly a minute per writing task; the Agent reports progress and the total number of tasks, and you can ask for a local preview at any time.
+Once confirmed, the Agent drafts each page with exact file-and-line citations and submits them for coverage and staleness checks. Expect roughly **one minute per writing task**; progress is reported against the total task count, and you can request a local browser preview at any time.
 
-When writing finishes, you receive a review report showing each page's title, path, summary and content. Approve it, reject pages, or ask for revisions. Approved pages land in `knowledge/` as Markdown; rejected or revised pages go back to writing. See [Reading Review Reports](../../sop/review-and-revision/reading-review-reports.md).
+When drafting finishes, Context generates a **review report** showing each page's title, path, summary, and full content. Approve pages, reject them, or leave revision notes:
 
 ```mermaid
 flowchart LR
@@ -83,37 +83,39 @@ flowchart LR
   build --> site["dist/component-site/"]
 ```
 
-**If you are interrupted**, close the conversation and come back later: invoke `/c4a:context` in the knowledge workspace again. It resumes from the workspace's recorded state, not from the conversation, so nothing is redone.
+Approved pages become durable Markdown under `knowledge/`; rejected or annotated pages return to writing. See [Reading Review Reports](../../sop/review-and-revision/reading-review-reports.md).
+
+> **Interrupted mid-run?** Close the chat and come back later. Run `/c4a:context` inside the workspace and it resumes directly from workspace state — nothing already completed is redone.
 <!-- /context:section -->
 
 <!-- context:section id="build" -->
 ## 5. Build the package and site
 
-For a new knowledge workspace, the Agent proposes two outputs by default and the build produces both:
+For a new workspace, the Agent proposes two outputs by default:
 
-- `dist/component-kb/`: the knowledge package that Agents install and query;
-- `dist/component-site/`: a static documentation site with article pages and local search, for people.
+- **`dist/component-kb/`** — the Agent knowledge package ready to install and query
+- **`dist/component-site/`** — a static documentation site with full pages and local search for human readers
 
-To look at the site, ask *"Preview the site locally."* The output declarations live in `src/index.ts`; see [Knowledge Packages](../../sop/outputs-and-sites/knowledge-packages.md) if you need a different output. When the round ends, the Agent commits the knowledge workspace to Git, so the result can be inspected, versioned and refreshed later.
+To inspect the site, simply say *"Preview the site locally."* Output settings live in `src/index.ts` (see [Knowledge Packages](../../sop/outputs-and-sites/knowledge-packages.md) to customize them). When the round finishes, the Agent commits the knowledge workspace to Git so it can be inspected, versioned, and refreshed later.
 <!-- /context:section -->
 
 <!-- context:section id="ask" -->
 ## 6. Ask your first question
 
-Try the new knowledge right away:
+Test your new knowledge immediately:
 
 ```text
 /c4a:context-inspect-search How does the Button component handle loading state? Cite the code.
 ```
 
-The answer cites approved pages and the source lines behind them. A gap in the answer is a good candidate for the next round: tell `/c4a:context` what is missing.
+The answer cites approved pages along with the underlying source lines. Spot a gap? Feed it right back into `/c4a:context` as the goal for your next round.
 <!-- /context:section -->
 
 <!-- context:section id="next" -->
 ## Next steps
 
-- To go further, start the Guides with [Working with Agents](../../sop/planning-and-production/working-with-agents.md): it explains who does what and how the Guides are organized.
-- When the code or docs change, tell `/c4a:context` what changed; it reopens only the affected pages. See [Updating Knowledge](../../sop/updates-and-versions/updating-knowledge.md).
-- Once the knowledge base has some size, ask the Agent to propose a clearer structure; see [Reorganizing at Scale](../../sop/review-and-revision/reorganizing-at-scale.md).
-- For larger scopes, read [Planning Large Projects in Stages](../../sop/planning-and-production/planning-large-projects.md); for every entry and Skill, see [Commands and Skills](commands-and-skills.md).
+- **Understand the division of labor:** read [Working with Agents](../../sop/planning-and-production/working-with-agents.md).
+- **Keep knowledge fresh:** when code or docs change, tell `/c4a:context` what moved — only affected pages reopen ([Updating Knowledge](../../sop/updates-and-versions/updating-knowledge.md)).
+- **Clean up as it grows:** ask the Agent to propose a clearer directory and title hierarchy ([Reorganizing at Scale](../../sop/review-and-revision/reorganizing-at-scale.md)).
+- **Explore all entries and prompts:** see [Commands and Skills](commands-and-skills.md) or [Planning Large Projects in Stages](../../sop/planning-and-production/planning-large-projects.md).
 <!-- /context:section -->

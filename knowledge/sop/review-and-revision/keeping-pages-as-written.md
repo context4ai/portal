@@ -9,7 +9,7 @@ timestamp: 2026-11-25T02:35:51.926Z
 # Keeping Pages as Written
 
 <!-- context:section id="goal" -->
-Sometimes pages must keep their wording: an on-call procedure a team relies on, a policy, a runbook whose authors stay responsible for it. You still want them in your knowledge base — placed in your sections, in your packages, and checked against the code they describe. A requirement marked **keep as written** does exactly that: each page comes in with its title, sections, order and wording, and only passages that contradict the code are proposed for correction, for you to decide.
+Some documents must keep their exact wording — on-call procedures, policies, or runbooks whose owners remain accountable for every sentence — yet still need to live in your knowledge base, ship in packages, and stay verified against code. Marking a requirement **keep as written** imports each page with its original title, headings, order, and wording, proposing edits **only** where a passage contradicts the code.
 
 ```mermaid
 flowchart LR
@@ -22,44 +22,44 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="ask" -->
-## Ask for it
+## How to request it
 
-Register the collection as a [document source](../registering-sources/document-directories.md) — keeping its folders, and with its repository and version as origin when it keeps changing; see [Published and Archived Collections](../registering-sources/versioned-external-content.md). Then ask:
+First register the collection as a [document source](../registering-sources/document-directories.md) with `--layout tree` (and origin metadata if it releases versions — see [Published and Archived Collections](../registering-sources/versioned-external-content.md)). Then tell the Agent:
 
 ```text
 Bring the on-call pages from the ops wiki in as written. Keep titles, sections
 and wording; check them against the order and billing services.
 ```
 
-The Agent records this on the requirement (`preserve_original: true`) and lists the repositories the pages describe as its supporting sources, so the writer can cite and check that code. Without them, the article can cite only the original page and contradictions cannot be found.
+The Agent sets `preserve_original: true` on the requirement and attaches the relevant code repositories as supporting sources. Without those supporting repositories, pages can cite only the original document and code contradictions cannot be detected.
 <!-- /context:section -->
 
 <!-- context:section id="writing" -->
 ## What the writer does
 
-Each original page becomes one article with the same title, section headings and order of content, and the same wording. Every section cites the lines of the original it reproduces, and the code a passage describes. Wording, style or structure the code does not contradict is left alone.
-
-Where a passage contradicts the code, or describes behavior the code no longer has, the writer puts the corrected text in the article and proposes the revision. Context reads the original passage itself, so the proposal shows exactly what was there. Each proposal says whether the original was **wrong** from the start or **went stale** because the code changed since, and names the code it rests on.
+- **1:1 preservation:** Every original page becomes one article with identical title, section headings, ordering, and prose — style and phrasing that do not contradict code stay untouched.
+- **Dual citations:** Each section cites both the exact lines of the original document and the code passages it describes.
+- **Evidence-backed proposals:** Wherever a passage contradicts code or describes removed behavior, the writer places the corrected text in the draft and attaches a proposal showing the exact original passage, whether it was **wrong** from the start or **went stale** as code evolved, and the code lines proving it.
 <!-- /context:section -->
 
 <!-- context:section id="decide" -->
-## Deciding in the review report
+## Deciding on proposals in the review report
 
-The [review report](reading-review-reports.md) shows the proposals above the article: the original passage, the revised text, the reason and the evidence. For each one you choose:
+The [review report](reading-review-reports.md) displays each proposal directly above its article. Pick one of three outcomes per proposal:
 
-| Choice | The article | The original |
+| Choice | Effect on knowledge article | Effect on upstream original |
 | --- | --- | --- |
-| Accept and fix the original too | Keeps the revision | The correction is proposed to the page's owners; see [Writing Back Upstream](../updates-and-versions/writing-back-upstream.md) |
-| Revise here only | Keeps the revision | Unchanged |
-| Keep the original | Gets the original passage back, still citing the code | Unchanged |
+| **Accept and fix the original too** | Keeps the corrected text | Proposes the fix back to the page's owners ([Writing Back Upstream](../updates-and-versions/writing-back-upstream.md)) |
+| **Revise here only** | Keeps the corrected text | Left unchanged |
+| **Keep the original** | Restores the original passage (keeping code citations) | Left unchanged |
 
-The Agent applies your choice to the article, records it in the batch's changelog entry, and removes the proposal. Proposals exist only while the batch is under review; afterwards the article, its changelog and its Git history carry the decision.
+The Agent applies your decision, logs it in the batch changelog, and clears the proposal (proposals exist only during review; afterwards the article, changelog, and Git history carry the record).
 
-In a [fully managed](../planning-and-production/managed-mode-and-review-policy.md) run or a [routine update](../updates-and-versions/scheduled-updates.md), the Agent revises the knowledge base only and lists each revision in its report, so you can change any of them later.
+> **In fully managed / routine runs:** In [fully managed mode](../planning-and-production/managed-mode-and-review-policy.md) or [routine updates](../updates-and-versions/scheduled-updates.md), the Agent applies revisions locally to the knowledge base and lists every change in its summary so you can adjust any decision later.
 <!-- /context:section -->
 
 <!-- context:section id="later" -->
 ## When the code changes later
 
-Because each kept passage still cites its code, a later code change reaches the article through the ordinary [update flow](../updates-and-versions/updating-knowledge.md). A contradiction you chose to keep is not raised again unless the code it cites has changed since your decision.
+Because every kept passage remains linked to its cited code lines, later code commits flow into these articles through the normal [update workflow](../updates-and-versions/updating-knowledge.md). A contradiction you explicitly chose to keep is never flagged again unless the cited code changes afterwards.
 <!-- /context:section -->

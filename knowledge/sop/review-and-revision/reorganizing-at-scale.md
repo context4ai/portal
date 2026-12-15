@@ -9,7 +9,7 @@ timestamp: 2026-11-24T21:42:41.958Z
 # Reorganizing at Scale
 
 <!-- context:section id="goal" -->
-First-round titles tend to be abstract, and the first directory structure is rarely ideal. Plan to restructure once the first round is approved: the Agent can then survey what already exists and propose a more readable, direct structure. That proposal is better than anything possible during planning, because the content is there to look at. Apply it, then observe for another round. Reorganizing is a series of revisions, far cheaper than producing again.
+First-round page titles are often abstract and initial directory trees rarely feel ideal. Once your first round is approved, plan a quick restructuring pass: with real pages in front of it, the Agent can propose a much cleaner, reader-first hierarchy than was possible during upfront planning. Reorganizing runs as lightweight revisions — far cheaper than producing from scratch.
 
 ```text
 Survey the approved knowledge and propose a more direct directory and title
@@ -18,7 +18,7 @@ structure. Show me the before/after, then revise once I confirm.
 <!-- /context:section -->
 
 <!-- context:section id="tools" -->
-## Pick the lightest change
+## Pick the lightest tool for the job
 
 ```mermaid
 flowchart TB
@@ -28,52 +28,48 @@ flowchart TB
   split --> retire["Retire obsolete pages<br/>after destinations are approved"]
 ```
 
-| Change | What to ask the Agent | What stays |
+| What you want to change | Example prompt | What stays untouched |
 | --- | --- | --- |
-| Rename a directory, reorder, regroup, place a page in a second location | *"Rename the Operations menu to Runbooks and put Alerts first."* | Article identity, URL and prose |
-| Move a page to another path | *"Move the deployment page under Source Graph."* | Identity and section IDs; links from other pages are updated on approval |
-| Split one page, or merge several | *"Split the setup page into install and configure; merge the two FAQ pages."* | Useful detail, until its destination is approved |
-| Keep a group in packages but out of the site menus | *"Hide the Internal Notes directory from the website; keep it in the package."* | Article identity, URL and package placement |
-| Remove pages now covered elsewhere | *"Retire the old guide; point readers to the current guide."* | Sources and shared assets |
+| **Rename, reorder, regroup, or cross-list in menus** | *"Rename the Operations menu to Runbooks and put Alerts first."* | Article identity, URL, and prose |
+| **Move a page to a new path** | *"Move the deployment page under Source Graph."* | Identity and section IDs; inbound links auto-update on approval |
+| **Split or merge pages** | *"Split the setup page into install and configure; merge the two FAQ pages."* | Useful detail stays until destinations are approved |
+| **Keep in packages but hide from site menus** | *"Hide the Internal Notes directory from the website; keep it in the package."* | Identity, URL, and package/LLM Docs inclusion |
+| **Retire obsolete pages** | *"Retire the old guide; point readers to the current guide."* | Sources and shared assets |
 <!-- /context:section -->
 
 <!-- context:section id="map" -->
+## Knowledge-map adjustments (zero prose rewrite)
 
-## Knowledge-map adjustments
+`src/knowledge-map.yaml` governs both website navigation and LLM Docs grouping. You can rename menus, reorder pages, or regroup topics during or after production without re-capturing sources. Post-delivery map-only updates record straight as a patch version and rebuild immediately without reopening production. Because every entry keeps a stable key, renaming or moving a menu item **never changes the page URL**.
 
-The knowledge map controls the website navigation and the LLM Docs organization together. Ask in conversation to move a topic, rename a directory, change the order or organize the same articles for another reader task. This works during production or after it, without capturing sources again. After delivery, a change that only touches the map is recorded as a patch version and built straight away; production is not resumed. Each entry keeps a stable key, so a renamed menu needs no new article and moving a menu entry does not change the article URL.
+**Hidden directories:** Mark a group **hidden** to omit it and all descendants from website menus and the *"All articles"* list while keeping pages placed in knowledge packages and LLM Docs — ideal for Agent-only context linked from an entry page ([Documentation Sites](../outputs-and-sites/documentation-sites.md)).
 
-A directory can also be **hidden**: it and everything under it stay out of the website menus and the "All articles" list, while its pages still count as placed and remain in knowledge packages and LLM Docs. Use it for material that Agents need but site readers do not browse, and link to it from an entry article; see [Documentation Sites](../outputs-and-sites/documentation-sites.md).
-
-Prefer, in this order: revise an existing article, add a page to a matching category, add a coherent child category. A **top-level** addition, rename or removal is shown to you as a before/after tree and needs your explicit approval.
-
+> **Preferred order of change:** revise an existing page → add a page to an existing group → add a focused child group. Any **top-level** addition, rename, or removal is shown as a before/after tree and requires explicit approval.
 <!-- /context:section -->
 
 <!-- context:section id="split" -->
-## Splits and merges
+## Splitting and merging pages
 
-The Agent reads the affected pages and current sources before deciding what to keep, deepen, split, merge or retire. Destination content is approved first; only then are the original page and the links pointing to it revised. Useful conditions, steps and explanations must have a destination before anything is removed. Leaving a page out in review only rejects that draft; it does not retire the approved article.
+Before splitting, merging, or retiring, the Agent reads the affected pages and current sources. **Destinations are always approved first** — only after replacement content is approved are old pages and inbound links updated, ensuring no useful conditions, steps, or explanations are lost. Remember: rejecting a draft in review only drops that draft; it never retires an already approved article.
 <!-- /context:section -->
 
 <!-- context:section id="retire" -->
+## Retiring pages safely
 
-## Retiring pages
+Tell the Agent which pages to retire, what replaces each one, and why. Before deleting anything, the Agent previews the full blast radius — removed pages, redirected or removed menu entries, inbound links to repair, and translations to remove — and applies cleanly after you confirm:
 
-Ask the Agent to retire the pages, and say which page replaces each one and why. The Agent first shows you what the retirement will do: which pages go, which menu entries will point to the replacement or disappear, which other pages need their links changed and which translations will be removed. Once you have approved it, the Agent applies it without asking again.
+| Workspace state | How retirement executes |
+| --- | --- |
+| **No review open** | Standalone step confirmed in chat: removes pages and nav entries together, redirects inbound links to replacements, and stays reversible if you change your mind |
+| **Review currently open** | Joins the open batch: pages needing link updates join the batch, the review report previews the full outcome, and nothing deletes until you approve the batch (replacements may be drafted in the same batch) |
 
-How it is applied depends on whether a review is still open:
+Links targeting a specific anchor on a split page are repaired first because Context cannot guess where a paragraph moved. Sources and shared assets are **never** deleted.
 
-- **No review open.** The retirement is a step of its own, confirmed in the conversation rather than in a review report. The pages and their navigation entries are removed together, links from other pages point at the replacement, and the Agent can roll the retirement back if you change your mind.
-- **A review is still open.** The retirement joins that batch. Pages whose links must change are added to the batch, the review report shows the planned result, and nothing is deleted until you approve the batch; the retirement is then applied together with the revised pages. The replacement can be a page written in the same batch.
-
-Links into a specific paragraph of a split page are repaired first, because Context cannot infer where a paragraph went. Sources and shared assets are never deleted.
-
-Pages with continuing value, such as documentation for an older version, normally stay. A shorter new text or a changed menu is not a reason to retire.
-
+> Keep pages with lasting value (such as older version docs). A shorter rewrite or renamed menu is not a reason to retire a page.
 <!-- /context:section -->
 
 <!-- context:section id="record" -->
-## Make the new structure stick
+## Lock in the new structure for future updates
 
-Before you publish, check that each page sits under its main reader task, titles match bodies, siblings are ordered deliberately and no directory is empty or an accidental duplicate. Ask the Agent to record the lasting intent of each category briefly in the `AGENTS.md` of the knowledge workspace, so later updates place new pages the same way.
+Before publishing, verify every page sits under its primary reader task, titles match content, siblings follow a deliberate order, and no group is empty or duplicated. Ask the Agent to document each category's lasting purpose briefly in the workspace's `AGENTS.md` so future rounds place new pages consistently.
 <!-- /context:section -->

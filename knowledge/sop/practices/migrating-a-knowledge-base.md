@@ -9,15 +9,15 @@ timestamp: 2026-11-30T05:12:17.324Z
 # Migrating an Existing Knowledge Base
 
 <!-- context:section id="goal" -->
-If you already have knowledge — an LLM-maintained wiki, a documentation folder, another knowledge workspace or a published knowledge package — you do not have to start from nothing. Create a knowledge workspace, describe what exists, and let the Agent research it and plan the move. You review a research report and the PLAN before anything is written.
+Already have an LLM-maintained wiki, a documentation folder, another knowledge workspace, or a published package? You don't need to start from scratch. Create a workspace, describe what exists, and let the Agent audit it and produce a **research report + PLAN** before writing a single page.
 
-An existing base usually crosses the threshold for a staged plan, so the Agent works through `context-plan`: it settles your purpose and constraints, studies each collection, proposes how to bring each one in, and then runs the stages one at a time, each with its own [work-start report](../planning-and-production/start-reports.md). See [Planning Large Projects in Stages](../planning-and-production/planning-large-projects.md) for how stages are sized and reviewed, and [Cold-Starting a Knowledge Base](cold-start.md) for getting the first sources in.
+Because migrations almost always exceed single-batch thresholds, the Agent runs through `context-plan`: clarifying constraints, auditing each existing collection against code, proposing a tailored onboarding strategy per collection, and executing stage by stage (each with its own [work-start report](../planning-and-production/start-reports.md)). See [Planning Large Projects in Stages](../planning-and-production/planning-large-projects.md) and [Cold-Starting a Knowledge Base](cold-start.md).
 <!-- /context:section -->
 
 <!-- context:section id="prompt" -->
-## The migration prompt
+## Start with the migration prompt
 
-Once the workspace exists, start with:
+Once your workspace exists, send:
 
 ```text
 Research what Context can do, then plan bringing in our existing knowledge:
@@ -32,50 +32,48 @@ Write a research report, continue up to the PLAN and pause. I will review the
 approach and the stages.
 ```
 
-Answer what you know; "not decided yet" is fine and is recorded as an open decision. The last item matters most: real questions tell the Agent what the knowledge is *for*, and they become your evaluation set later.
+Fill in what you know (*"not decided yet"* is fine and tracked as an open decision). **The last bullet is the most valuable:** real historical questions reveal what the knowledge is truly used for and later double as your evaluation benchmark.
 
-## What the research tells you
+## What the research audit surfaces
 
-For each collection the Agent works out:
+For every existing collection, the Agent determines:
 
-- **What kind it is** — a mirror of other documents with a summary layer, a raw archive, a wiki written from code, a team's maintained first-hand pages, or a published package — and who maintains it.
-- **Where it really comes from** — the documents and repositories its pages were built from, which of them the workspace already has, and what is unique to the collection.
-- **How accurate it is** — about ten concrete claims checked against code at a fixed revision, each consistent, partly consistent, inconsistent or unverifiable, with problems grouped into *written wrong* and *went stale*.
-- **What it changes** — where its topics would sit in your navigation, conflicts with existing articles, and which articles each package would hold.
+- **Collection kind & ownership:** mirrored summary layer, raw archive, code-derived wiki, team-maintained first-hand docs, or published package — plus who maintains it.
+- **True upstreams:** which original docs and repos built its pages, which are already in your workspace, and what content is genuinely unique.
+- **Accuracy audit:** ~10 concrete claims checked against code at a fixed commit (rated *consistent*, *partly consistent*, *inconsistent*, or *unverifiable*, distinguishing *written wrong* from *went stale*).
+- **Impact:** proposed navigation placement, conflicts with existing pages, and package membership.
 
-The research report opens with the conclusions: the recommendation per collection with its benefit next to its cost. The analysis, scores and evidence follow.
+The research report opens with conclusions first — recommended approach per collection with benefit next to cost — followed by scores and evidence.
 <!-- /context:section -->
 
 <!-- context:section id="sources" -->
+## Five ways to bring each collection in
 
-## Choosing how each collection comes in
+Different collections (or parts of one) can use different strategies, each scored for feasibility, effort, and risk:
 
-Each collection, or each part of one, gets its own approach, scored against your answers with feasibility, effort and risk shown next to the score:
-
-| Approach | When it fits | What happens to the original |
+| Strategy | Best fit when | What happens to the original |
 | --- | --- | --- |
-| Produce articles from it | The knowledge should be rewritten for your readers and checked against code; a wiki written from code points to the questions that matter | Can be archived once the workspace maintains the topic |
-| Register the original upstream | The collection mirrors or summarizes documents you can register directly; the author's own judgments become notes | The summary layer can stop being maintained |
-| Keep pages as written | A team's pages must keep their wording, but should be placed in your sections and checked against code. See [Keeping Pages as Written](../review-and-revision/keeping-pages-as-written.md) | Maintained where it is |
-| Follow a published version | Another team publishes the content as versions (a documentation repository or a knowledge package). See [Published and Archived Collections](../registering-sources/versioned-external-content.md) | Follows the publisher |
-| Leave it where it is | It serves Agents working in its own repository, or only needs a link | Maintained where it is |
+| **Produce articles from it** | Knowledge should be rewritten for your readers and verified against code (a code-derived wiki still tells you which questions matter) | Can be archived once the workspace owns the topic |
+| **Register the original upstream** | The collection mirrors or summarizes docs you can register directly; author insights become notes | Summary layer can be retired |
+| **Keep pages as written** | A team's pages must retain exact wording while sitting in your navigation and being checked against code ([Keeping Pages as Written](../review-and-revision/keeping-pages-as-written.md)) | Maintained in place |
+| **Follow a published version** | Another team publishes versioned releases as a doc repo or knowledge package ([Published and Archived Collections](../registering-sources/versioned-external-content.md)) | Follows upstream publisher |
+| **Leave it where it is** | Serves Agents working inside its own repo, or only needs an outbound link | Maintained in place |
 
-For each collection you also choose between **following** the upstream — registered with fixed versions, so routine updates track it — and **absorbing it once**: the files come in as a document source that keeps its folders, the author's judgments become notes, and the source is frozen when the original is archived.
+**Follow vs. absorb once:** Decide whether each collection stays **followed** (pinned versions tracked on routine updates) or is **absorbed once** (files imported as a folder-preserving document source, author judgments saved as notes, source frozen when the original is archived).
 
-Packages and navigation are independent. A package selects its articles by path or by explicit list, so it needs no top-level section of its own. Content that belongs only in a package goes under a hidden group in the knowledge map, which the Agent sets with `context task adjust`: it stays out of the website menus but remains in the package and LLM Docs. See [Knowledge Packages](../outputs-and-sites/knowledge-packages.md).
+> **Packages and site navigation are independent:** A package selects articles by path or explicit list and needs no dedicated top-level menu. Package-only content can sit under a **hidden group** in `src/knowledge-map.yaml` (set by the Agent via `context task adjust`), staying out of website menus while remaining inside the package and LLM Docs. See [Knowledge Packages](../outputs-and-sites/knowledge-packages.md).
 
-Material that stays where it is can still be connected:
+**Connecting material that stays put:**
 
-- **Document directories** — register a folder of existing documents as a source so its contents are captured and cited. See [Document Directories](../registering-sources/document-directories.md).
-- **Same-repository docs and Skills** — documents and authored Skills already kept in the same repository are registered as repository content; the originals stay where they are and Context references them instead of migrating them. See [Linking Existing Docs and Skills](../registering-sources/same-repository-docs.md).
-- **External entrances** — content elsewhere that pages should link to, declared without downloading or capturing it. See [External Entrances](../registering-sources/external-entrances.md).
+- **[Document Directories](../registering-sources/document-directories.md):** register an existing doc folder so its contents are captured and cited.
+- **[Linking Existing Docs and Skills](../registering-sources/same-repository-docs.md):** register same-repo docs and authored Skills as repository content so Context links instead of duplicating.
+- **[External Entrances](../registering-sources/external-entrances.md):** declare outbound links to external content without downloading or capturing it.
 
-Skills, agents and scripts a collection carries are not knowledge; publish them through your Agent host's Skill distribution instead of packaging them.
-
+> **Note on Skills & scripts:** Executable Skills, agents, and scripts bundled in an old collection are not knowledge — distribute them through your Agent host's Skill mechanism instead of packaging them as knowledge articles.
 <!-- /context:section -->
 
 <!-- context:section id="validate" -->
-## Switch over after you have measured
+## Cut over only after measuring
 
-Keep the old knowledge base running until the new one is proven. Run the same question set against both and compare quality, time and tool calls, as described in [Evaluating Your Knowledge Base](./evaluating-your-knowledge-base.md).
+Keep the legacy knowledge base running until the new Context workspace proves itself. Run the same evaluation question set against both and compare answer quality, latency, and tool calls — see [Evaluating Your Knowledge Base](./evaluating-your-knowledge-base.md).
 <!-- /context:section -->

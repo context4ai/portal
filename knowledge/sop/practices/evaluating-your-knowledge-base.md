@@ -10,9 +10,9 @@ timestamp: 2026-12-01T16:20:23.935Z
 # Evaluating Your Knowledge Base
 
 <!-- context:section id="goal" -->
-Answer quality and speed depend on the knowledge — its accuracy, completeness and links to evidence — but also on the model, the runtime, retrieval planning and how tools are executed. A good evaluation compares your knowledge base against an alternative, or against its own earlier version, on real questions, and then uses the run traces to find out *why* answers were slow or wrong.
+Answer quality and speed reflect both your knowledge (accuracy, completeness, evidence links) and the surrounding setup (model, runtime, retrieval plan, tool execution). A rigorous evaluation benchmarks your knowledge base against a baseline or earlier version on **real user questions**, then inspects raw traces to diagnose *why* answers failed or slowed down.
 
-This page is the design guide: follow it, or hand it to an Agent, to plan an evaluation for your own business. The exact grading, calibration, statistics and timing rules are in [Scoring and Timing Standard](./evaluation-standard.md); a complete worked run is [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md).
+Follow this design guide — or hand it directly to an Agent — to plan your evaluation. Exact scoring, calibration, statistics, and timing formulas live in [Scoring and Timing Standard](./evaluation-standard.md); see a complete worked example in [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md).
 
 ```mermaid
 flowchart LR
@@ -25,97 +25,96 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="scope" -->
-## Decide what you are measuring
+## What you are measuring
 
-- **Grade the final answer the user received.** Ask two things: is the core conclusion correct, and did it deliver what the question asked? Traces explain retrieval, tools and time; the Agent does not have to show its reasoning or retell how it checked.
-- **Report quality, end-to-end time and visible tool calls separately.** Do not merge them into one score with arbitrary weights.
-- **You are comparing whole setups.** Even with the same model, knowledge organization, system prompt, tools, permissions and runtime can differ, so not every difference belongs to the knowledge base.
-- **Say what is out of scope.** Answering with deployed knowledge is one thing; producing and updating the knowledge — its quality, time, review effort and cost — is another, and needs its own evaluation.
+- **Grade only the final answer delivered to the user:** Is the core conclusion right, and did it deliver what was asked? (Traces diagnose speed/retrieval — Agents don't need to narrate their checks.)
+- **Keep quality, end-to-end latency, and visible tool calls separate:** Never blend them into one arbitrary composite score.
+- **Remember you compare whole setups:** Prompting, tools, permissions, and runtimes also shift outcomes even with the same model.
+- **Draw clear boundaries:** Measuring Q&A on deployed knowledge is distinct from evaluating production/update cost, review effort, and speed.
 <!-- /context:section -->
 
 <!-- context:section id="questions" -->
-## Build and freeze the question set
+## Step 1: Build and freeze the question set
 
-1. **Sample real user questions.** Keep their wording, necessary context and terms. Follow-ups that belong together can be merged into one frozen input, but never add answer hints, source paths, extra locating words or grading requirements.
-2. **Give every question a stable ID and keep its origin.** The input sent to an Agent contains only the user's question — no ID, earlier answer, rubric or reference evidence.
-3. **Turn images into faithful text** when they cannot be sent identically to every setup; mark unreadable parts as unknown. Leave out questions that cannot be answered without the missing image, and add them in a later version.
-4. **Separate rule explanations, code lookups and live troubleshooting.** Do not quietly add online permissions, deployment versions or real requests the user never gave.
-5. **Freeze the list and record its hash.** Questions already used to tune prompts or fill knowledge gaps are a *regression set*; keep unseen *held-out* questions to check that improvements generalize.
-6. **Cover the questions people actually ask** — for example locating interfaces and pages, interaction rules, parameters, permissions and roles, versions and call relationships, debugging and environments.
+1. **Sample real user questions:** Preserve original wording and terms (merge related follow-ups into one frozen input, but **never** add hints, source paths, extra keywords, or rubric cues).
+2. **Assign stable IDs & track provenance:** Send *only* the raw question text to the Agent — never IDs, prior answers, rubrics, or evidence.
+3. **Handle images fairly:** Convert images into faithful text (marking unreadable parts unknown) when setups cannot receive identical images; defer image-dependent questions to a later set.
+4. **Separate question classes:** Keep rule explanations, code lookups, and live troubleshooting distinct without silently injecting unseen prod permissions or live requests.
+5. **Freeze with a hash:** Separate *regression* questions (already used for tuning) from unseen *held-out* questions to test generalization.
+6. **Mirror real usage:** Cover locating APIs/pages, interaction rules, parameters, permissions, versions/call graphs, debugging, and environments.
 <!-- /context:section -->
 
 <!-- context:section id="guides" -->
-## Write a guide for every question
+## Step 2: Author a grading guide per question
 
-Each question gets its own file with:
+Give every question its own reference file containing:
 
-- the exact test input;
-- the date it was checked, the source version (a pinned commit) and what is still unchecked;
-- the confirmed reference facts and the conditions under which the conclusion holds;
-- what the answer must deliver;
-- acceptable equivalent wordings, other valid approaches, and what is **not** required;
-- concrete criteria for each of the four grades, and counterexamples that would overturn a wrong claim;
-- where the evidence is, which fact it supports, and known gaps.
+- exact frozen input text;
+- verification date, pinned source commit, and any remaining unchecked items;
+- confirmed facts + conditions under which the conclusion holds;
+- required deliverables, acceptable equivalent wordings/paths, and what is **not** required;
+- concrete criteria for all four grades + counterexamples that overturn wrong claims;
+- evidence locations mapped to facts, plus known gaps.
 
-The reference answer is for checking facts. It does not prescribe length, headings, number of citations, tool order or a full chain of proof, and it is not a template to reproduce. A conclusion that stayed inside the Agent's process and never reached the user does not count. When a deciding fact cannot be verified, mark it pending rather than borrowing an earlier assistant's answer or a knowledge page as proof. If a guide later turns out to be incomplete, record the correction with evidence instead of failing every answer that disagrees with the old guide.
+> Guides verify *facts*, not formatting — never penalize valid answers for different length, headings, or tool order. Reasoning that stayed hidden in traces without reaching the user does not count. Mark unverified deciding facts **pending** instead of borrowing an earlier assistant answer as proof; if a guide proves incomplete later, amend it with evidence instead of failing correct answers.
 <!-- /context:section -->
 
 <!-- context:section id="freeze" -->
-## Freeze the comparison conditions
+## Step 3: Freeze comparison conditions
 
-Fix, and write down, everything that could change the result:
+Document and lock every variable that could move the numbers:
 
-- question text, model and reasoning settings, knowledge and source-code scope, system prompt, tool permissions, region and dates;
-- whether a setup answers from **knowledge only** or **knowledge plus source checks** — never let only one side read sources without saying so;
-- cache and long-term memory state, concurrency, run order and number of repeats.
+- question text, model/reasoning settings, knowledge & code scope, system prompt, tool permissions, region, and dates;
+- whether each setup uses **knowledge-only** or **knowledge + source checks** (never let only one side inspect code without disclosing it);
+- cache/memory state, concurrency, execution order, and repeats.
 
-Start a new task for every question and send every setup exactly the same text. Grading guides never enter the answering context. The default recommendation is **three runs per question, concurrency one, alternating setup order**, with the order or random seed recorded; state it plainly when you choose otherwise. Each change to the questions, guides or configuration gets a new version and a new results directory; old material is kept, and re-runs never overwrite earlier results.
+Start a fresh task per question with identical input (guides never enter the answering context). **Default protocol:** 3 runs per question, concurrency 1, alternating setup order (recording order or random seed) — disclose any deviation. Version every question/guide/config change into a new results directory without overwriting prior runs.
 <!-- /context:section -->
 
 <!-- context:section id="run" -->
-## Run and keep the evidence
+## Step 4: Run and preserve raw evidence
 
-For every attempt, keep the start and end timestamps, task or session links, the complete final answer and the raw tool events. Never replace a result with the best of several runs. What exactly to record — failures, retries, multi-turn follow-ups, timing events — and how to handle channel overhead when an Agent configured for a chat channel is called directly are in the "Timing" and "Tool calls, run evidence and channel overhead" sections of [Scoring and Timing Standard](./evaluation-standard.md).
+Record start/end timestamps, task/session links, complete final answers, and raw tool events for every attempt — never cherry-pick the best run. Exact rules for failures, retries, multi-turn follow-ups, timing markers, and chat-channel overhead live in [Scoring and Timing Standard](./evaluation-standard.md).
 <!-- /context:section -->
 
 <!-- context:section id="grade" -->
-## Grade blind, then review
+## Step 5: Grade blind, then review
 
-Grade each answer without knowing which setup produced it, check material errors before coverage, assign one of four grades or *pending verification*, and review every error, pending item and borderline call. The grades, the review rules and how to check grader consistency with calibration samples are in the "Four grades and the grading order" and "Grader calibration and review" sections of [Scoring and Timing Standard](./evaluation-standard.md).
+Grade answers without knowing which setup produced them, checking material errors before coverage to assign one of the four grades (or *pending verification*), then review every error, pending item, and borderline case. Full rules and calibration checks are in [Scoring and Timing Standard](./evaluation-standard.md).
 <!-- /context:section -->
 
 <!-- context:section id="causes" -->
-## Find the causes
+## Step 6: Attribute root causes from traces
 
-Numbers say *that* something is slow or wrong; traces say *why*. Only after grading, reveal which setup produced which answer, then read the raw tool trace and classify each gap:
+Numbers show *what* happened; traces show *why*. Unmask setups only **after** grading, then classify each failure from raw tool logs:
 
-- **Wrong or missing knowledge** — the knowledge base does not cover the fact, or states it wrongly.
-- **A key condition left out** — for example a component's branch condition, leading to an over-generalized answer. Turn such gaps into revision tasks.
-- **Search scope misjudged** — for example concluding "nothing calls this" from a partial checkout.
-- **Inference or generalization error**, or **delivery gap** — the Agent knew it but did not tell the user.
-- **Evidence unreachable**, **repeated searching**, **channel overhead** or **waiting for startup**.
+- **Wrong or missing knowledge** — fact absent or incorrect in the knowledge base.
+- **Omitted condition** — missed branch condition producing an over-generalized answer (turn directly into a revision task).
+- **Misjudged search scope** — e.g., claiming "no callers" from a partial checkout.
+- **Reasoning or delivery gap** — faulty inference, or the Agent found the fact but forgot to write it to the user.
+- **Operational friction** — unreachable evidence, redundant searches, channel overhead, or cold-start waiting.
 
-A log supports only the behaviour it actually shows, and correlation is not cause. More tool calls do not mean more care, and faster does not mean more accurate.
+Remember: logs prove only observed behavior (correlation ≠ causation), more tool calls ≠ deeper rigor, and faster ≠ more accurate.
 <!-- /context:section -->
 
 <!-- context:section id="disclose" -->
-## Publish results with their limits
+## Step 7: Publish results with full limits
 
-Show the four grade counts with their denominator, mean, P50 and P90 time, visible tool calls, and the sample and protocol. Compare on all questions *and* on the subset every setup fully resolved. Link each question to its answer, guide, grading, timings and evidence, and seal the raw package with a manifest and hashes.
+Report all four grade counts with denominator, mean/P50/P90 latency, visible tool calls, sample & protocol — comparing both **all questions** and the **common solved subset**. Link every question to its answer, guide, grade, timing, and sealed raw package (manifest + hashes).
 
-State everything a reader needs to interpret the numbers: how many times each question ran (a single run says nothing about stability), differences between environments, system prompts, models, versions, dates, concurrency and timeouts, whether the questions had been seen before, how many graders there were and whether they were calibrated, what the timings include, and how any cost figure was estimated. Label every improvement figure as measured, conditional estimate (with its formula and assumptions) or untested direction.
+Explicitly disclose repeats per question (1 run proves nothing about stability), environment/prompt/model/version differences, seen vs. held-out status, grader count & calibration, timing boundaries, and cost estimation method. Tag every projected gain as *measured*, *conditional estimate* (with formula/assumptions), or *untested direction*.
 <!-- /context:section -->
 
 <!-- context:section id="deliverables" -->
-## What the evaluation should produce
+## Deliverables checklist
 
-For the target business: a question document with origins, a separate scoring standard, one guide per question, a collection plan (configurations, repeats, order, timeout, recorded fields), a raw-records directory and a summary report. Freeze the questions and criteria before running any Agent. A new business checks its own sources, question scope, required conditions and counterexamples; it does not reuse another business's factual judgements.
+A complete business evaluation produces: (1) question set with provenance, (2) adapted scoring standard, (3) one grading guide per question, (4) frozen collection plan, (5) sealed raw-records directory, and (6) summary report with limits. Always freeze questions and criteria before running any Agent, and verify facts against your own sources rather than reusing documentation examples.
 <!-- /context:section -->
 
 <!-- context:section id="agent-prompt" -->
-## Have an Agent design it
+## Prompt an Agent to design your evaluation
 
-An Agent can draft the whole plan if it reads this page and the standard first. Copy the request below, fill in the brackets, and review the result before any run:
+Hand this template to an Agent (fill in the brackets and review before running anything):
 
 ```text
 Read the "Practices and Evaluation" group of the Context documentation at

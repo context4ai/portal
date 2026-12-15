@@ -9,7 +9,7 @@ timestamp: 2026-11-30T05:12:17.324Z
 # Lark Documents
 
 <!-- context:section id="goal" -->
-A Lark source is a remote document that Context captures into a local snapshot, together with the evidence embedded in it: images, attachments, sheets, Base tables, whiteboards and synced blocks. Pages then cite the snapshot. The Agent never reconstructs resources or substitutes a summary for them; capture handles them as they are.
+A **Lark source** captures a remote Lark document or Wiki page into a local snapshot — along with its embedded images, attachments, sheets, Base tables, whiteboards, and synced blocks — so approved pages cite the snapshot directly. Capture preserves resources as they are; the Agent never fabricates or substitutes summaries for missing embeds.
 
 ```mermaid
 flowchart LR
@@ -21,84 +21,84 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="register" -->
-## Add a document
+## Add a document or Wiki subtree
 
-Give the Agent the document or Wiki URL; the title is fetched together with the body, so you do not need to look it up:
+Give the Agent the Lark document or Wiki URL (titles are fetched with the body automatically):
 
 ```text
 Ingest this Wiki page as our operations handbook:
 https://example.larkoffice.com/wiki/example-token
 ```
 
-Several documents named in one request are added together, and independent documents do not have to become independent articles. For a whole Wiki subtree, the Agent can first list the tree and its pages without reading their bodies, so you can choose which pages to add.
-
-If research has already fetched a document, the Agent can reuse that copy instead of reading it again; the reuse keeps the original capture time, so it does not make the content any fresher. See the [CLI Commands](../../product/reference/context/cli-commands.md) reference for details.
+- **Multiple URLs:** listed in one request are added together (separate docs don't have to map 1:1 to separate articles).
+- **Whole Wiki subtrees:** ask the Agent to list the tree and page titles first (without reading bodies) so you can pick which pages to include.
+- **Reusing research fetches:** if earlier research already fetched a document, the Agent can reuse that copy while keeping its original capture timestamp (so it never appears fresher than it is). See [CLI Commands](../../product/reference/context/cli-commands.md).
 <!-- /context:section -->
 
 <!-- context:section id="large-wiki-trees" -->
 ## Very large Wiki trees
 
-Do not expect a large Wiki tree to be produced in one go: above 30 source documents the Agent plans the work in stages, and for very large scopes it confirms or narrows the scope with you first, as described in [Planning Large Projects in Stages](../planning-and-production/planning-large-projects.md).
+Don't expect a huge Wiki tree to land in a single pass: above **30 source documents**, the Agent switches to staged planning and confirms or narrows very large scopes with you up front ([Planning Large Projects in Stages](../planning-and-production/planning-large-projects.md)).
 <!-- /context:section -->
 
 <!-- context:section id="authorization" -->
 ## Permission to read
 
-Capture reads the documents, so it needs your permission in the current conversation. Asking the Agent to capture, ingest or read the named documents grants it; merely mentioning a document or asking only to register it does not, so in that case expect a question before capture.
+Capture reads remote documents and requires your permission in the current conversation. Asking to **capture, ingest, or read** named URLs grants it; merely mentioning a link or asking only to register it does not — expect a confirmation prompt before capture starts.
 <!-- /context:section -->
 
 <!-- context:section id="identity" -->
+## Read identity (`user` vs. `bot`)
 
-## Read identity
+Every document and all of its embedded resources are read under **one consistent identity**, configured via `CONTEXT_LARK_IDENTITY` (`user` by default, or `bot`) in the execution environment (a line inside a Bot prompt does not change it):
 
-Each document, with all its resources, is read under **one** identity: yours by default, or a Bot's. The choice is the `CONTEXT_LARK_IDENTITY` setting (`user` or `bot`) in the environment where Context runs; a line in a Bot prompt does not change it.
+- **`user`:** reads strictly as you.
+- **`bot`:** may fall back **once** to reading as you if the Bot cannot read the document body (including when Lark refuses the Bot with error code `3380004`). Fallback restarts the entire document so a page is never mixed across two identities.
 
-- **As you**, Context reads only as you.
-- **As a Bot**, Context may fall back once to reading as you when the Bot cannot read the body, including when Lark refuses the Bot with code 3380004. The fallback restarts the whole document, so a page is never assembled from reads under two identities.
+**Tracking & fixing fallbacks:**
 
-The capture report records which identity read each document and why the Bot could not, and `context status` keeps showing a fallback until the document is captured again. The Agent tells you which documents were read as you, the risk — content only you can see is now in the snapshot, and later Bot captures may not read it — and the remedy: ask the document's owner to share it with the Bot. An unchanged revision is captured again in full when a different identity reads it than last time, instead of reusing the earlier snapshot.
-
-Once the body is read, every resource uses the same identity. A failed image or sheet never triggers a request for someone else's credentials, and network, rate-limit or format errors do not switch identity.
-
+- The capture report logs which identity read each doc and why the Bot failed; `context status` keeps flagging fallback docs until they are re-captured cleanly.
+- The Agent warns you of the risk (content only you can see is now in the snapshot, and later Bot runs may fail to refresh it) and the fix (have the doc owner share it with the Bot).
+- Reading an unchanged revision under a different identity always triggers a full re-capture rather than reusing the prior snapshot.
+- Once the body succeeds, every embedded resource uses that same identity — failed images, sheets, network errors, rate limits, or format errors never switch identity or ask for another user's credentials.
 <!-- /context:section -->
 
 <!-- context:section id="resources" -->
+## How embedded resources are captured
 
-## What happens to embedded resources
-
-| Resource | Captured as |
+| Resource | Captured form |
 | --- | --- |
-| Image | The original; if download is denied, one preview, marked as a preview |
-| Attachment | The original file, linked from the document |
-| Sheet | A Markdown table plus a CSV snapshot |
-| Base | The selected table or view as a Markdown table plus a data snapshot |
-| Whiteboard, diagram | A readable preview plus the raw structured export |
-| Synced block | The source block's body |
-| Bookmark, sub-document, chat, embed | A stable navigation reference |
-| Video | A reference; downloaded only when you ask to bundle videos |
+| **Image** | Original image (or a single preview marked as preview if download is denied) |
+| **Attachment** | Original file linked from the doc |
+| **Sheet** | Markdown table + CSV snapshot |
+| **Base** | Selected table or view as Markdown table + data snapshot |
+| **Whiteboard / diagram** | Readable preview + raw structured export |
+| **Synced block** | Source block's body |
+| **Bookmark, sub-doc, chat, embed** | Stable navigation reference |
+| **Video** | Reference only (downloaded only when you explicitly request bundling videos) |
 
-Capture retries a resource by itself after a timeout, a gateway error or a dropped connection, up to three times, without stopping the other resources; throttling still pauses the whole capture. When a required resource still cannot be obtained, the snapshot is saved with a failure report and the Agent runs the retry the workflow returns: it keeps the images and files already saved for the same revision, downloads only the missing ones and completes the snapshot. If resources keep failing, the Agent tells you which kinds failed and asks whether to keep them as references instead.
+**Retries, warnings & partial captures:**
 
-While some registered documents still wait for capture, for example for read permission, a production stage that does not need them goes ahead; status lists them as deferred.
+- **Automatic retries:** Transient timeouts, gateway errors, and dropped connections retry up to **3 times** per resource without blocking other resources (rate-limit throttling still pauses capture). If a required resource still fails, the partial snapshot saves with a failure report; re-running keeps already-downloaded files for that revision and fetches only missing ones — or asks whether to downgrade persistently failing resource types to references.
+- **Deferred docs:** While some docs wait on read permission, stages that don't depend on them proceed normally (`context status` lists waiting docs as deferred).
+- **Non-blocking resource gaps:** Deleted whiteboards/diagrams, explicit per-embed permission denials, and inaccessible synced-block targets leave an explicit *"unavailable resource"* notice in the snapshot (never reported as downloaded and never citable, though surrounding text remains citable). To resolve a permission gap, request the missing app scope at `https://open.larkoffice.com/app` or have the owner share the resource, then re-capture.
+- **Downgrades vs. blocking errors:** Re-capturing an unchanged revision saves the new snapshot even if a previously captured resource became a gap or preview (listing every downgrade). A blocking read failure never overwrites an existing good snapshot.
 
-Some cases are recorded and capture continues with a warning: a whiteboard or diagram that Lark confirms was deleted, an explicit permission denial for one embedded resource, and a synced block whose source document the reading identity cannot open. Each leaves a visible "unavailable resource" notice and is listed in the capture result; none is reported as downloaded, and a gap cannot be cited, although the captured text around it can. To close a permission gap, request the missing app scope at https://open.larkoffice.com/app or ask the document's owner to share it, then capture again.
-
-Refreshing a document whose revision has not changed saves the new snapshot even when a resource captured before has become such a gap or a preview, and the result lists each downgrade. A failure that blocks capture keeps the old snapshot, and a body that cannot be read never replaces it.
-
-Captured resources are part of the evidence and are kept with the knowledge workspace in Git, so keep the workspace private when the documents or screenshots are access-controlled.
-
+> **Privacy reminder:** Captured resources live in the workspace's Git history as evidence — keep the repository private whenever source docs or screenshots are access-controlled.
 <!-- /context:section -->
 
 <!-- context:section id="images" -->
+## Image and attachment policies for larger tasks
 
-## Image choices for larger tasks
+Image handling is configured **once per task** (not per document). You can choose to include images, keep image references only, or switch automatically by document count — the **default threshold is 10 documents** (≤ 10: include images; > 10: image references only).
 
-Image handling is decided once for the whole task, not per document. You can tell the Agent to include images, to keep image references only, or to switch based on how many documents the task covers. By default the switch is at 10 documents: up to 10, images are included; above that, documents are captured with image references only.
+**More than 30 distinct images:** If a task brings in over 30 distinct images without an active policy, the [work-start report](../planning-and-production/start-reports.md) pauses and asks you to pick one of three options:
 
-The number of images matters separately. When a task would bring in more than 30 distinct images and you have not made a choice, the [work-start report](../planning-and-production/start-reports.md) asks you to pick one: intelligent conversion and inclusion (recommended), including all images, or placeholders only.
+1. **Intelligent conversion and inclusion** *(recommended)*
+2. **Include all images**
+3. **Placeholders only**
 
-If the same choice should hold for every task in a knowledge workspace, ask the Agent to set it for the project, for example "keep image and GIF references only for the handbook".
+To make a choice permanent for a workspace, tell the Agent (e.g., *"keep image and GIF references only for the handbook"*).
 
-Attachments and whiteboards, including diagrams that are not inline, are downloaded by default. If you ask not to download them, the Agent keeps them as references in the captured document instead; it asks you before excluding a resource type on its own. Switching a type to references for a document that was captured before saves it with placeholders and lists the change as a degraded resource.
-
+**Attachments & whiteboards** (including non-inline diagrams) download by default. Ask the Agent to keep them as references if you want to skip downloading them (it will ask before excluding a resource type on its own). Switching a previously captured doc to references saves placeholders and records the change as a degraded resource.
 <!-- /context:section -->

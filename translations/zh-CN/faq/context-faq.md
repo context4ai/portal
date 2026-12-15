@@ -4,8 +4,8 @@ description: 团队在采用 Context 之前和使用过程中最常问的问题�
 translation:
   locale: zh-CN
   artifact_ref: c159a1f9-e117-446a-92b5-b8a5a46703f9
-  source_digest: effdd2cbc3ac23a59a56c1037fedf98d3624d8112f1e21bb641f6126af0ed6c7
-  translated_at: 2026-10-20T06:16:49.422Z
+  source_digest: 8135ccaf0342d24421c5a73118489f972b33dce5d96bbebf8855ab195ebcb074
+  translated_at: 2026-12-15T11:56:37.347Z
 ---
 
 # 常见问题
@@ -13,34 +13,41 @@ translation:
 <!-- context:section id="central-or-local" -->
 ## 小模块也需要中心知识库吗？
 
-不一定。中心知识库适合多人共享、需要远程使用的知识：团队把仓库、文档和会议纪要登记一次，团队的 Bot、文档站点和每位成员的编码 Agent 读到的都是同一份经过审核的知识。
+**不一定。** 按使用范围决定：
 
-小模块或只有一位维护者的内容，放在仓库的 `docs/` 里即可，它会随代码持续演进。登记为仓库内容后，它仍留在原位置：Context 直接引用它，不再重新生产，也不复制进知识库。参见 [链接已有的文档与 Skill](../sop/registering-sources/same-repository-docs.md)。
+- **中心知识库：** 适合多人共享、需要远程访问的知识——仓库、文档和会议纪要只需登记一次，团队 Bot、文档站和每位开发者的编码 Agent 读到的都是同一份经过审核的知识。
+- **同仓 `docs/`：** 适合小模块或单人维护的内容。把它登记为**仓库内容**，留在 `docs/` 随代码演进即可；Context 会直接链接它，不再重复生产或复制进知识库。参见 [链接已有的文档与 Skill](../sop/registering-sources/same-repository-docs.md)。
 <!-- /context:section -->
 
 <!-- context:section id="quality" -->
 ## 知识由 AI 撰写，质量如何保证？会不会越写越臃肿？
 
-人把握方向，细节交给 Agent。
+**人把控方向与批准，Context 强制溯源与压缩：**
 
-- 在审核报告中，由人判断分类、更新范围和粒度是否合适。Diff 报告批准之前，任何内容都不会发布。
-- 每条结论都记录来源（文件、行号和版本），写入知识之前会先检查引用。
-- 在生产和更新过程中，Agent 会交叉核对来源。它经常发现上游文档落后于代码，于是依据代码修正知识；如有需要，也可以把修正回写到上游。
-- 知识围绕问题压缩来源，只保留能回答问题的内容。知识库变大后，可以让 Agent 重新整理目录和标题。
+- **发布前强制人工审核：** 你在 Diff 审核报告里把关分类、更新范围与粒度——未经批准绝不发布。
+- **引用强校验：** 每条结论都绑定出处（文件、行号与版本），落盘 `knowledge/` 前必须通过引用检查。
+- **对照代码交叉核验：** 生产与更新时 Agent 会核对文档与代码；若上游文档落后于代码，按代码修正知识，并可按需把修正回写上游。
+- **面向问题压缩与按需重组：** Indexer 围绕真实问题提炼索引而非照搬原文；知识库变大后随时可让 Agent 重组目录和标题。
 
-详见 [证据链与索引优先](../architecture/knowledge/evidence-chains.md) 和 [写给 Agent 的知识](../architecture/knowledge/knowledge-for-agents.md)。
+参见 [证据链与索引优先](../architecture/knowledge/evidence-chains.md) 和 [写给 Agent 的知识](../architecture/knowledge/knowledge-for-agents.md)。
 <!-- /context:section -->
 
 <!-- context:section id="package-vs-wiki" -->
 ## 知识包和 LLM Wiki 有什么不同？
 
-知识包是一个容器，并不规定内容怎么写。Context 提供默认的 Indexer 和写作模式，团队也可以定制自己的生产技能，以及知识包交给 Agent 使用的技能。
+知识包是**结构化容器**，不限制内容的写法——Context 提供默认 Indexer 与写作模式，团队也可接入自己的生产技能与查询技能。
 
-与只有页面的 LLM Wiki 相比，知识包还带有索引、证据链和面向 Agent 的查询入口。这些目录随知识库的每次迭代自动维护，无需任何人手动同步。详见 [知识包与站点构建](../architecture/context/packages-and-sites.md)。
+相比只有正文的 LLM Wiki，知识包额外自带：
+
+- 结构化**索引**与直达原始来源的**证据链**
+- 面向 Agent 的**低 token 查询入口**
+- 随知识库迭代**自动维护**的目录，无需人工同步
+
+参见 [知识包与站点构建](../architecture/context/packages-and-sites.md)。
 <!-- /context:section -->
 
 <!-- context:section id="maintainer-steps" -->
 ## 更新流程看起来很长，维护者实际要处理什么？
 
-只需要审核。提交 Context 知识工作区、构建知识包和发布站点默认都在后台静默完成；只有在 Diff 审核、权限问题或有异议时才会打扰维护者。在网站上审核完 Diff 报告后，流程会自动继续。
+**只需要审核。** 提交知识工作区、构建知识包和发布站点默认在后台静默完成。只有在 Diff 审核、遇到权限问题或存在异议时才会打扰你——在网页审核完 Diff 报告后，后续流程会自动跑完。
 <!-- /context:section -->

@@ -4,14 +4,14 @@ description: 将一个仓库或 monorepo 中选定的包添加为固定到某个
 translation:
   locale: zh-CN
   artifact_ref: d929e5f1-7f84-4525-93f8-4bfd5729453d
-  source_digest: 958069af7277e4ae1c45ee4a1d62addbb5eccb50a215d8527b53e69e2c61e843
-  translated_at: 2026-11-30T05:19:52.079Z
+  source_digest: 49a111a1d7c345634e94e5c8d7c76b9650bf628e370eb56df2fe6c59f21b5506
+  translated_at: 2026-12-15T11:58:13.979Z
 ---
 
 # 代码仓库
 
 <!-- context:section id="goal" -->
-已登记的仓库是一个**来源边界**：Agent 在编写知识时可以阅读和引用的代码。登记会把仓库固定到一个 commit，因此每条引用指向的代码都不会在其下发生变动。登记并不决定要写什么；那是之后在 [开工报告](../planning-and-production/start-reports.md) 中决定的。
+已登记的代码仓库是一条**固定版本的来源边界**：限定 Agent 写作时允许读取和引用的精确 commit，避免已批准页面脚下的代码漂移。登记本身不决定写什么，写什么在[开工报告](../planning-and-production/start-reports.md)中敲定。
 
 ```mermaid
 flowchart LR
@@ -25,66 +25,76 @@ flowchart LR
 <!-- context:section id="ask" -->
 ## 告诉 Agent
 
-说明检出目录以及读者需要其中的哪一部分，用自然语言即可：
+用自然语言说明本地检出和读者关心的模块：
 
 ```text
 请把 ../payments-service 作为代码来源。读者需要了解退款流程；
 跳过旧的管理模块。
 ```
 
-如果你的请求已经点名了确切的本地模块，Agent 不会让你重复，也不会要求你提供远程 URL：它会在磁盘上找到每个模块，并从检出中读取仓库的远程地址和当前 commit。只有当名称有歧义、没有匹配项，或选择某个匹配项会扩大你给定的范围时，它才会询问。
+如果你已经点名确切的本地模块，Agent 不会让你重复或手动贴远程 URL——它会自动定位磁盘路径并读取远程地址与当前 commit；只有在名称有歧义、找不到匹配或选择结果会扩大范围时才反问你。
 <!-- /context:section -->
 
 <!-- context:section id="recorded" -->
-## 记录了什么
+## 记录了哪些信息
 
-Context 会记录仓库、你选择的模块以及它读取的 commit。生成页面中的每条引用都指向该 commit，因此读者可以打开某个陈述所依据的确切代码。代码不需要单独的采集步骤：Agent 直接读取固定 commit 下的检出。一起添加的多个仓库和文档共用同一个登记日期。
+Context 记录仓库远程地址、所选模块以及固定的 commit SHA。生成页面的每条引用都直指该 commit，读者可随时打开准确行号核查。代码无需额外采集步骤，Agent 直接在该 commit 上读取。同批添加的多个仓库和文档共用同一个登记日期。
 
-其背后的选项列在 [CLI 命令](../../product/reference/context/cli-commands.md) 参考中。
+完整参数见[CLI 命令](../../product/reference/context/cli-commands.md)。
 <!-- /context:section -->
 
 <!-- context:section id="monorepo" -->
-## Monorepo：选择包，而不是整棵树
+## Monorepo：按包选择，不要扫整棵树
 
-Context 从不自行依据当前目录、包名或 Git 远程来扩大边界。当 monorepo 中有多个包时，Agent 会展示它们的路径，并询问哪些应成为来源，然后按下文所述分别登记每个选中的包。
+Context **绝不会**根据当前目录、包名或 Git 远程自行扩大边界。遇到多包 monorepo 时，Agent 会列出包路径并让你挑选，然后把每个选中包登记为独立来源。
 
-请明确选择包；之后再过滤文件无法选中某个包。在索引过时或无关的区域之前先讨论一下（不必要的代码会耗费阅读时间和 token），但不要仅仅因为某个目录名字看起来陈旧就舍弃它。
+务必在登记时显式选包——后续文件过滤无法补选包。提前剔除废弃或无关区域可节省阅读时间与 token，但不要仅凭目录名显旧就轻易舍弃。
 <!-- /context:section -->
 
 <!-- context:section id="package-scope" -->
-## 如何登记一个包
+## 如何登记单个包
 
-每个选中的包都按它在仓库中的目录登记，因此 Agent 只读取该目录，每条引用也都指向其中的内容。Agent 用以下三种方式之一记录这个目录：
+每个选中包按其在仓库内的**相对目录**登记（`.` 代表整个仓库），Agent 只读该子树且所有引用均落入其中。支持三种方式：
 
-- 指向本地检出中的包目录，由 Context 据此推断仓库、当前提交和目录；
-- 指向检出的根目录，并给出相对该根目录的包目录；或
-- 只给出仓库的远程地址和要固定的提交，以及包目录，这样在任何人检出之前就可以登记这个包。
+1. 直接指向本地检出中的**包目录**——Context 自动推断仓库、当前 commit 与相对目录。
+2. 指向**检出根目录**并注明相对包目录。
+3. 只提供**远程 URL、固定 commit SHA 与包目录**——适合本机尚无检出时提前登记。
 
-Context 在写入登记之前会先检查固定的提交。从检出读取时，检出中必须有这个提交；只有 origin 有的提交会拉取一次，两边都没有的（例如输错的 SHA）会被拒绝。通过 Source Graph 读取仓库时（见[更新知识](../updates-and-versions/updating-knowledge.md)），Source Graph 必须能读取这个提交，或远端有分支或标签指向它——这种情况下更新时再准备它。否则登记会被拒绝，Source Graph 无法访问或仍需授权时也一样。没有分支或标签指向的较旧提交，可以按你的要求带警告登记。
+**提交校验规则：**
 
-该目录始终相对于仓库根目录，`.` 表示整个仓库。Context 会拒绝位于仓库之外的目录。当本地路径已经指向某个包内部时，由这个路径决定范围：如果再指定另一个不同的目录，会被直接拒绝，而不是悄悄选择其中一个。同一仓库的多个包可以共用一个检出。每种方式对应的选项见 [CLI 命令](../../product/reference/context/cli-commands.md) 参考。
+- **本地检出：** 该 commit 必须存在（若仅 `origin` 有则拉取一次）；两边都不存在（如拼错 SHA）直接拒绝。
+- **通过 Source Graph**（[更新知识](../updates-and-versions/updating-knowledge.md)）：Source Graph 必须能读取该 commit，或远端有分支/标签指向它以便更新时准备——否则拒绝（包括 Source Graph 不可达或未授权）。无分支/标签指向的较旧 commit 仍可按明确要求带警告登记。
+
+仓库外目录会被拒绝；若本地路径已位于某个包内，再传一个冲突目录也会被拒而非悄悄二选一。同一仓库多个包可共享一份检出。详见[CLI 命令](../../product/reference/context/cli-commands.md)。
 <!-- /context:section -->
 
 <!-- context:section id="parsers" -->
-## 代码如何被读取
+## 代码如何被解析
 
-你不需要按仓库配置解析；它是所选 Indexer 的一部分。Indexer 会检查语言、清单文件、入口、路由和契约，然后使用能回答读者问题的最小解析器集合。社区解析器覆盖 TypeScript/JavaScript、Go、Rush monorepo、Thrift、Protobuf、Markdown/MDX、API 契约、样式表和 SQL schema。解析器的结果如何变成页面，参见 [代码抽取](../../architecture/knowledge/code-extraction.md)。
+你无需按仓库手工配置解析器——所选 Indexer 会先看语言、清单文件、入口、路由和契约，再调用能回答读者问题的最小解析器集合。社区内置解析器覆盖 **TypeScript/JavaScript、Go、Rush monorepo、Thrift、Protobuf、Markdown/MDX、API 契约、样式表与 SQL schema**。详见[代码抽取](../../architecture/knowledge/code-extraction.md)。
 <!-- /context:section -->
 
 <!-- context:section id="clones" -->
-## 在另一台机器上的检出
+## 在另一台机器上打开工作区
 
-Git 只保存重新找到代码所需的信息（远程地址、固定的 commit 和模块路径），并不保存检出本身。当知识工作区在别处打开、且某个任务需要这份代码时，Agent 会提供三种选择：
+Git 只保存重新找回代码所需的元信息（远程地址、固定 commit、模块路径），不提交代码检出本身。换机器后若任务需要读代码，Agent 提供三种选择：
 
-1. 指向一个已有的本地检出；
-2. 指定一个有边界的目录，让它在其中查找匹配的检出；或
-3. 让 Context 把已登记的仓库克隆到知识工作区的临时区域。
+1. 指向**已有的本地检出**；
+2. 指定一个**有边界的目录**让它查找匹配检出；
+3. 由 Context 将已登记仓库**克隆到工作区临时目录**。
 
-克隆始终使用已登记的 commit，因此现有知识保持可复现。克隆是浅克隆，Git 支持时也是部分克隆；当每个登记的模块都限定在某个包目录时，只检出这些目录。知识引用的文件内容会在之后更新需要时再下载。耗时较长的克隆或拉取只要 Git 还在报告进度就会继续，约五分钟没有进度时停止，最长 30 分钟；失败原因会点明来源，并隐藏凭据。在普通模式下，Agent 会在克隆前询问（在 [全托管模式](../planning-and-production/managed-mode-and-review-policy.md) 下，它会在你选定的范围内直接恢复仓库，不询问）；它从不搜索未指定的磁盘根目录，也不会用其他分支或相近的仓库代替。
+**克隆行为与护栏：**
+
+- 始终检出**登记的精确 commit**，保证已有知识可复现。
+- 优先使用**浅克隆 + 部分克隆**（Git 支持时）：若所有已登记模块都限定在包目录内，则只检出这些目录；知识引用的文件内容在后续更新需要时按需拉取。
+- **超时与安全：** Git 持续报告进度时不会中断，停滞约 5 分钟或总计超过 30 分钟时中止；报错只报来源名，不泄露凭据。
+- 普通模式下克隆前先征得你同意（[全托管模式](../planning-and-production/managed-mode-and-review-policy.md)下会自动恢复选定范围内的仓库），绝不扫描未指定的磁盘根目录，也绝不用其他分支或相似仓库顶替。
 <!-- /context:section -->
 
 <!-- context:section id="later" -->
 ## 代码继续演进时
 
-登记会一直保持其 commit，直到你另作决定。用 `context source add repo <日期> --module <名称> --ref <sha>` 移动它只会修改登记：如果现有知识是在旧 commit 上处理的，该命令的 `next` 提示和工作区路由都会指向 `context update --pending`，由它处理新的 commit。要把知识更新到更新的 commit，请提出更新：Agent 会准备新版本，将其与现有页面引用的内容进行比较，并询问哪些页面需要修改。只有在所选修订被批准、产出重新构建之后，知识才会前移到新的 commit。参见 [更新知识](../updates-and-versions/updating-knowledge.md)。
+已登记仓库的 commit 在你主动前移前保持不动。执行 `context source add repo <日期> --module <名称> --ref <sha>` 只修改登记记录：当已有知识基于旧 commit 生产时，命令的 `next` 提示和工作区 Route 都会指向 `context update --pending` 来处理新 commit。
+
+想让知识跟上新代码，直接发起更新即可：Agent 准备新 commit、对比已批准页面实际引用的文件，再向你确认哪些页面需要修订。只有所选修订通过审核并重建产物后，知识基线才会推进到新 commit。详见[更新知识](../updates-and-versions/updating-knowledge.md)。
 <!-- /context:section -->

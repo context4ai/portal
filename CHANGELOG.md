@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.19.0 — 2026-12-15
+
+### Documentation readability overhaul, navigation reorganization, and UI guides
+
+- Rewrote 55 reader-facing guides across Getting Started, FAQ, Sources, Planning, Review, Outputs, Querying, Updates, Knowledge Service, Indexers, Practices, Source Graph, and Agent Graph for tighter scannability while preserving all technical details, commands, and citations.
+- Merged LLM Docs into Documentation Sites (#llm-docs), retired sop/outputs-and-sites/llm-docs.md, and updated homepage scenario links.
+- Reorganized navigation along the reader workflow: moved Adding Sources first in Guides, split Source Graph Self-Hosting & Ops, grouped Benchmarks under How It Works, moved workspace/indexer-authoring/scoring specs to Reference, and removed the duplicate Large Projects entry.
+- Added three 2x Retina guide screenshots (work-start report, review report, site source map) and synchronized all 219 zh-CN translations and navigation titles.
+
+Trigger: other: Site-wide readability polish, navigation reorganization, and visual guide additions
+User: qiansc (git)
+
 ## 0.18.1 — 2026-12-01
 
 ### Knowledge Evaluation vs Anthropic Wiki: answering detail and knowledge size

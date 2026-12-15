@@ -8,46 +8,48 @@ timestamp: 2026-10-19T18:48:05.928Z
 # External Entrances
 
 <!-- context:section id="goal" -->
-Some content belongs next to your knowledge without becoming part of it: a team's engineering handbook on another site, a Skill published in another repository. The knowledge workspace can declare such **entrances** in its `imports.yaml`. Context never downloads, installs or captures them; it only knows where they are so pages and packages can link to them.
+Sometimes readers need a reliable jump link to material that lives outside your knowledge base — another team's engineering handbook or a Skill published in a separate repo. Declare it in `imports.yaml` as an **external entrance**: Context never downloads, installs, or captures it, but pages and packages can link to it cleanly by ID.
 
-| You need | Use |
+| Goal | Right tool |
 | --- | --- |
-| A link readers can follow | An external entrance |
-| A conclusion that must be traceable and tracked for change | A registered, captured source — see [Choosing How to Add Material](source-batches.md) |
-| Docs or Skills in this same repository | [Linking Existing Docs and Skills](same-repository-docs.md) |
+| **Link readers out to an external site, repo, or Skill** | **External entrance** (`imports.yaml`) |
+| **Trace claims to evidence and track upstream changes** | Registered, captured source ([Choosing How to Add Material](source-batches.md)) |
+| **Reference docs or Skills in this same repository** | [Linking Existing Docs and Skills](same-repository-docs.md) |
 <!-- /context:section -->
 
 <!-- context:section id="declare" -->
 ## Declare an entrance
 
-Ask the Agent when you want a lasting association; quick lookups while answering a question do not register anything.
+Ask the Agent whenever you want a durable link (one-off lookups during Q&A never register entrances automatically):
 
 ```text
 Add our engineering handbook at https://docs.example.org/engineering/ as an
 external entrance called engineering-guide, described as "Engineering conventions".
 ```
 
-Each entrance has a stable ID and a URL. A kind (such as knowledge or Skill), title, description, path and version are optional hints. URLs must be HTTP(S) without credentials — never put access tokens in query strings. When the target's identity changes, use a new ID.
+- Every entrance has a **stable ID** and an **HTTP(S) URL without credentials** (never place access tokens in query strings).
+- Optional metadata hints: `kind` (e.g., knowledge or Skill), `title`, `description`, `path`, and `version`.
+- If the target's identity changes, create a **new ID** instead of reusing the old one.
 <!-- /context:section -->
 
 <!-- context:section id="link" -->
-## Link to it from a page
+## Link to an entrance from any page
 
-Ask the Agent to link the entrance where readers need it. In the page source the link names the entrance by ID:
+Ask the Agent to reference the entrance where readers need it. In Markdown source, links use the entrance ID:
 
 ```markdown
 See the [Engineering guide](context:import/engineering-guide).
 ```
 
-The build turns this into the declared URL as-is; it never guesses addresses, adds paths or rewrites the version. An unknown ID keeps the label as plain text and produces a build warning.
+At build time, Context resolves the ID to the declared URL **verbatim** — never guessing URLs, appending paths, or rewriting versions. An unknown ID renders as plain text and emits a build warning.
 
-To give readers a directory of all entrances, ask the Agent to add an entrances page to the package, and optionally to the website navigation. The page lists the declared details only, so check that every entrance suits the audience before exposing private ones.
+To expose a full directory of all entrances, ask the Agent to add an **entrances page** to the package (and optionally website navigation). Because that page renders declared metadata directly, verify every entrance is appropriate for the target audience before exposing private URLs.
 <!-- /context:section -->
 
 <!-- context:section id="evidence" -->
-## Entrances are not evidence
+## Entrances are navigation, not evidence
 
-An entrance is never cited and adds nothing to a page's references. When you ask the Agent to check entrances, it compares current versions with the declared ones using its own authorized tools; a target it cannot reach is reported as "version unknown", never as a change. Context itself never contacts these services.
+External entrances are **never cited** and never appear in a page's evidence chain. If you ask the Agent to check declared entrances for updates, it uses its own authorized tools to compare live versions against declared metadata — unreachable targets report `"version unknown"` rather than a change, and Context itself never contacts external services.
 
-When you first assemble a knowledge base and collect originals by hand, see [Cold-Starting a Knowledge Base](../practices/cold-start.md) for how entrances, sources and hand-collected material fit together.
+For how external entrances, registered sources, and hand-collected research originals work together during onboarding, see [Cold-Starting a Knowledge Base](../practices/cold-start.md).
 <!-- /context:section -->

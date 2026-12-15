@@ -9,9 +9,9 @@ timestamp: 2026-11-30T05:12:17.324Z
 # Customizing Pages and Themes
 
 <!-- context:section id="goal" -->
-A Context site works without any frontend code, but site authors can tailor it: replace parts of the homepage, add a logo, float a chat widget on every page, publish website-only pages and change the color palette. All of this lives in your knowledge workspace — presentation code under `src/site/`, colors in `src/site/theme.json` — and is applied by the normal build. Approved knowledge and generated output are never edited by hand.
+A Context site works out of the box with zero frontend code, yet lets site authors tailor presentation cleanly: swap homepage sections, add a brand logo, float a chat widget across every page, publish website-only custom pages, and customize light/dark palettes. Everything lives inside your workspace (`src/site/` for Vue/CSS/Markdown, `src/site/theme.json` for colors) and applies automatically on every build — approved knowledge and `dist/` are never hand-edited.
 
-You can write these files yourself or ask the Agent, for example:
+You can edit files directly or ask the Agent:
 
 > Add our logo to the top bar and a support page linked from the sidebar.
 
@@ -41,37 +41,42 @@ site: {
 }
 ```
 
-Paths are relative to `root`. The folder may contain Vue components, CSS, Markdown and imported assets; use relative imports within it and declare external dependencies in the knowledge workspace's package manifest. Hidden files, `node_modules` and `dist` are not copied, and symbolic links are rejected. Never put credentials or private configuration in frontend files. All site options are in [Project API](../../product/reference/context/project-api.md).
+Paths resolve relative to `root`, which may contain Vue components, CSS, Markdown, and imported assets (use relative imports inside `root`, and declare external npm dependencies in the workspace's `package.json`).
+
+> **Strict copy & security rules:** Hidden files, `node_modules`, and `dist` are excluded (not copied); **a symbolic link fails the build** (rejected). Never put credentials or private config in frontend files. All site options: [Project API](../../product/reference/context/project-api.md).
 <!-- /context:section -->
 
 <!-- context:section id="slots" -->
-## Homepage and page slots
+## Homepage and global slots
 
 | Slot | Default | Customization |
 | --- | --- | --- |
-| `banner` | Homepage hero and actions | Replace with a component |
-| `knowledge` | Knowledge-map card group | Replace with a component |
-| `resources` | Resource card group | Replace with a component |
-| `footer` | Homepage footer | Replace with a component |
-| `floating` | Empty | Client-only component fixed bottom right on all pages |
-| `brand` | Site title text | Component at the start of the top bar, such as a logo |
+| `banner` | Homepage hero & actions | Replace with a Vue component |
+| `knowledge` | Knowledge-map card grid | Replace with a Vue component |
+| `resources` | Resource card grid | Replace with a Vue component |
+| `footer` | Homepage footer | Replace with a Vue component |
+| `floating` | Empty | Client-only component fixed bottom-right on every page |
+| `brand` | Site title text | Component at the start of the top bar (e.g., a logo) |
 
-Omit a slot to keep its default, or set it to `false` to hide it. A component replaces only its slot — never the global navigation, language switch or page provenance. Components can use VitePress `useData()` and `useRoute()` and import scoped CSS.
+Omit a slot to keep its default, or set it to `false` to hide it. Components replace only their own slot — never global navigation, the language switcher, or article provenance. Components can import scoped CSS and call VitePress `useData()` / `useRoute()`.
 
-To show the right language from the first paint, render each language and mark it with `data-context-locales="<tag>"`; the site stylesheet hides the others. `useData().lang` gives the reader's language after mount. See [Multilingual Sites](multilingual-sites.md).
+**Preventing first-paint language flash:** Render each language block with `data-context-locales="<tag>"` so the site stylesheet hides non-active languages before JS mounts; read `useData().lang` after mount ([Multilingual Sites](multilingual-sites.md)).
 <!-- /context:section -->
 
 <!-- context:section id="floating" -->
-## A chat or Bot widget
+## Adding a floating chat or Bot widget
 
-The `floating` component owns its button, panel and open/close behavior. Keep the panel inside the viewport, preserve keyboard focus and a close control, and load heavy chat SDKs only when opened. The static site provides no chat backend or secret storage: send requests to an authorized service of your own, and make sure a service failure never prevents reading the documentation. Other components must render statically; use `onMounted` for browser APIs.
+Your `floating` component owns its trigger button, panel, and open/close state:
+
+- Keep the panel within the viewport, preserve keyboard focus and a close control, and lazy-load heavy chat SDKs only when opened.
+- Because the site is purely static (no chat backend or secret storage), call your own authorized backend and ensure backend outages never block reading documentation.
+- Non-floating components must render statically (guard browser APIs inside `onMounted`).
 <!-- /context:section -->
 
 <!-- context:section id="pages" -->
+## Website-only custom pages
 
-## Custom pages
-
-Each `pages` key becomes `/custom/<key>.html` under the site's address prefix. A page is trusted Markdown and may import Vue components:
+Every `pages` key compiles to `/custom/<key>.html` under the site's URL prefix. Custom pages are trusted Markdown that can import Vue components:
 
 ```md
 # Support
@@ -83,20 +88,19 @@ import SupportPanel from '../components/SupportPanel.vue'
 <SupportPanel />
 ```
 
-Place it in navigation with an ordinary knowledge-map entry whose target is `artifact_ref: "site:support"`, setting `parent`, `title` and `order` as for any entry. Ask the Agent to place it: the map is changed with `context task adjust`, never by editing `src/knowledge-map.yaml` or its revision, and there is no second menu such as `site.nav` entries for these pages. Pages without an entry are still reachable directly, and several entries can point to one page.
+**Placing custom pages in navigation:** Ask the Agent to add a normal knowledge-map entry targeting `artifact_ref: "site:<key>"` (e.g., `site:support`). The map is always updated via `context task adjust` — never hand-edit `src/knowledge-map.yaml` or its revision, and don't invent parallel `site.nav` menus for custom pages. Unplaced custom pages remain directly reachable by URL, and multiple menu entries may point to one custom page.
 
-Custom pages are website-only and meant for presentation, such as a support page, an introduction or an entry to a tool: they are not approved pages and do not enter the knowledge package or LLM Docs. Knowledge belongs in pages — material from another team, such as a released knowledge package or a wiki, is registered as a [versioned source](../registering-sources/versioned-external-content.md) rather than copied into a custom page. Change formal pages through [revision](../review-and-revision/revising-a-page.md), not with a custom page.
+**Boundary with formal knowledge:** Custom pages are presentation-only (support forms, intros, tool launchers) and **never enter knowledge packages or LLM Docs**. Real knowledge belongs in approved pages — external team wikis or released packages should be registered as [versioned sources](../registering-sources/versioned-external-content.md), and edits to formal pages go through [revision](../review-and-revision/revising-a-page.md).
 
-The website build checks the internal links and anchors in custom pages and fails, listing them, when one has no target. A link to a heading uses the website's heading ID: lower case, with spaces and punctuation such as `.` or `_` turned into `-`, and a leading `_` when the ID starts with a digit (`3V架构` becomes `_3v架构`).
-
+**Link & anchor validation:** Builds verify every internal link and anchor in custom pages and fail with the full list of broken targets. Heading IDs are lowercased with spaces and punctuation (`.` / `_`) converted to `-`, plus a leading `_` when starting with a digit (e.g., `3V架构` → `_3v架构`).
 <!-- /context:section -->
 
 <!-- context:section id="theme" -->
 ## Colors and light/dark mode
 
-The first website build creates `src/site/theme.json` with the default light and dark palettes if it is missing; builds never overwrite your values, and deleting the file restores the defaults. Each `light` and `dark` object accepts `brand`, `accent`, `background`, `surface`, `text`, `mutedText` and `border` as hexadecimal colors; missing keys inherit defaults.
+The first website build scaffolds `src/site/theme.json` with default light and dark hex palettes if absent (subsequent builds never overwrite your file; delete it to reset defaults). Both `light` and `dark` accept `brand`, `accent`, `background`, `surface`, `text`, `mutedText`, and `border` (omitted keys inherit defaults).
 
-A package can override the shared file:
+Override per package in `src/index.ts` when needed:
 
 ```ts
 kbPackage({ site: { theme: {
@@ -104,13 +108,14 @@ kbPackage({ site: { theme: {
 } } })
 ```
 
-Precedence is built-in defaults, then `theme.json`, then the package's own theme. Offline [review reports](../review-and-revision/reading-review-reports.md) and Mermaid diagrams use the same colors. Custom components should read `--context-brand`, `--context-accent`, `--context-background`, `--context-surface`, `--context-text`, `--context-muted-text` and `--context-border` instead of hard-coding colors.
-
-Sites open in light mode regardless of the reader's system color scheme. A reader's light or dark choice is remembered for the whole origin, so all Context sites on one origin share it, and it is applied from the first paint, so pages don't flash the other scheme while loading.
+- **Precedence:** built-in defaults → `src/site/theme.json` → package `site.theme`.
+- Offline [review reports](../review-and-revision/reading-review-reports.md) and Mermaid diagrams automatically share the same palette.
+- In custom components, reference CSS variables (`--context-brand`, `--context-accent`, `--context-background`, `--context-surface`, `--context-text`, `--context-muted-text`, `--context-border`) instead of hard-coding hex colors.
+- Sites open in **light mode** by default regardless of OS color scheme; once a reader toggles dark/light mode, the preference persists origin-wide across all Context sites on that origin and applies before first paint without flashing.
 <!-- /context:section -->
 
 <!-- context:section id="check" -->
-## Building and checking
+## Pre-publish checklist
 
-Customization needs no new sources, Indexer work or review: edit and rebuild. A failed build keeps the previous output. Before publishing, preview the homepage, custom pages and floating panel on desktop and mobile, under a non-root address prefix, in dark mode and with keyboard navigation. Deploy only the website folder. For the base site options and deployment, see [Documentation Sites](documentation-sites.md).
+Theme and layout changes need no new sources, Indexers, or review — just edit and rebuild (failed builds preserve prior output). Before deploying the website folder, preview on **desktop + mobile**, under a **non-root URL prefix**, in **dark mode**, and with **keyboard navigation**. Base site setup & deployment: [Documentation Sites](documentation-sites.md).
 <!-- /context:section -->

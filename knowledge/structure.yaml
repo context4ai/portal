@@ -1,5 +1,5 @@
 schema_version: context.approved-structure.v1
-input_hash: sha256:9e3a325bdcc1482051443a9e97be7c1b44c29f02be32f48423437004831972a7
+input_hash: sha256:9b8f74c2ab0464bd71fe8e4b698a6ff73db52e8711ad96c847e8fcd79c077dd6
 articles:
   - article_id: a09e1db9-5ce1-4429-9d40-c4c8a6903c0a
     path: architecture/agent-graph/agent-graph-in-context.md
@@ -6808,6 +6808,50 @@ articles:
               start_line: 492
               end_line: 557
             content_digest: sha256:fdaac397e22eaca476171e1b9c1bc7c237840ff939045ec5baeae0fcd984569e
+      - id: llm-docs
+        references:
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 601
+              end_line: 608
+            content_digest: sha256:f37c0a002a0d075c355a2e903069cc02e9486bc3c19f5f3b008cda49157220d5
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 451
+              end_line: 455
+            content_digest: sha256:9fd0957d797045e384cd12e5ce6aef71106bc397f660e599bf202c952f48bd8d
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 601
+              end_line: 615
+            content_digest: sha256:e72d665a5d289729cfe414c84e9c8d1e719a82d1a5d4a8a713ef1a27c5a83539
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 190
+              end_line: 191
+            content_digest: sha256:4d8c3319d6d51ec62715ff2e0cf1ae25a3f3ca4224290e0026788713d8a29b6d
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 451
+              end_line: 470
+            content_digest: sha256:476489bc7c547c92c844d0e22be7de9f4b801afb2d16677b0a2ec5ff384c20da
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 616
+              end_line: 619
+            content_digest: sha256:8160e9c86c0f28ac0061fa3f6b24adfb8529a6cad26e9b6c496e8fbe657bad43
+          - source_ref: repo:20261012/context
+            locator:
+              path: packages/context/docs/guides/package-outputs.md
+              start_line: 614
+              end_line: 617
+            content_digest: sha256:d994e47b6f64cb0a8e5f7918ef56d7ae777a352e876744251ca78a2fc2e20f3a
   - article_id: dd3c374a-bcf7-4e9c-ba89-e83008198efa
     path: sop/outputs-and-sites/knowledge-packages.md
     collection: sop
@@ -6925,61 +6969,6 @@ articles:
             content_digest: sha256:cd95640d91f8072778dcf9eb4a33ea13ae3b4e1834d7410fe71099fa77d2ddd7
       - id: install
         references: []
-  - article_id: 1e9f9f30-d8b1-45e7-8092-ad23ddb784ee
-    path: sop/outputs-and-sites/llm-docs.md
-    collection: sop
-    visibility: public
-    sections:
-      - id: goal
-        references:
-          - source_ref: repo:20261012/context
-            locator:
-              path: packages/context/docs/guides/package-outputs.md
-              start_line: 601
-              end_line: 608
-            content_digest: sha256:f37c0a002a0d075c355a2e903069cc02e9486bc3c19f5f3b008cda49157220d5
-          - source_ref: repo:20261012/context
-            locator:
-              path: packages/context/docs/guides/package-outputs.md
-              start_line: 451
-              end_line: 455
-            content_digest: sha256:9fd0957d797045e384cd12e5ce6aef71106bc397f660e599bf202c952f48bd8d
-      - id: files
-        references:
-          - source_ref: repo:20261012/context
-            locator:
-              path: packages/context/docs/guides/package-outputs.md
-              start_line: 601
-              end_line: 615
-            content_digest: sha256:e72d665a5d289729cfe414c84e9c8d1e719a82d1a5d4a8a713ef1a27c5a83539
-          - source_ref: repo:20261012/context
-            locator:
-              path: packages/context/docs/guides/package-outputs.md
-              start_line: 190
-              end_line: 191
-            content_digest: sha256:4d8c3319d6d51ec62715ff2e0cf1ae25a3f3ca4224290e0026788713d8a29b6d
-      - id: standalone
-        references:
-          - source_ref: repo:20261012/context
-            locator:
-              path: packages/context/docs/guides/package-outputs.md
-              start_line: 451
-              end_line: 470
-            content_digest: sha256:476489bc7c547c92c844d0e22be7de9f4b801afb2d16677b0a2ec5ff384c20da
-          - source_ref: repo:20261012/context
-            locator:
-              path: packages/context/docs/guides/package-outputs.md
-              start_line: 616
-              end_line: 619
-            content_digest: sha256:8160e9c86c0f28ac0061fa3f6b24adfb8529a6cad26e9b6c496e8fbe657bad43
-      - id: freshness
-        references:
-          - source_ref: repo:20261012/context
-            locator:
-              path: packages/context/docs/guides/package-outputs.md
-              start_line: 614
-              end_line: 617
-            content_digest: sha256:d994e47b6f64cb0a8e5f7918ef56d7ae777a352e876744251ca78a2fc2e20f3a
   - article_id: d06659b7-7f4c-4aae-8a9a-0d5a9de20642
     path: sop/outputs-and-sites/multilingual-sites.md
     collection: sop

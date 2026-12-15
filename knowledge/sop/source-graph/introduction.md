@@ -9,76 +9,62 @@ timestamp: 2026-11-30T05:46:05.090Z
 # What Is Source Graph
 
 <!-- context:section id="purpose" -->
-**Context Source Graph lets people, scripts and AI Agents search and read code at an exact Git commit without cloning the repository.** Answers come back in milliseconds from a prepared index, and every result names the commit it was read from, so the same question gets the same evidence.
+**Context Source Graph lets people, scripts, and AI Agents search and read code at an exact Git commit without cloning the repository.** Queries answer in milliseconds from prebuilt indexes, and every result carries its exact commit SHA so citations stay 100% reproducible.
 
-It is open source and self-hosted. A public, read-only [live demo](https://context4ai.org/sourcegraph/) serves this site's own Context knowledge workspace, `context4ai/portal`, together with the source code of `context4ai/context`, `context4ai/sourcegraph` and `context4ai/agent-graph`, so you can try both code search and knowledge-first questions right away. The guides in this section cover connecting to an instance, using it with Context, and — for administrators — registering repositories, self-hosting, securing and operating it.
+It is open source and self-hosted. Try the anonymous read-only [live demo](https://context4ai.org/sourcegraph/) right now — it indexes `context4ai/portal` (this site's workspace) plus `context4ai/context`, `context4ai/sourcegraph`, and `context4ai/agent-graph`.
 <!-- /context:section -->
 
 <!-- context:section id="problem" -->
 ## The problem it solves
 
-An Agent answering a question about code usually needs a handful of exact lines, not a whole repository. Its work is many small, precise rounds of *search, then read* against code it does not have checked out. Cloning every repository into every Agent sandbox at the right revision is slow, and running `rg` or `git grep` over a checkout repeats the same full scan on every call.
-
-Source Graph moves that work ahead of the question: it keeps each registered repository mirrored and indexed in the background, so a query reads a prepared index instead of scanning a working tree. The gap widens as repositories grow.
+An Agent answering a code question rarely needs a full clone — it needs a few exact lines across many short *search → read* loops. Cloning full repos into every Agent sandbox is slow, and repeating `rg` or `git grep` rescans the working tree on every call. Source Graph moves mirroring and indexing into the background so queries read a prepared index instead.
 <!-- /context:section -->
 
 <!-- context:section id="what" -->
+## Key capabilities
 
-## What you get
-
-- **Fast search.** Indexed search typically completes in under 5 ms on the server; in the same region as its callers, a full request including the network stays well under 100 ms. On the demo, a literal search that takes `rg` about 61 ms over a local checkout returns in about 1 ms. [Pinned Search and Reads](../../architecture/source-graph/pinned-search-and-reads.md) explains where the speed comes from.
-- **Reproducible reads.** Any branch or tag of a registered repository resolves to one full commit before anything is read, so a search hit, the file it points to and a later diff describe the same snapshot. Branches and tags can be listed and searched by name, author, title or date, newest first, so an Agent can find the version a question is about.
-- **Ready for Agents.** The same operations — list repositories, find branches and tags, resolve a version, search, read one range or several, list a directory, diff two commits — are available on a website, an HTTP API, an MCP server and a command-line client. Any MCP client that speaks Streamable HTTP can connect, and anonymous access is read-only and limited to public repositories. Repositories can also be private, visible only to their creator, managers and administrators.
-- **Search without waiting for an index.** A commit that has no index yet is still searched — from the nearest index plus the files changed since, or by scanning its files — and the answer says so.
-- **Updates without a checkout.** Metadata-only diffs, raw file reads, recursive directory listings and an availability check for a commit and its paths let tools such as Context keep knowledge current without cloning.
-- **Tags, token scopes and manual updates.** Label repositories with tags, narrow personal tokens to tagged or non-public repositories, and register repositories that update only when asked.
-- **Snapshot retention.** Shallow synchronization of branch heads, snapshots of any commit prepared on demand and a storage budget per repository keep disk use predictable. When a repository reaches its capacity, its oldest snapshots are released first, while current branch heads and versions pinned in its settings are kept.
-- **Small footprint.** One process manages the Git mirrors, the search engine and background indexing. SQLite is the default database; PostgreSQL and MongoDB are supported.
-
+- **Millisecond search:** Typically `< 5 ms` server-side (`< 100 ms` round-trip in-region; on the demo, a literal query taking ~61 ms with local `rg` returns in ~1 ms — see [Pinned Search and Reads](../../architecture/source-graph/pinned-search-and-reads.md)).
+- **Commit-pinned reads:** Every branch/tag resolves to a full 40-char commit SHA before reading, so search hits, file reads, and diffs share one consistent snapshot (`refs` also lists/filters branches & tags newest-first).
+- **Four uniform interfaces:** Web UI, HTTP API, Streamable HTTP MCP, and CLI — all exposing the same operations, with public read-only anonymous access and private per-creator/manager/admin visibility.
+- **Zero-wait unindexed search:** Commits without their own index are still searchable via hybrid index+diff or live file scan (explicitly marked in results).
+- **Checkout-free updates:** Metadata-only diffs, raw reads, recursive listings, and commit/path availability checks let Context refresh knowledge without cloning.
+- **Tags, scoped tokens & retention budgets:** Tag repos, scope personal API tokens by tag/visibility, configure manual-only sync, and cap per-repo disk budgets (shallow branch heads + on-demand commit snapshots; oldest unprotected snapshots evict first).
+- **Tiny footprint:** Single process managing Git mirrors, search, and background indexing — SQLite by default, plus PostgreSQL or MongoDB.
 <!-- /context:section -->
 
 <!-- context:section id="context" -->
+## Optional performance upgrade for Context
 
-## A faster option for Context
+Context works out of the box without Source Graph (falling back to local checkouts or sparse partial clones). Connecting Source Graph is a **pure speed upgrade** — answer quality stays identical, while commit-pinned code reads drop from seconds to milliseconds ([Choose how Context reads code](connecting.md#choose-how-context-reads-code)).
 
-By default, Context reads the code behind an answer from a local repository or from a sparse partial clone of the cited commit, which takes time. When Source Graph is available, it reads the same code at the same commit much faster. Source Graph is a progressive enhancement for performance only: answering without it does not change answer quality. How to connect it and choose the reading mode is in [Connecting Agents, Scripts and the CLI to Source Graph](connecting.md#choose-how-context-reads-code).
-
-Source Graph also works without Context. When an instance holds a team's knowledge repository as well as its code, any MCP client can answer from both with nothing but a retrieval prompt; see [Querying Through MCP in Your Agent](../querying-knowledge/querying-via-mcp.md).
-
+Source Graph also stands on its own: pair its MCP endpoint with a short retrieval prompt to query a team's knowledge + code with zero Context installation ([Querying Through MCP in Your Agent](../querying-knowledge/querying-via-mcp.md)).
 <!-- /context:section -->
 
 <!-- context:section id="when" -->
-## When it is worth connecting
+## When to connect it
 
-Connect Source Graph when Agents or scripts regularly need code from repositories they do not have locally, when answers must cite an exact commit, or when the same repositories are queried many times a day. A local checkout remains simpler for code you are editing right now.
+Worth connecting when Agents or scripts frequently read repos they don't hold locally, when answers must cite exact commits, or when shared repos are queried heavily each day. (For code you are actively editing right now, a local checkout is simpler.)
 
-Source Graph is a text search and reading service at fixed revisions. Each instance owns its mirrors and indexes on local disk; it scales by giving instances disjoint sets of repositories, not by running replicas over the same data.
+> **Scaling model:** Each instance owns its mirrors and indexes on local disk; scale horizontally by assigning disjoint repository sets across instances rather than sharing storage across replicas.
 <!-- /context:section -->
 
 <!-- context:section id="start" -->
+## Get started in 3 steps
 
-## Start in three steps
-
-1. **Try the live demo.** Open [https://context4ai.org/sourcegraph/](https://context4ai.org/sourcegraph/) and search or read code in the browser; no account is needed.
-2. **Connect your Agent.** Open the site's **Connect** page and copy the configuration for your Agent host. [Connecting Agents, Scripts and the CLI to Source Graph](connecting.md) covers MCP, HTTP, the CLI and credentials; `npm i -g @c4a/sourcegraph` installs the CLI and `npx skills add context4ai/sourcegraph --skill sourcegraph` the Agent Skill. To ask questions of this site's knowledge straight away, follow [Querying Through MCP in Your Agent](../querying-knowledge/querying-via-mcp.md).
-3. **Run your own instance for your repositories.** Start it with Docker, add Google or GitHub sign-in, and the first verified user becomes the administrator who registers repositories. [Ops: Self-Hosting Source Graph](self-hosting.md) and [Registering and Managing Repositories](registering-repositories.md) walk through both.
-
+1. **Explore the live demo:** Open [https://context4ai.org/sourcegraph/](https://context4ai.org/sourcegraph/) — no login needed.
+2. **Connect your Agent or terminal:** Copy your host config from the site's **Connect** page ([Connecting Agents, Scripts and the CLI](connecting.md)), install the CLI (`npm i -g @c4a/sourcegraph`), and add the Skill (`npx skills add context4ai/sourcegraph --skill sourcegraph`). Or try zero-install MCP Q&A right away ([Querying Through MCP](../querying-knowledge/querying-via-mcp.md)).
+3. **Self-host for your own repos:** Start with Docker, configure Google/GitHub sign-in (first verified user becomes admin), and register repos ([Ops: Self-Hosting Source Graph](self-hosting.md) · [Registering and Managing Repositories](registering-repositories.md)).
 <!-- /context:section -->
 
 <!-- context:section id="next" -->
-
 ## Where to go next
 
-| To… | Read |
+| Goal | Read |
 | --- | --- |
-| Connect your Agent, a script or the CLI | [Connecting Agents, Scripts and the CLI to Source Graph](connecting.md) |
+| Connect an Agent, script, or CLI | [Connecting Agents, Scripts and the CLI to Source Graph](connecting.md) |
 | Let Context read cited code without cloning | [Choose how Context reads code](connecting.md#choose-how-context-reads-code) |
-| Answer from a team's knowledge and code in any MCP client | [Querying Through MCP in Your Agent](../querying-knowledge/querying-via-mcp.md) |
-| Add repositories and monorepo path groups | [Registering and Managing Repositories](registering-repositories.md) |
-| Deploy and configure your own instance | [Ops: Self-Hosting Source Graph](self-hosting.md) |
-| Set up sign-in and decide who can read | [Ops: Sign-in and Permissions](authentication-and-access-control.md) |
-| Watch health and jobs, and fix common errors | [Ops: Day-to-Day Operations](operations.md) |
-| Understand how the service is built | [Architecture Overview](../../architecture/source-graph/overview.md) and [Pinned Search and Reads](../../architecture/source-graph/pinned-search-and-reads.md) |
-| Look up routes, tools, flags and settings | [HTTP and MCP](../../product/reference/source-graph/http-and-mcp.md), [CLI](../../product/reference/source-graph/cli.md), [Query Syntax](../../product/reference/source-graph/query-syntax.md) and [Configuration](../../product/reference/source-graph/configuration.md) |
-
+| Query knowledge + code from any MCP client | [Querying Through MCP in Your Agent](../querying-knowledge/querying-via-mcp.md) |
+| Register repositories & monorepo path groups | [Registering and Managing Repositories](registering-repositories.md) |
+| Self-host, secure & operate an instance | [Self-Hosting](self-hosting.md) · [Sign-in & Permissions](authentication-and-access-control.md) · [Operations](operations.md) |
+| Architecture & API references | [Overview](../../architecture/source-graph/overview.md) · [HTTP & MCP](../../product/reference/source-graph/http-and-mcp.md) · [CLI](../../product/reference/source-graph/cli.md) · [Query Syntax](../../product/reference/source-graph/query-syntax.md) · [Configuration](../../product/reference/source-graph/configuration.md) |
 <!-- /context:section -->

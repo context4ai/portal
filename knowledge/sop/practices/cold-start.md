@@ -9,9 +9,9 @@ timestamp: 2026-10-14T10:24:19.082Z
 # Cold-Starting a Knowledge Base
 
 <!-- context:section id="goal" -->
-A first knowledge base rarely starts from a clean source list. There are hundreds or thousands of wiki pages, some current, some years old, some only weekly reports, and nobody is sure which ones still hold. Registering all of them and asking for articles produces a large, uneven site that copies the noise along with the knowledge.
+Most first knowledge bases don't start from a tidy source list — they start from hundreds or thousands of mixed-quality wiki pages, outdated specs, and weekly notes. Registering everything blindly copies noise straight into your knowledge base.
 
-The approach that works is: **screen the sources first, settle the structure next, write last.** Everything on this page is something you ask the Agent to do in the first conversation; the Agent then researches, reports and stops for your decision before any article is written.
+**The rule that works:** **screen sources first, settle structure second, write last.** Everything below is simply what you ask the Agent to do in your opening conversation; the Agent researches, presents a PLAN, and waits for your sign-off before drafting a single page.
 
 ```mermaid
 flowchart LR
@@ -24,69 +24,73 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="explore" -->
-## Explore before registering
+## 1. Explore before registering
 
-1. Let the Agent load the Context Skill first, so it knows what the work is and how the workflow runs.
-2. Give it the code repositories to explore. A plain read-only clone is enough; nothing needs to be registered or captured yet.
-3. Then give it a batch of documents or a wiki range, and ask it to find which documents relate to the code, and to screen them by relevance and how recently they were updated.
-4. Once the scope is clear, discuss what the result should look like: the first, second and third levels of the site, and which articles go where.
+1. **Load Context first** so the Agent knows the workflow rules.
+2. **Explore code read-only:** point the Agent at your code repositories (a plain read-only clone is enough — no registration or capture yet).
+3. **Screen documents against code:** pass a document batch or wiki subtree and ask the Agent to match docs to code, evaluating relevance and recency.
+4. **Agree on target shape:** align on levels 1–3 of the site navigation and which articles belong under each group.
 
-You end up with a **source** description and a **target** description — what goes in and what should come out. That pair is the prompt for the rest of the work, and you adjust it as you see results.
+This produces a matched **source specification** + **target specification** that anchors the entire project.
 
-For scopes above 30 documents or across two or more repositories the Agent works in [planning mode](../planning-and-production/planning-large-projects.md): research happens in temporary storage, a `PLAN-*.md` report waits for your approval, and above 100 or 500 documents it confirms the scope with you before going further. Large wiki trees are covered in [Lark Documents](../registering-sources/lark-documents.md).
+> For scopes above 30 documents or two or more repositories, the Agent automatically switches to [staged planning](../planning-and-production/planning-large-projects.md) (`PLAN-*.md` in scratch storage, with scope checks at >100 and >500 docs). For large Lark wiki trees, see [Lark Documents](../registering-sources/lark-documents.md).
 <!-- /context:section -->
 
 <!-- context:section id="screen" -->
-## Screen and decide each source group
+## 2. Screen and adjudicate each source group
 
-Ask the Agent to judge each group of sources on the same dimensions:
+Ask the Agent to score every group of documents across six consistent dimensions:
 
-| Dimension | What to look at |
+| Dimension | Question to answer |
 | --- | --- |
-| Relevance | Does it answer the readers' questions, and does the code have a matching module, interface or configuration? |
-| Reader fit | Is it written for the same readers and the same scope as this knowledge base? |
-| Authority | Is it a baseline or formal document, or a second-hand summary, personal note or process record? |
-| Recency | When was it last updated? A signal only, never a verdict on its own. |
-| Verifiability | Can its key claims be checked against code or another formal source? |
-| Conflict | Does it contradict the baseline document or the code, and if so which one wins and why? |
+| **Relevance** | Does it answer reader questions and match real modules, APIs, or configs in code? |
+| **Reader fit** | Is it written for the same audience and scope as this knowledge base? |
+| **Authority** | Is it an authoritative baseline/formal doc, or a secondhand summary, personal note, or process log? |
+| **Recency** | When was it last edited? Treat as a **signal only**, never an automatic verdict. |
+| **Verifiability** | Can key claims be verified against code or another formal source? |
+| **Conflict** | Does it contradict the baseline doc or code — and if so, which wins and why? |
 
-Each group then gets one decision: **adopt**, **supporting**, **evidence only**, **exclude** or **to confirm**. Exclusions are listed with their reason; nothing is dropped silently.
+Every group receives one explicit verdict: **adopt**, **supporting**, **evidence only**, **exclude**, or **to confirm** — exclusions always carry a reason so nothing disappears silently.
 
-Dates, titles, archive locations and polished writing do not prove that a document is authoritative or obsolete. The Agent compares substance, audience and applicability, and an old decision or procedure may still answer a reader's question. When you offer filters such as "updated within the last one or two years", state the cutoff date and keep exceptions explicit, for example "except top-level designs".
+> **Don't judge by metadata alone:** Dates, polished prose, or archive folders never prove authority or obsolescence by themselves. When giving recency filters (e.g., *"skip docs untouched for 365 days"*), specify the exact cutoff date and explicit exceptions (e.g., *"except top-level designs"*).
 <!-- /context:section -->
 
 <!-- context:section id="baseline" -->
-## Name a baseline and record conflicts
+## 3. Name a baseline and log conflicts
 
-If one document is the current, authoritative description of the domain, say so. Within its scope it takes precedence. When another document, or the code, disagrees with it, ask for the decision and its reason to be recorded instead of letting the newest date win.
+If one document is the authoritative source of truth for a domain, name it explicitly. Within its scope it takes precedence; whenever another document or the code disagrees, ask the Agent to record both the verdict and its rationale rather than letting the newest timestamp win by default.
 
-When an article keeps a historical practice next to the current one, it states where each applies — version, period or region — and which replaced which. It does not merge the two silently.
+When an article preserves a historical practice alongside the current one, it states exact applicability (version, time period, or region) and what replaced what — never merging the two silently.
 <!-- /context:section -->
 
 <!-- context:section id="structure" -->
-## Settle the structure before writing
+## 4. Settle structure before writing
 
-Before any article is written, agree on the reader-facing structure: the first-, second- and third-level directories and the list of articles in each. Ask for it in the PLAN, or in the [work-start report](../planning-and-production/start-reports.md) for a smaller task. An existing site whose structure already works can serve as the model.
+Agree on the reader-facing hierarchy (**levels 1–3** plus the article list in each) inside the PLAN — or in the [work-start report](../planning-and-production/start-reports.md) for smaller tasks. You can point to an existing site whose layout already works well as a reference.
 
-Keep source and result separate. Originals, diagrams and version information stay as evidence; articles are organized around reader tasks. Articles should not overlap: each covers its own question and links to the others, rather than one article per source document.
+Keep **source layout** and **reader layout** separate: originals, diagrams, and versions stay as evidence, while articles are organized around reader tasks with minimal overlap (one question per page, linked together — never one page per source doc).
 <!-- /context:section -->
 
 <!-- context:section id="raw" -->
-## Where raw material goes
+## Where raw research material belongs
 
-During research it is natural to collect originals in a `raw/` folder with a YAML list of document links. That is a useful evidence inventory, but do not let it become a second source system:
+Collecting originals in a `raw/` directory with a YAML link manifest during research is helpful, but avoid letting it turn into a parallel source system:
 
-- material whose conclusions must stay traceable is registered as a Context source and captured with a snapshot;
-- content readers only need to jump to is declared in `imports.yaml` as an [external entrance](../registering-sources/external-entrances.md);
-- a `raw/` folder keeps only hand-collected evidence that cannot be captured reliably, labelled with its origin, retrieval time, version, status and what it replaces.
+| Material type | Where it belongs |
+| --- | --- |
+| Claims that must stay source-traceable | Register as a formal Context source and capture a snapshot |
+| Links readers only need to jump out to | Declare in `imports.yaml` as an [external entrance](../registering-sources/external-entrances.md) |
+| Hand-collected evidence that can't be reliably captured | Keep in `raw/` labeled with origin, retrieval time, version, status, and what it replaces |
 
-Code depth follows the same idea: index terms, locations and contracts, and read implementation on demand. See [Knowledge for Agents](../../architecture/knowledge/knowledge-for-agents.md).
+Keep code indexing light too: index terms, file locations, and contracts; read deep implementation on demand ([Knowledge for Agents](../../architecture/knowledge/knowledge-for-agents.md)).
 <!-- /context:section -->
 
 <!-- context:section id="case-business" -->
-## Example 1: adding business knowledge to an engineering knowledge base
+## Example 1: adding business rules to an engineering knowledge base
 
-A frontend team's knowledge base already had more than two hundred engineering articles. The team wanted a layer of business rules that cannot be read from code, taken from a document space with thousands of nodes. The opening message:
+**Situation:** A frontend team already had 200+ engineering articles and wanted to layer in business rules (unreadable from code alone) drawn from a space with thousands of wiki nodes.
+
+**Opening prompt:**
 
 ```text
 Look at every document under the <area A>, <area B>, <onboarding> and <technical designs> subtrees of the
@@ -103,7 +107,9 @@ Write me a research plan first: the screening steps, the decision and destinatio
 relation to existing knowledge and how the directory should change. Do not start production before I approve it.
 ```
 
-The PLAN that came back recorded the screening funnel — thousands of nodes in the space, several hundred in the named subtrees, under two hundred after excluding by title, type, update time and content type, and nearly all of those retrieved and read. Each document was then judged *full text* (business definitions, rules or states not visible in code), *key rules only* (designs or SOPs, keeping only conclusions backed by code or constraints missing from it), *index only* (navigation pages or content covered elsewhere, linked as further reading) or *excluded* with a reason. The PLAN also spot-checked two conclusions against code — one "currently effective" rule was computed differently in code — graded sources from originals down to earlier LLM inferences, set the rule that code wins on a conflict with the old wording noted, proposed a navigation-only restructuring, split the work into seven stages of at most 30 sources, and listed the decisions it needed. The reply:
+**What the PLAN returned:** A clear screening funnel (thousands of nodes → several hundred in named subtrees → under 200 after filtering by title, type, recency, and content type → nearly all read). Every doc was classified as *full text*, *key rules only*, *index only*, or *excluded* (with reason). Spot-checking two "active" rules against code caught one discrepancy, established a source-authority hierarchy (code wins over stale doc wording), proposed a navigation-only restructuring, split work into 7 stages of ≤ 30 sources, and surfaced open decisions.
+
+**Follow-up steering reply:**
 
 ```text
 The directory proposal is fine, but keep the top-level name and split "events" and "incentives" at the
@@ -113,9 +119,11 @@ I will ask them. Leave the personal notes out for now. Run the rest as planned, 
 <!-- /context:section -->
 
 <!-- context:section id="case-domain" -->
-## Example 2: a new domain knowledge base
+## Example 2: building a new domain knowledge base
 
-An infrastructure direction — traffic access, in this example — needed a knowledge base for the engineers of XXXX business first, later backing a knowledge Bot and operations Skills. The sources were several wiki ranges of mixed age, operations docs in the project, a team-maintained LLM Wiki, installed operations Skills, and infrastructure background scattered across all of them. The opening message:
+**Situation:** An infrastructure team (traffic access) needed a knowledge base for business engineers first, later powering a knowledge Bot and operations Skills — combining mixed-age wikis, repo ops docs, a team LLM Wiki, installed ops Skills, and scattered infra context.
+
+**Opening prompt:**
 
 ```text
 I want a knowledge base for traffic access. The first readers are XXXX business engineers; later it will
@@ -138,7 +146,9 @@ Research thoroughly: retrieve the originals and summarize the evidence, then pro
 structure and each article's content as a PLAN. I will review it before anything is written. Use <existing site> as a structural reference.
 ```
 
-Expect the PLAN to contain the retrieved scope and counts; each source's role and its relation to the baseline, the code and the LLM Wiki, with the reason for every conflict decision; a three-level structure and article list — for example domain overview and terms, access paths, infrastructure and deployment constraints, a catalog of the first services and access and troubleshooting guides; the boundary with the operations Skills; stages and open decisions. The reply:
+**What the PLAN returned:** Retrieved counts and scope; each source's role relative to baseline C, code, and the LLM Wiki with explicit conflict rulings; a three-level hierarchy (domain overview/glossary, access paths, infra/deployment constraints, initial service catalog, access & troubleshooting guides); clear boundaries with ops Skills; staged delivery; and open decisions.
+
+**Follow-up steering reply:**
 
 ```text
 The structure is mostly fine. Do the service catalog for the first 3 services only and move the rest to a
@@ -148,5 +158,5 @@ preconditions, decision path and stop conditions, and leave the queries to the S
 conflicts with the baseline in two places, the baseline wins; note it in the articles.
 ```
 
-After approval the stages run through the normal workflow, each with its own review. The habits that keep the result on track are in [Best Practices](best-practices.md).
+Once approved, each stage executes through the normal review workflow. For day-to-day habits that keep quality high, see [Best Practices](best-practices.md).
 <!-- /context:section -->

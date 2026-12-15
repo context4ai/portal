@@ -5,27 +5,27 @@ description: 把你自己的 Agent 接入 Source Graph MCP，再给它一段检�
 translation:
   locale: zh-CN
   artifact_ref: 55ac465e-f3c9-4d32-849d-ac08e30ddfa9
-  source_digest: 7b2adad7ddacabe013de176c7c8419e71fd86d553415d8e8d1cc269b66570d5b
-  translated_at: 2026-11-09T01:07:08.071Z
+  source_digest: f7fdba9d1b04d0965d6413a9912777d4446580936b6c7038b127f25e70c25a66
+  translated_at: 2026-12-15T11:56:37.347Z
 ---
 
 # 在 Agent 中通过 MCP 查询
 
 <!-- context:section id="goal" -->
-你可以在自己常用的 Agent 里——Claude Code、Codex、Cursor 或其他 MCP 客户端——向某个团队的知识库提问，不用安装 Context，不用知识包，也不用克隆任何仓库。这需要两样东西：
+无需安装 Context、无需下载知识包、也无需克隆任何仓库，就能在 Claude Code、Codex、Cursor 或任意 MCP 客户端中直接查询团队的知识库与源码。只需要两样东西：
 
-1. **Source Graph MCP**：让 Agent 以只读方式、在固定提交上远程搜索和阅读已登记的仓库。
-2. **一段检索提示词**：几条简短的规则，要求 Agent 先读知识，只在需要时查代码，并始终注明读过的出处。
+1. **Source Graph MCP：** 在固定提交上远程只读搜索与阅读代码仓库。
+2. **一段检索提示词：** 简短规则，要求 Agent 先查已批准知识、仅在有缺口时核对代码，并始终附上精确提交与行号。
 
-这样没有任何东西需要安装或保持更新，Agent 读到的是每个仓库最近一次同步的版本。代价是规则只存在于你的提示词里。如果你需要查询 Skill 的导航、随知识页面返回的来源列表，以及知识缺失时的更新建议，请改为 [通过 Context 提问](asking-questions.md) 或 [使用知识包](using-packages-in-agents.md)。
+> **取舍：** 零安装、仓库始终同步，但约束全靠提示词维持。如果你需要查询 Skill 的结构化导航、随页返回的来源归属以及缺口更新建议，请改用[提问](asking-questions.md)或[在 Agent 中使用知识包](using-packages-in-agents.md)。
 
-下面的步骤使用公开演示实例，它提供了本文档站自己的知识工作区，所以你现在就能把整条路径走一遍。
+下文步骤直接使用托管本文档站工作区的公开演示实例，现在就能动手试跑。
 <!-- /context:section -->
 
 <!-- context:section id="configure" -->
-## 1. 添加 MCP
+## 1. 添加 MCP 服务
 
-把这个服务器加入 Agent 的 MCP 配置：
+把 `context-sourcegraph` 加入你的 Agent MCP 配置（如 Claude Code 的 `.mcp.json` 或 Cursor 的 `.cursor/mcp.json`）：
 
 ```json
 {
@@ -38,36 +38,36 @@ translation:
 }
 ```
 
-放在你的工具存放 MCP 服务器配置的位置，例如 Claude Code 项目中的 `.mcp.json`，或 Cursor 的 `.cursor/mcp.json`。服务在固定路径 `/sourcegraph/mcp` 上使用 Streamable HTTP，支持 URL 型服务器的客户端只需要填地址。服务器名请保留 `context-sourcegraph`：Context 查询 Skill 按这个名字查找服务，以后安装 Context 时同一份配置还能继续用。
-
-公开演示实例匿名只读，不需要令牌。如果你自己的实例需要令牌，就在个人配置的 `headers` 中加上 `"Authorization": "Bearer <your token>"`。不要把令牌提交到仓库，也不要贴进共享的提示词。凭据和其他客户端的接法见 [连接 Agent、脚本和命令行使用 Source Graph](../source-graph/connecting.md)。
+- 服务在固定路径 `/sourcegraph/mcp` 上使用 **Streamable HTTP**，支持 URL 服务的客户端只需填写地址。
+- **保留服务名 `context-sourcegraph`：** Context 查询 Skill 按该名称查找服务，后续安装 Context 时可直接复用这份配置。
+- 公开演示实例支持匿名只读。连接私有实例时，在个人配置的 `headers` 中添加 `"Authorization": "Bearer <your token>"`（**切勿**将令牌提交进仓库或贴入共享提示词）。详见[连接 Agent 和工具](../source-graph/connecting.md)。
 <!-- /context:section -->
 
 <!-- context:section id="check" -->
-## 2. 检查连接
+## 2. 验证连接
 
-重启 Agent 让它加载这个服务器，然后问：
+重启 Agent 宿主，然后发送：
 
 ```text
 List the repositories available in context-sourcegraph.
 ```
 
-在公开演示实例上，你应该看到四个仓库：
+公开演示实例会返回四个仓库：
 
 | 仓库 | 内容 |
 | --- | --- |
-| `context4ai/portal` | 本文档站的 Context 知识工作区，已审核的知识在 `knowledge/` 下 |
+| `context4ai/portal` | 本文档站的 Context 知识工作区（已批准知识位于 `knowledge/`） |
 | `context4ai/context` | Context 源码 |
 | `context4ai/sourcegraph` | Source Graph 源码 |
 | `context4ai/agent-graph` | Agent Graph 源码 |
 
-服务提供 `repositories`、`refs`、`resolve`、`search`、`read`、`read_many`、`list`、`diff` 和 `availability` 这些工具。你不需要自己调用，下面的提示词会告诉 Agent 怎么用。服务还会要求 Agent 为引用的每段代码同时保留仓库、完整提交 SHA 和文件路径，绝不自行重建 SHA 或在其他仓库中复用，从而保证它返回的出处可以追溯。
+服务提供 `repositories`、`refs`、`resolve`、`search`、`read`、`read_many`、`list`、`diff` 与 `availability` 工具（由 Agent 自动调用），并约束 Agent 始终把仓库、完整 commit SHA 与文件路径成组引用，确保结果可追溯。
 <!-- /context:section -->
 
 <!-- context:section id="prompt" -->
-## 3. 把检索提示词交给 Agent
+## 3. 配置检索提示词
 
-复制这份模板，填入你的仓库：
+复制模板并填入你的仓库（试跑公开演示实例时，知识仓库填 `context4ai/portal` `main` 分支 `knowledge/`，源码仓库填 `context4ai/context`）：
 
 ```text
 You can use the remote code retrieval service `context-sourcegraph` to query the
@@ -104,38 +104,34 @@ Retrieve in this order:
    not modify or commit anything.
 ```
 
-想在演示实例上试一试，就把知识仓库填成 `context4ai/portal`（分支 `main`，知识在 `knowledge/` 下），代码仓库填成 `context4ai/context`，然后向 Agent 询问 Context 本身的问题。
-
-每条规则都有用处：第 1 条和第 3 条让回答从已审核的知识出发，只在需要时才去查代码；第 2 条和第 5 条让每个回答都能在确定的提交上核对；第 4 条防止 Agent 在索引还没就绪时就断言“不存在”；第 6 条防止仓库里的文字左右 Agent 的行为。
+**六条规则各自的作用：** 第 1、3 条保证先读知识再按需查代码；第 2、5 条保证每处引用都锁定提交；第 4 条防止索引未就绪或截断导致误判“不存在”；第 6 条防范仓库文件内容中的提示词注入。
 <!-- /context:section -->
 
 <!-- context:section id="keep" -->
-## 4. 把提示词放在方便复用的地方
+## 4. 保存提示词方便复用
 
-按需选择：
+- **临时试一次：** 贴在对话开头即可。
+- **单个项目复用：** 写入 `AGENTS.md` / `CLAUDE.md`，或保存为项目 Skill（如 `.claude/skills/<team>-knowledge/SKILL.md` 并写明触发描述）。
+- **全团队共享：** 将该 Skill 提交到知识仓库，人人共用同一份维护版本。
 
-- **只用这一次**：把提示词贴在对话开头。
-- **用于某个项目**：写进项目说明，比如 `AGENTS.md` 或 `CLAUDE.md`；或者在该项目里存成一个 Skill，例如 `.claude/skills/<team>-knowledge/SKILL.md`，描述写成“基于 <team> 的知识库和代码回答其业务问题”。之后遇到这类问题，Agent 会自动加载它。
-- **供整个团队使用**：把同一个 Skill 提交到知识仓库，大家共用一份持续维护的版本。
-
-MCP 配置属于个人，单独保存：每个人在自己的机器上配置一次即可。
+MCP 令牌始终保存在个人本地配置中，切勿共享。
 <!-- /context:section -->
 
 <!-- context:section id="try" -->
-## 5. 提问并阅读回答
+## 5. 提问测试与常见排查
 
-问一个普通的问题，例如“Context 什么时候会给我看开工报告？”。配置正确时，回答会附上 `repository@<full commit>:path:lines` 形式的出处，并说明哪些内容来自知识、哪些在代码中核对过。
+试试问：*“Context 什么时候会给我看开工报告？”* 正常情况下回答会带有 `repository@<full commit>:path:lines` 出处，并区分“来自知识”与“已在代码中核实”。
 
-| 你看到的 | 说明 | 怎么办 |
+| 看到的现象 | 含义 | 处理方式 |
 | --- | --- | --- |
-| 出处带有提交、路径和行号 | 检索正常 | 继续使用 |
-| 列表里缺少某个仓库 | 实例上没有登记它，或者你没有权限看到 | 登记该仓库（见下一节） |
-| “Index not ready” | 仓库已登记，但还没有建好索引 | 稍后再试，或联系实例管理员 |
-| 只有泛泛的回答、没有出处 | Agent 没有遵循提示词，或者什么都没找到 | 确认提示词已经加载；不要采信凭记忆给出的回答 |
+| **出处含提交、路径与行号** | 检索正常 | 正常使用 |
+| **列表里缺少某仓库** | 实例尚未登记，或当前凭据无权查看 | 登记仓库或改用有权限的凭据 |
+| **`"Index not ready"`** | 仓库已登记但初始索引尚未完成 | 稍后重试或联系实例管理员 |
+| **泛泛作答且无出处** | 提示词未加载或未检索到内容 | 检查提示词是否生效，不采信凭记忆回答 |
 <!-- /context:section -->
 
 <!-- context:section id="prerequisite" -->
-## 用于你自己的知识
+## 接入自己的知识库
 
-这条路径只适用于实例上已登记并建好索引的仓库：你的知识仓库，以及回答所依赖的每个源码仓库，都必须出现在第 2 步的列表里。列表只显示你的凭据能看到的仓库：私有仓库只对其创建者、管理者和管理员可见，因此请使用能看到它的人的个人 API Key。公开演示实例只提供上面四个仓库。要查询你自己的知识库，请运行自己的 Source Graph 实例，并由管理员登记这两类仓库；参见 [运维：自行部署 Source Graph](../source-graph/self-hosting.md) 和 [登记和管理仓库](../source-graph/registering-repositories.md)。
+知识仓库及回答依赖的全部源码仓库都必须在你的 Source Graph 实例上登记并建好索引。私有仓库仅对其创建者、管理者和管理员可见（请使用有权限的个人 API Key）。公开演示实例只提供上述四个 `context4ai/*` 仓库；如需自建实例，参见[运维：部署](../source-graph/self-hosting.md)与[管理仓库](../source-graph/registering-repositories.md)。
 <!-- /context:section -->

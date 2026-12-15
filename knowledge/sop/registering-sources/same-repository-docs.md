@@ -9,7 +9,7 @@ timestamp: 2026-10-19T18:48:05.928Z
 # Linking Existing Docs and Skills
 
 <!-- context:section id="goal" -->
-Many projects already keep documentation and Agent Skills next to their code, for example under `docs/` and `.agents/skills/`, and update them with every change. When the knowledge workspace lives in the same Git repository, there is no need to produce that material again as knowledge. Register it as **repository content** instead: the originals stay where they are and keep evolving with the project, and Context references them directly — knowledge links to them and can cite them as evidence — without copying their text.
+If your project already maintains docs and Agent Skills alongside code (e.g., `docs/` and `.agents/skills/`) in the **same Git repository** as the knowledge workspace, don't duplicate them into knowledge. Register them as **repository content**: the originals stay in place evolving with every PR, while Context links to and cites them directly without copying prose.
 
 ```mermaid
 flowchart LR
@@ -20,62 +20,71 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="boundaries" -->
-## When to use something else
+## When to pick a different option
 
-- **Another repository or an externally installed Skill** is not repository content. Declare it as an [External Entrance](external-entrances.md).
-- **Rewriting selected documents for a particular audience** is ordinary production: register those documents as a [document source](document-directories.md) and let the Agent write and you review the pages. Repository content is never mirrored wholesale into knowledge.
+| Need | Use instead |
+| --- | --- |
+| **Another repository or third-party installed Skill** | [External Entrances](external-entrances.md) |
+| **Rewriting docs for a different audience** | [Document Directories](document-directories.md) (standard production & review — repository content is never mirrored wholesale) |
 <!-- /context:section -->
 
 <!-- context:section id="register" -->
-## Register
+## Registering repository content
 
-Ask in your Agent:
+Run in your Agent:
 
 ```text
 /c4a:context-repo-content Register docs/ and .agents/skills as repository content.
 ```
 
-In Cursor, use `/c4a-context-repo-content`. The `context-repo-content` Skill looks only at the project's tracked README, `docs/` and Skill directories. It proposes the useful directories rather than every Markdown file, skips installed third-party Skills, and records your choice in the knowledge workspace. A file added later inside a registered directory needs no new registration. Registering does not start production, update knowledge, build, publish or commit. The same Skill can also create or edit those project documents in place.
+In Cursor, use `/c4a-context-repo-content`. The `context-repo-content` Skill inspects only tracked READMEs, `docs/`, and authored Skill folders (proposing useful directories rather than every stray Markdown file, and skipping installed third-party Skills).
+
+- Files added later inside a registered folder are picked up automatically without re-registration.
+- Registering never starts production, updates knowledge, builds, publishes, or commits.
+- The same Skill can also create or edit those project docs in place.
 <!-- /context:section -->
 
 <!-- context:section id="cite" -->
-## How knowledge uses it
+## How knowledge uses registered content
 
-- **Links.** A page can link to an original. The build turns the link into a link to the file in the code repository when one is available, otherwise a plain location.
-- **Evidence.** A page can cite an original like any other source. The citation records the commit, path and line range it read; text that was not yet committed is marked as such.
-- **Production.** Document Indexers read registered content as bounded supporting evidence; they do not turn it into a parallel set of pages.
+- **Links:** Pages link directly to originals; builds rewrite links to the repository's web URL when available (or a plain path otherwise).
+- **Evidence:** Pages cite originals just like any other source — recording commit, file path, and line range (uncommitted text is explicitly marked).
+- **Supporting context during production:** Document Indexers read registered content as bounded supporting evidence without generating a parallel copy.
 <!-- /context:section -->
 
 <!-- context:section id="page" -->
-## What the package and site contain
+## What appears in packages and sites
 
-The package does not contain the registered documents or Skill scripts. It can carry an entrance page (one per group when groups are used) with:
+The built package does **not** embed copies of the registered docs or Skill scripts. Instead, it can include an **entrance page** (one per group if grouped) containing:
 
-- the group's README, its relative links rewritten to the repository's web address;
-- a table of the registered Skills, with their names, descriptions and links to the originals.
+- The group's `README` (with relative links rewritten to the repository's web address)
+- A table of registered Skills (names, descriptions, and links to originals)
 
-A new knowledge workspace that already has registered repository content includes this page in the package. Ask the Agent if you also want it shown on the website, and review the README before exposing it.
+New workspaces with registered repository content include this entrance page in the package by default. Ask the Agent if you also want it surfaced on the website — and review the README first before exposing it.
 
-Agents working in the same repository read the originals directly. People and Agents who install the package elsewhere see the entrance page and its links, and need access to the repository to read the full text.
+> **Local vs. remote readers:** Agents working in the same repository read originals directly; readers installing the package elsewhere see the entrance page links and need repository access to read full files.
 <!-- /context:section -->
 
 <!-- context:section id="updates" -->
 ## When the originals change
 
-The originals keep evolving with the project, and editing them never starts a knowledge update by itself. When pages that link to or cite them may be affected, ask `/c4a:context` to check the impact of the changed repository content. The update compares the cited regions of documents and the whole directory of each Skill, and reopens only the affected sections.
+Editing original docs or Skills never triggers a knowledge update automatically. When a change may affect pages that link to or cite them, ask `/c4a:context` to check impact — Context compares cited regions of docs and the full directory of each Skill, reopening only affected sections.
 <!-- /context:section -->
 
 <!-- context:section id="registry" -->
-## Where the registration lives
+## Where registration files live
 
-The Skill keeps the registration in `repo-content.yaml` at the knowledge workspace root, with paths relative to the Git root, and you can ask it to group entries or skip files inside one. Next to it, `repo-content/` is a view of the originals, not a second place to edit; edit the originals. Where these files sit among the other workspace files is shown in [The Context Knowledge Workspace](../../product/getting-started/knowledge-workspace.md); what the Skill does and does not do is listed in the [Skills](../../product/reference/context/skills.md) reference.
+- **`repo-content.yaml`** (workspace root): stores repo-relative registrations, optional groups, and per-entry exclusions.
+- **`repo-content/`**: a read-only view of the originals — **always edit the originals, never the view**.
+
+See [The Context Knowledge Workspace](../../product/getting-started/knowledge-workspace.md) for layout details and [Skills](../../product/reference/context/skills.md) for exact Skill boundaries.
 <!-- /context:section -->
 
 <!-- context:section id="fix" -->
-## When something is wrong
+## Fixing invalid registrations
 
-- If the registration is invalid, the Agent reports it when it checks the workspace, and the build stops before replacing existing outputs. Ask the Agent to correct the registration rather than repair the view again.
-- Repairing the view is suggested only when it is missing or points to the wrong place.
+- If registration metadata is invalid, the Agent reports it during workspace checks and the build halts before overwriting existing outputs — ask the Agent to fix the registration rather than patching the view.
+- Repairing the `repo-content/` view is only needed if it is missing or points to the wrong location.
 
-Registering repository content does not authorize installing, running or publishing anything.
+Registering repository content never authorizes installing, executing, or publishing anything.
 <!-- /context:section -->
