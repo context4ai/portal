@@ -5,7 +5,7 @@ description: Connect your Agent to Source Graph so Context can read cited code
   choose the right credential, pick the branch, tag or commit to read and follow
   the search-then-read loop.
 type: Guide
-timestamp: 2026-11-30T05:46:05.090Z
+timestamp: 2026-12-16T03:16:54.670Z
 ---
 # Connecting Agents, Scripts and the CLI to Source Graph
 
@@ -23,11 +23,11 @@ Every Source Graph instance exposes four interfaces under `/sourcegraph/`, shari
 <!-- /context:section -->
 
 <!-- context:section id="mcp" -->
+
 ## Connect your Agent over MCP (for Context)
 
 1. If your instance requires auth, sign in and create a personal API key ([Choose a credential](#choose-a-credential)). The public demo needs none.
 2. Copy the Claude Code, Codex, or Cursor snippet from the site's **Connect** page.
-3. **Keep the server name `context-sourcegraph`** so Context's query Skill finds it automatically.
 
 ```json
 {
@@ -43,12 +43,15 @@ Every Source Graph instance exposes four interfaces under `/sourcegraph/`, shari
 - **Auth & optional plugins:** For authenticated instances, add `"headers": { "Authorization": "Bearer <token>" }`. Query parameter `plugins` accepts `auto` (default), `off`, or up to 16 comma-separated plugin names.
 - **Tool tiers by credential:** Anonymous → read-only tools; personal key → adds `prepare` (for admins/repo managers) and `authorize_cli` (mints a temporary read-only CLI token without exposing your key in chat); service token → all tools ([HTTP and MCP reference](../../product/reference/source-graph/http-and-mcp.md)).
 - **Optional Agent Skill:** Install `npx skills add context4ai/sourcegraph --skill sourcegraph` (or Claude Code `/plugin install sourcegraph --marketplace context4ai/sourcegraph`) so Agents know when to pick MCP vs. CLI.
+
 <!-- /context:section -->
 
 <!-- context:section id="evidence" -->
+
 ## Choose how Context reads code
 
-Once `context-sourcegraph` is connected, Context reuses suitable local checkouts first and otherwise prefers Source Graph over cloning. Override per conversation by asking to *"read only through Source Graph"* or *"work offline"*, or lock the mode in a Knowledge Bot's prompt. Make sure the instance covers both the knowledge workspace and its source repos ([Missing a repository?](#missing-a-repository)).
+Once the Source Graph MCP is connected, Context reuses suitable local material and otherwise prefers Source Graph before any local checkout or clone. Override per conversation by asking to *"read only through Source Graph"* or *"work offline"*, or lock the mode in a Knowledge Bot's prompt. Make sure the instance covers both the knowledge workspace and its source repos ([Missing a repository?](#missing-a-repository)).
+
 <!-- /context:section -->
 
 <!-- context:section id="missing-repository" -->

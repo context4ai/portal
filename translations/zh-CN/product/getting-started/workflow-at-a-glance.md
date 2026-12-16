@@ -4,8 +4,8 @@ description: Context 任务的五个步骤、需要你做出的两个决定，�
 translation:
   locale: zh-CN
   artifact_ref: db32d01a-0cfe-494c-bfc0-644be1583c78
-  source_digest: c60bd5b03efcb72bde15d7a42a27851ac3faf6cfdeb8b72b8e132fcb4a84ee0b
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: 83368acd5f291892f0e55989449d3c3e6dfc534287e37a11343e7d036b2324ed
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 工作流概览
@@ -54,7 +54,7 @@ flowchart LR
 | **单页增量更新** | 每次约 **$0.1–0.2** |
 | **日常提问作答** | 平均每次约 **$0.2–0.3**（对比数据见 [知识测评 vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)） |
 
-> **省成本实践：** 建议用本地订阅额度完成首次全量构建并将知识工作区推送到 Git，后续日常补充和增量更新再放到远程执行。
+> **省成本实践：** 建议在本地完成首次全量构建并将知识工作区推送到 Git，后续日常补充和增量更新再放到远程执行。
 <!-- /context:section -->
 
 <!-- context:section id="lanes" -->

@@ -4,7 +4,7 @@ description: A short checklist of habits that make Context knowledge production
   go well, each linked to the guide that explains it, plus how to keep upstream
   documents honest when they lag behind code.
 type: Guide
-timestamp: 2026-10-19T18:48:05.928Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Best Practices
 
@@ -37,9 +37,10 @@ Battle-tested habits from teams building large engineering knowledge bases with 
 <!-- /context:section -->
 
 <!-- context:section id="upstream" -->
+
 ## Keeping upstream docs in sync with code
 
-Because Context cross-checks docs against code, stale upstream documents surface constantly. By default, Context fixes local knowledge to match code. To also track and repair the source docs, add this rule to your task or workspace `AGENTS.md`:
+Because Context cross-checks docs against code, finding stale upstream documents is normal. By default, Context fixes local knowledge to match code. To also track and repair the source docs, add this rule to your task or workspace `AGENTS.md`:
 
 ```text
 When a revision is caused by a document lagging behind code, record it in
@@ -49,4 +50,5 @@ revise it, or give a concise suggested fix for the user to decide.
 ```
 
 See [Writing Back Upstream](../updates-and-versions/writing-back-upstream.md) for the authorized editing workflow.
+
 <!-- /context:section -->

@@ -5,16 +5,16 @@ description: 如何在任意 Agent 运行时上把 Context 作为常驻的知识
 translation:
   locale: zh-CN
   artifact_ref: 0a27d0c5-3057-4806-a0a5-2e8de53b5321
-  source_digest: dcecb48e24653ef87872231a55a3f21642de9fa378319f1e12edb720b872afc0
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: 8d45e566fd729f578fd3a4c0baf133512324ff5446ca9818cdeae9fd7c6bd4eb
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 构建知识服务
 
 <!-- context:section id="goal" -->
-**知识服务 Agent** 是部署在任意托管 Agent 运行时上的常驻服务，借助 Context Skills 为全团队提供 24/7 问答、知识生产与更新能力——关键决策点仍由人把关。
+**知识服务 Agent** 是部署在现有 Agent 运行时上的常驻服务，借助 Context Skills 为全团队提供问答、知识生产与更新能力——关键决策点仍由人把关。
 
-你提供**运行时、入口与会话 API**，Context 提供 **Skill 与背后工作流**。单仓小模块的知识直接放在 `docs/` 即可；当知识面向多个团队共享且需要随时问答时，常驻知识服务的收益立竿见影。团队日常使用见[在团队聊天中使用 Bot](./using-the-bot-in-team-chat.md)。
+你提供**运行时、入口与会话 API**，Context 提供 **Skill 与背后工作流**。同样的 Skills 也能在 Claude Code、Codex、Cursor 等本地编码 Agent 中运行；单仓小模块的知识直接放在 `docs/` 即可，团队共享且需要随时问答的知识更适合常驻服务。团队日常使用见[在团队聊天中使用 Bot](./using-the-bot-in-team-chat.md)。
 <!-- /context:section -->
 
 <!-- context:section id="layers" -->
@@ -43,7 +43,7 @@ flowchart TB
 ## 五步搭起知识服务
 
 1. **选择运行时：** 满足“每会话一隔离沙箱”（[选择运行时](#choosing-a-runtime)）。
-2. **把 Context 预装进镜像：** 安装 `context` CLI 与插件（[安装](../../product/getting-started/installation.md)），并**预装知识工作区和知识包**避免每次会话冷启动克隆（冷启动是首次回答慢的头号元凶）。
+2. **把 Context 预装进镜像：** 安装 `context` CLI 与插件（[安装](../../product/getting-started/installation.md)），并**预装知识工作区和知识包**避免每次会话重新安装和克隆（冷启动是首次回答慢的头号元凶）。
 3. **接入远程代码检索：** 配置 Source Graph，让 Agent 免克隆按固定提交读代码（[选择 Context 读取代码的方式](../source-graph/connecting.md#choose-how-context-reads-code)）。
 4. **编写 Bot 提示词：** 写入审核策略与检索优先级（[配置 Bot](#configuring-the-bot)）。
 5. **接入入口与权限隔离：** 公开访客仅可提问；维护者才可执行生产、更新与发布（[在团队聊天中使用 Bot](./using-the-bot-in-team-chat.md)）。

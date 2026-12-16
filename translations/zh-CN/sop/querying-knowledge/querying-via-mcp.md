@@ -5,8 +5,8 @@ description: 把你自己的 Agent 接入 Source Graph MCP，再给它一段检�
 translation:
   locale: zh-CN
   artifact_ref: 55ac465e-f3c9-4d32-849d-ac08e30ddfa9
-  source_digest: f7fdba9d1b04d0965d6413a9912777d4446580936b6c7038b127f25e70c25a66
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: 2a3686b096e713afd4377df92839a30b4f8303acf994443cddd88839a6eac2d4
+  translated_at: 2026-12-16T03:17:11.941Z
 ---
 
 # 在 Agent 中通过 MCP 查询
@@ -39,7 +39,7 @@ translation:
 ```
 
 - 服务在固定路径 `/sourcegraph/mcp` 上使用 **Streamable HTTP**，支持 URL 服务的客户端只需填写地址。
-- **保留服务名 `context-sourcegraph`：** Context 查询 Skill 按该名称查找服务，后续安装 Context 时可直接复用这份配置。
+- **服务名可以任取：** 后续安装 Context 时，查询 Skill 会直接复用这份配置——它通过宿主配置的任一只读知识来源 MCP 读取。
 - 公开演示实例支持匿名只读。连接私有实例时，在个人配置的 `headers` 中添加 `"Authorization": "Bearer <your token>"`（**切勿**将令牌提交进仓库或贴入共享提示词）。详见[连接 Agent 和工具](../source-graph/connecting.md)。
 <!-- /context:section -->
 

@@ -4,8 +4,8 @@ description: 为每个重要的 Route 编写确定性的 Graph 测试，在 CI �
 translation:
   locale: zh-CN
   artifact_ref: cde7ef93-fa8b-4b5d-95e8-40164f98bb61
-  source_digest: c43ece21f02b8748f661973bbebf44f0310e04dc36ca195e3cfc480c14f31425
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: 3e31c16ebdf0fcd5bba5ed2ed8d9ee949d7a7ac15fbc65c1def7d23f8aeb219b
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 测试与发布
@@ -77,7 +77,7 @@ npx @c4a/agent-graph@0.3.0 --manifest provider.yaml build dist/provider
 npx @c4a/agent-graph@0.3.0 --manifest dist/provider/manifest.json validate
 ```
 
-失败时返回非零退出码与 `agent-graph.error.v1` JSON 信封（按 `error.code` 分支处理）：
+失败时返回非零退出码；加 `--format json` 时输出 `agent-graph.error.v1` 信封（按 `error.code` 分支处理）：
 
 | 常见错误码 | 原因 |
 | --- | --- |

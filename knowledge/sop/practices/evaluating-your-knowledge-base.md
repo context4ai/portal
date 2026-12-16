@@ -5,7 +5,7 @@ description: How to design an evaluation of a knowledge base on real questions �
   running, blind grading, finding causes and reporting — and how to hand the
   design to an Agent.
 type: Guide
-timestamp: 2026-12-01T16:20:23.935Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Evaluating Your Knowledge Base
 
@@ -112,14 +112,16 @@ A complete business evaluation produces: (1) question set with provenance, (2) a
 <!-- /context:section -->
 
 <!-- context:section id="agent-prompt" -->
+
 ## Prompt an Agent to design your evaluation
 
 Hand this template to an Agent (fill in the brackets and review before running anything):
 
 ```text
-Read the "Practices and Evaluation" group of the Context documentation at
-https://context4ai.org/context/llms.txt — "Evaluating Your Knowledge Base",
-"Scoring and Timing Standard" and "Knowledge Evaluation vs LLM-Wiki".
+Read these pages of the Context documentation at
+https://context4ai.org/context/llms.txt: "Evaluating Your Knowledge Base"
+(Practices and Selection), "Scoring and Timing Standard" (Reference) and
+"Knowledge Evaluation vs LLM-Wiki" (How It Works › Benchmarks).
 Then design an evaluation of [knowledge base or assistant] against [baseline or
 earlier version] for [business area].
 
@@ -138,4 +140,5 @@ Produce, without running anything yet:
 Do not reuse facts from the documentation's examples, do not add hints to the
 questions, and list every decision you need from me.
 ```
+
 <!-- /context:section -->

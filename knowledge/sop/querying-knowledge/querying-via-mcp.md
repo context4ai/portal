@@ -4,7 +4,7 @@ description: Connect your own Agent to the Source Graph MCP and give it a
   retrieval prompt, so it answers from a team's knowledge and code without
   installing Context, a knowledge package or any repository.
 type: Guide
-timestamp: 2026-11-09T00:57:46.373Z
+timestamp: 2026-12-16T03:16:54.670Z
 ---
 # Querying Through MCP in Your Agent
 
@@ -20,6 +20,7 @@ The walkthrough below uses the live public demo serving this site's own workspac
 <!-- /context:section -->
 
 <!-- context:section id="configure" -->
+
 ## 1. Add the MCP server
 
 Add `context-sourcegraph` to your Agent's MCP config (e.g., `.mcp.json` for Claude Code or `.cursor/mcp.json` for Cursor):
@@ -36,8 +37,9 @@ Add `context-sourcegraph` to your Agent's MCP config (e.g., `.mcp.json` for Clau
 ```
 
 - Speaks **Streamable HTTP** at the fixed path `/sourcegraph/mcp` — URL-based clients need only the URL.
-- **Keep the server name `context-sourcegraph`** so the Context query Skill reuses the same entry if you install Context later.
+- **Any server name works.** If you install Context later, its query Skill reuses this entry: it reads through whichever read-only knowledge-source MCP the host configures.
 - The public demo is anonymous and read-only. For a private instance, add `"Authorization": "Bearer <your token>"` under `headers` in your personal config (**never** commit tokens or paste them into shared prompts). See [Connect Agents and Tools](../source-graph/connecting.md).
+
 <!-- /context:section -->
 
 <!-- context:section id="check" -->

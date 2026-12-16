@@ -3,7 +3,7 @@ title: The Workflow at a Glance
 description: The five steps of a Context task, the two decisions that are yours,
   and why you can stop and resume at any point.
 type: Wiki
-timestamp: 2026-12-01T16:20:23.935Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # The Workflow at a Glance
 
@@ -39,6 +39,7 @@ Every next step is derived from the **workspace's actual state**, never from cha
 <!-- /context:section -->
 
 <!-- context:section id="durations" -->
+
 ## Expected time and token cost
 
 Production is the longest phase, averaging **about one minute per writing task**. You can ask for a browser preview at any point while pages are being drafted. Your highest-leverage input happens at the **work-start report** and the **review report**.
@@ -51,7 +52,8 @@ Production is the longest phase, averaging **about one minute per writing task**
 | **Updating a single page** | ~**$0.1–0.2** per update |
 | **Answering a question** | ~**$0.2–0.3** on average (see comparison in [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)) |
 
-> **Cost-saving practice:** Run the initial build locally using your subscription quota, push the knowledge workspace to Git, and run incremental additions and updates remotely thereafter.
+> **Cost-saving practice:** Run the initial build locally, push the knowledge workspace to Git, and run incremental additions and updates remotely thereafter.
+
 <!-- /context:section -->
 
 <!-- context:section id="lanes" -->

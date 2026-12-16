@@ -4,8 +4,8 @@ description: 什么样的 Context 任务算大型任务，Agent 怎样调研并�
 translation:
   locale: zh-CN
   artifact_ref: a68b141a-1f2f-449b-97e2-7942fecaf71d
-  source_digest: 0de97796902c1317195ffa5b0ab0a342e97734de07ce65302aaa9d416d4ee78a
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: f1d4fdb51272b8aff2fc8a4fe5d05d864c8e9a01bb76b866ddfb5d805fea60ba
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 分阶段规划大型项目
@@ -96,7 +96,7 @@ Cursor 中使用 `/c4a-context-plan`。如果是包含多条独立业务线的�
 
 | 边界 | 默认规则 |
 | --- | --- |
-| **每阶段来源文档数** | 建议 ≤ 30；上限 50（超过 30 须在 PLAN 中写明理由） |
+| **每阶段来源文档数** | 建议 ≤ 30；绝不超过 50（超过 30 须在 PLAN 中写明理由） |
 | **新仓库调研** | 每阶段最多一个新仓库（之前调研过的仓库可支撑后续阶段）。刷新已登记仓库不算新调研，而是按需求分批，仅大仓库单独成批（[更新知识](../updates-and-versions/updating-knowledge.md)） |
 | **修订阶段** | 最多 30 篇目标文章 |
 | **> 100 份文档** | Agent 会先向你确认有限调研能否框出实用范围 |

@@ -4,8 +4,8 @@ description: 如何在真实问题上设计一次知识库测评：测什么、�
 translation:
   locale: zh-CN
   artifact_ref: 14905f09-233b-41a2-b725-c1c1137d8ebb
-  source_digest: ba246cf7a88d8f7c2f646e04fdf84436e2d230c30db1d2d5526f60052c706c1e
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: a4cac453ca9f353594f21904e2260272c6992ca58feb4268231ee5d2265cb38d
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 评测知识库效果
@@ -118,8 +118,9 @@ flowchart LR
 复制下方提示词、填好方括号内容，审阅方案后再开跑：
 
 ```text
-请先阅读 Context 文档 https://context4ai.org/context/llms.txt 中“实践与测评”分组的
-“评测知识库效果”“测评评分与计时标准”和“知识测评 vs LLM-Wiki”三篇文章。
+请先阅读 Context 文档 https://context4ai.org/context/llms.txt 中的三篇文章：
+“评测知识库效果”（实践与选型）、“测评评分与计时标准”（参考）和
+“知识测评 vs LLM-Wiki”（工作原理 › 测评）。
 然后为 [business area] 设计一项测评，将 [knowledge base or assistant] 与 [baseline or
 earlier version] 进行比较。
 

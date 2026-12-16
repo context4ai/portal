@@ -4,14 +4,16 @@ description: How to run Context as a resident knowledge service Agent for a team
   on any Agent runtime — what it is, how the pieces fit, the three flows,
   choosing a runtime and configuring the Bot.
 type: Guide
-timestamp: 2026-11-07T13:54:53.020Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Building a Knowledge Service
 
 <!-- context:section id="goal" -->
-A **knowledge service Agent** is a resident Agent that runs Context Skills on any hosted Agent runtime to answer questions, produce knowledge, and run updates for a whole team — while people still review at key decision gates.
 
-You bring the **runtime, entrances, and session API**; Context brings the **Skills and workflow**. For a small repo-local module, `docs/` is often enough; a resident service pays off once multiple teams share the knowledge and expect 24/7 answers. For day-to-day team usage, see [Using the Bot in Team Chat](./using-the-bot-in-team-chat.md).
+A **knowledge service Agent** is a resident Agent that runs Context Skills on an existing Agent runtime to answer questions, produce knowledge, and run updates for a whole team — while people still review at key decision gates.
+
+You bring the **runtime, entrances, and session API**; Context brings the **Skills and workflow**. For a small repo-local module, `docs/` is often enough; the same Skills also run in local coding Agents such as Claude Code, Codex or Cursor, and a resident service pays off for knowledge a team shares, where questions need an answer at any time. For day-to-day team usage, see [Using the Bot in Team Chat](./using-the-bot-in-team-chat.md).
+
 <!-- /context:section -->
 
 <!-- context:section id="layers" -->
@@ -37,15 +39,17 @@ flowchart TB
 <!-- /context:section -->
 
 <!-- context:section id="setup" -->
+
 ## Five steps to stand up the service
 
 1. **Pick a runtime** with one isolated sandbox per session ([Choosing a runtime](#choosing-a-runtime)).
-2. **Bake Context into the runtime image:** Install the `context` CLI and plugin ([Installation](../../product/getting-started/installation.md)), and **preinstall the knowledge workspace and packages** so sessions don't re-clone on every turn (cold start dominates first-answer latency).
+2. **Bake Context into the runtime image:** Install the `context` CLI and plugin ([Installation](../../product/getting-started/installation.md)), and **preinstall the knowledge workspace and packages** so sessions don't install and clone each time (cold start dominates first-answer latency).
 3. **Wire remote code retrieval** via Source Graph so the Agent reads code by commit without cloning ([Choose how Context reads code](../source-graph/connecting.md#choose-how-context-reads-code)).
 4. **Write the Bot prompt** with your review policy and retrieval order ([Configuring the Bot](#configuring-the-bot)).
 5. **Connect entrances & permissions** in your service layer: public visitors ask questions; maintainers produce, update, and publish ([Using the Bot in Team Chat](./using-the-bot-in-team-chat.md)).
 
 Smoke-test both paths before launch: ask a known question, and run a small update all the way through review.
+
 <!-- /context:section -->
 
 <!-- context:section id="flows" -->

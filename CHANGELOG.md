@@ -1,15 +1,17 @@
 # Changelog
 
-## 0.19.0 — 2026-12-15
+## 0.19.0 — 2026-12-16
 
 ### Documentation readability overhaul, navigation reorganization, and UI guides
 
-- Rewrote 55 reader-facing guides across Getting Started, FAQ, Sources, Planning, Review, Outputs, Querying, Updates, Knowledge Service, Indexers, Practices, Source Graph, and Agent Graph for tighter scannability while preserving all technical details, commands, and citations.
-- Merged LLM Docs into Documentation Sites (#llm-docs), retired sop/outputs-and-sites/llm-docs.md, and updated homepage scenario links.
-- Reorganized navigation along the reader workflow: moved Adding Sources first in Guides, split Source Graph Self-Hosting & Ops, grouped Benchmarks under How It Works, moved workspace/indexer-authoring/scoring specs to Reference, and removed the duplicate Large Projects entry.
-- Added three 2x Retina guide screenshots (work-start report, review report, site source map) and synchronized all 219 zh-CN translations and navigation titles.
+- Rewrote 55 guides across Getting Started, FAQ, Sources, Planning, Review, Outputs, Querying, Updates, Knowledge Service, Indexers, Practices, Source Graph and Agent Graph for faster scanning, leaving option-level detail to Reference; Chinese pages updated.
+- Merged LLM Docs into Documentation Sites (#llm-docs), retired its page and updated homepage scenario links.
+- Reorganized navigation along the reader workflow: Adding Sources first, Source Graph deployment and operations split out, Benchmarks under How It Works, specifications under Reference, duplicate Large Projects entry removed.
+- Added three illustrations of the work-start report, review report and site source map.
+- Review corrections: Agent Graph JSON errors need --format json; Source Graph is preferred before local checkouts; evaluation prompt points to the new groups; snapshot limits apply per path group; unsupported claims removed.
+- Upgraded the workspace to @c4a/context and @c4a/context-cli 0.7.111: Source Graph pages no longer require the MCP server name context-sourcegraph, since the query Skill uses any read-only knowledge-source MCP the host configures.
 
-Trigger: other: Site-wide readability polish, navigation reorganization, and visual guide additions
+Trigger: other: Site-wide readability polish, navigation reorganization and illustrations; repair: Pre-merge review of the rewrite found changed facts and an inaccurate illustration; dist: Workspace SDK and CLI upgraded to Context 0.7.111
 User: qiansc (git)
 
 ## 0.18.1 — 2026-12-01

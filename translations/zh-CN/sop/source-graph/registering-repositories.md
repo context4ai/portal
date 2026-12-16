@@ -4,8 +4,8 @@ description: 登记 GitHub 或自定义 Git 仓库并设置分支、保留窗口
 translation:
   locale: zh-CN
   artifact_ref: 56556e26-509e-4b66-a927-11c76940f7e9
-  source_digest: c7428760626018dac9a46a6b78064cad4fcef8dcf4912bce395445a12aa06adc
-  translated_at: 2026-12-15T11:58:13.979Z
+  source_digest: 35809aa6f0aa3c536239ac4729cd309c07029b715cb3b647d866ed4f1c1e3ac6
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 登记和管理仓库
@@ -118,9 +118,9 @@ Web 界面提交下拉框最多展示 20 个已观测快照。每个路径组的
 - **受保护快照：** 当前分支头、**Pinned snapshots**（由管理者/管理员设置，最多 4096 个完整 SHA，不自动拉取缺失提交）及在途任务涉及提交——永不淘汰。
 - **普通快照：** 其余所有快照（含按需准备的 SHA），每次同步/准备/建索引后按 `policy.days` 或 `policy.count` 清理。
 
-单仓默认 **100 GiB 存储预算**（可配 `1 GiB` – `10 TiB`，含 Git 对象、索引分片与准备文件）。触及 4096 快照或预算上限时，系统在步骤安全点按每批 ≤64 释放最旧非受保护快照（已释放版本报 `REVISION_NOT_ELIGIBLE`，随时可重新准备；运行中构建仅超 120% 才中止，见[运维：日常运维](operations.md#disk-and-storage)）。
+单仓默认 **100 GiB 存储预算**（可配 `1 GiB` – `10 TiB`，含 Git 对象、索引分片与准备文件）。某个路径组达到 4096 个快照或仓库达到预算上限时，系统在步骤安全点按每批 ≤64 释放最旧非受保护快照（已释放版本报 `REVISION_NOT_ELIGIBLE`，随时可重新准备；运行中构建仅超 120% 才中止，见[运维：日常运维](operations.md#disk-and-storage)）。
 
-仅当**受保护快照本身**占满限额时才报错：
+仅当**受保护快照本身**占满限额，或运行中的构建超出预算 120% 时才报错：
 
 | 错误码 | 原因 | 解决方法 |
 | --- | --- | --- |

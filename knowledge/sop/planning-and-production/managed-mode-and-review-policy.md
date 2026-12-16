@@ -4,14 +4,15 @@ description: Let the Agent carry a task through on its own, what that changes,
   where it still stops for a person, how to delegate the reviews of a single
   task, and every policy switch with its defaults.
 type: Guide
-timestamp: 2026-11-15T02:10:58.658Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Fully Managed Mode
 
 <!-- context:section id="goal" -->
+
 Turn on **fully managed mode** when you want the Agent to drive a well-scoped task to completion and report back rather than pausing at every routine prompt. It fits scheduled updates, follow-up rounds on already-confirmed sources, and team knowledge Bots.
 
-### What changes in fully managed mode
+## What changes in fully managed mode
 
 | Decision point | Ordinary mode | Fully managed mode |
 | --- | --- | --- |
@@ -22,7 +23,7 @@ Turn on **fully managed mode** when you want the Agent to drive a well-scoped ta
 
 Everything else stays unchanged: the work-start report is still shown, a project PLAN still waits for your approval unless explicitly delegated, and all items under [Where a fully managed run still stops](#where-it-stops) continue to pause for a person.
 
-### How settings override each other (later wins)
+## How settings override each other (later wins)
 
 ```mermaid
 flowchart LR
@@ -33,6 +34,7 @@ flowchart LR
 ```
 
 Every policy switch and default is listed in [All policy switches](#switches) below.
+
 <!-- /context:section -->
 
 <!-- context:section id="managed" -->

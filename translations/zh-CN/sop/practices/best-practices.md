@@ -4,8 +4,8 @@ description: 让 Context 知识生产更顺利的一份简短习惯清单，每�
 translation:
   locale: zh-CN
   artifact_ref: 6130b9e4-4934-45ce-980b-2909ab4f206e
-  source_digest: d013a9de0639ba7231f324e118fd6be2aec6362ea33f5ff7fe338f28c9110b28
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: e42fefaf134f6e96e83b18719604d889be0df83ab55865013e875b1255aa95b2
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 最佳实践

@@ -4,8 +4,8 @@ description: 如何判断是否需要自己的 Indexer、如何请 context-index
 translation:
   locale: zh-CN
   artifact_ref: 85a7b33c-5b89-45f1-a88b-bd64aaa70ecb
-  source_digest: a10d4ec6e2bf68f38c1e0a4e579c7a2fce0a2a2c6152c0236c47ebe5e5e8812c
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: eb45a529500d4655b0b7e91950fb363dbeb15383d9e1a8edfafb6302e1a409fe
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 创建 Indexer
@@ -33,7 +33,7 @@ flowchart TD
 | **内置 Indexer 适用，但框架/业务层需要额外规则** | 建一个**专项 Indexer**，与内置 Indexer 协同工作 |
 | **内置读写方式不合适，且规则需跨项目复用** | 建一个**独立 Indexer**，并在工作区中显式替换（[选择、替换与停用 Indexer](providers-and-customization.md)） |
 
-切勿仅因主题陌生就造 Indexer——单一工作区的问题靠改大纲和标题就能更快解决。
+切勿仅因主题陌生就造 Indexer——单一工作区的问题通常改大纲和标题就能解决。
 <!-- /context:section -->
 
 <!-- context:section id="asking" -->

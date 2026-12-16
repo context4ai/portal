@@ -5,8 +5,8 @@ description: Context 知识与 Source Graph 如何结合成固定版本的证据
 translation:
   locale: zh-CN
   artifact_ref: 92010645-02ae-41e0-93f2-09c204c9f2fb
-  source_digest: dd421d80053d534ee58e60b3e4e17ca357b9d92012be3932e300b6bfd8ee3b26
-  translated_at: 2026-11-30T05:19:52.079Z
+  source_digest: 9e783c2689e9ec5de7d0b2130f42de63fd8e3cfa8cce41cb20e2db00f4236015
+  translated_at: 2026-12-16T03:17:11.941Z
 ---
 
 # 与 Context 协同
@@ -55,7 +55,7 @@ context evidence install --format json
 <!-- context:section id="query" -->
 ## 查询 Skill 如何使用 Source Graph
 
-`context-inspect-search` Skill 通过宿主命名为 `context-sourcegraph` 的只读 MCP 服务器读取 Source Graph。由 `CONTEXT_QUERY_ACCESS_MODE` 决定何时使用：
+`context-inspect-search` Skill 通过宿主配置的只读知识来源 MCP 读取 Source Graph，服务名由宿主决定。由 `CONTEXT_QUERY_ACCESS_MODE` 决定何时使用：
 
 | 模式 | 行为 |
 | --- | --- |

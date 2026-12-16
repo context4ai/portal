@@ -4,7 +4,7 @@ description: How to decide whether you need your own Indexer, ask
   context-indexer-create for one, what it delivers, how it is validated, and how
   to try it, install it and put it to use.
 type: Guide
-timestamp: 2026-10-19T18:48:05.928Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Creating an Indexer
 
@@ -23,6 +23,7 @@ flowchart TD
 <!-- /context:section -->
 
 <!-- context:section id="when" -->
+
 ## Do you actually need a new Indexer?
 
 | What you need | Right solution |
@@ -31,7 +32,8 @@ flowchart TD
 | **Extra framework/domain rules alongside a built-in Indexer** | Create a **specialist** that runs next to the built-in one |
 | **Different reading/writing rules reused across multiple projects** | Create an **independent Indexer** and swap it in ([Choosing, Replacing and Disabling Indexers](providers-and-customization.md)) |
 
-Never build an Indexer just because a topic is unfamiliar — outline and heading tweaks solve single-workspace needs far faster.
+Never build an Indexer just because a topic is unfamiliar — outline and heading tweaks usually solve single-workspace needs.
+
 <!-- /context:section -->
 
 <!-- context:section id="asking" -->

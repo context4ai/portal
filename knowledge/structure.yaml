@@ -1,5 +1,5 @@
 schema_version: context.approved-structure.v1
-input_hash: sha256:9b8f74c2ab0464bd71fe8e4b698a6ff73db52e8711ad96c847e8fcd79c077dd6
+input_hash: sha256:2cb3a888158aa80418c9a153f1db5fda3f9fa86564b0355d077fa04ee780c052
 articles:
   - article_id: a09e1db9-5ce1-4429-9d40-c4c8a6903c0a
     path: architecture/agent-graph/agent-graph-in-context.md
@@ -1849,6 +1849,12 @@ articles:
               start_line: 158
               end_line: 190
             content_digest: sha256:db6b27c1c9cd6c2356c5c5e82dab0c2c48db10bd8f4fa33f16de97e4c8d0a5ee
+          - source_ref: note:20261216/knowledge-source-mcp-0110.md
+            locator:
+              path: knowledge-source-mcp-0110.md
+              start_line: 7
+              end_line: 7
+            content_digest: sha256:53b21a3f604baa658a48617c63a51382a9750cc037d78b6042d9295693b9dc04
       - id: code
         references:
           - source_ref: repo:20261012/context
@@ -8333,6 +8339,12 @@ articles:
               start_line: 314
               end_line: 314
             content_digest: sha256:2dd2f1ec76d99f2b9bdaedfb2a9880abf02e27a1a3bf149457fb176804f59d69
+          - source_ref: note:20261216/knowledge-source-mcp-0110.md
+            locator:
+              path: knowledge-source-mcp-0110.md
+              start_line: 13
+              end_line: 13
+            content_digest: sha256:ca0af4a647d8d3e5b571b5bcb721daa9a34b993fd687fced5c7e3014538da215
       - id: check
         references:
           - source_ref: note:20261021/mcp-query.md
@@ -9922,6 +9934,12 @@ articles:
               start_line: 254
               end_line: 263
             content_digest: sha256:606f46cf477f51d7ea3d7e386474d39cd5f82371112fd5e2d9423dc21507f121
+          - source_ref: note:20261216/knowledge-source-mcp-0110.md
+            locator:
+              path: knowledge-source-mcp-0110.md
+              start_line: 7
+              end_line: 7
+            content_digest: sha256:53b21a3f604baa658a48617c63a51382a9750cc037d78b6042d9295693b9dc04
       - id: missing-repository
         references:
           - source_ref: repo:20261012/sourcegraph
@@ -11481,6 +11499,9 @@ processed_scopes:
   - requirement_ref: source-graph-adopters
     source_ref: note:20261013/demo-deployment.md
     processed_version: sha256:50487aff0bfb0bde1cebf92ac5301f98f50236bdbc7f415af55606ec8f4671b0
+  - requirement_ref: source-graph-adopters
+    source_ref: note:20261216/knowledge-source-mcp-0110.md
+    processed_version: sha256:523e29b82a8e3af8d791514135bc742f080193a18c28f4579602d08f8cd7490c
   - requirement_ref: source-graph-adopters
     source_ref: repo:20261012/context
     processed_version: faab5911cc59a80537e8e78d81253c771fec7679

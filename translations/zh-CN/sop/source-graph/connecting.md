@@ -5,8 +5,8 @@ description: 把你的 Agent 接入 Source Graph，让 Context
 translation:
   locale: zh-CN
   artifact_ref: 154d582d-953d-40e3-afd5-f214c2c17909
-  source_digest: 10641f6a147efb242e846297be7b4a6034ba54ebe7ed80178061826fd2a54b9e
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: ecb16a7aa88b234946dbc7ec465db8e94e97ad874bf6e8e55b434190887bde76
+  translated_at: 2026-12-16T03:17:11.941Z
 ---
 
 # 连接 Agent、脚本和命令行使用 Source Graph
@@ -29,7 +29,6 @@ translation:
 
 1. 若目标实例需要鉴权，先登录并生成个人 API Key（[选择凭据](#choose-a-credential)）；公开演示实例无需凭据。
 2. 从站点 **Connect** 页复制 Claude Code、Codex 或 Cursor 的配置。
-3. **务必保留服务名 `context-sourcegraph`**，Context 查询 Skill 会按此名称自动发现服务。
 
 ```json
 {
@@ -50,7 +49,7 @@ translation:
 <!-- context:section id="evidence" -->
 ## 选择 Context 读取代码的方式
 
-接上 `context-sourcegraph` 后，Context 默认先复用合适的本地检出，否则优先走 Source Graph 而非克隆。你可以在对话里随时覆盖（例如要求*“仅通过 Source Graph 读取”*或*“离线工作”*），也可在知识 Bot 提示词中固定模式。请确保实例覆盖知识工作区及所有依赖源码仓（[缺少某个仓库？](#missing-a-repository)）。
+接上 Source Graph MCP 后，Context 默认先复用合适的本地材料，否则优先走 Source Graph，再考虑本地检出或克隆。你可以在对话里随时覆盖（例如要求*“仅通过 Source Graph 读取”*或*“离线工作”*），也可在知识 Bot 提示词中固定模式。请确保实例覆盖知识工作区及所有依赖源码仓（[缺少某个仓库？](#missing-a-repository)）。
 <!-- /context:section -->
 
 <!-- context:section id="missing-repository" -->

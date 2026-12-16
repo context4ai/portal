@@ -4,8 +4,8 @@ description: 让 Agent 独立完成一个任务：这会改变什么、哪些地
 translation:
   locale: zh-CN
   artifact_ref: 3310f7ec-8cd5-4143-b490-76460a842d2a
-  source_digest: 0d831e381be6432fdf5bbe26f9cd486aa3aedb2d5468e0caef2b607c031cc31a
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: 30be6b5e7d0862ae04f151ad258f28112734d7c09d4cb76553236cf37914856c
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 全托管模式
@@ -13,7 +13,7 @@ translation:
 <!-- context:section id="goal" -->
 如果你希望 Agent 把范围已定好的任务一口气跑完再汇报，而不必在每个常规提示处打断你，可以开启**全托管模式**。它适合定时例行更新、围绕已知来源的续跑轮次，以及服务团队的知识 Bot。
 
-### 全托管模式改变了什么
+## 全托管模式改变了什么
 
 | 决策点 | 普通模式 | 全托管模式 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ translation:
 
 其他规则保持不变：开工报告照常展示；除非明确为本任务委托，项目 PLAN 仍等待你批准；[全托管运行仍会停下的地方](#where-it-stops) 中的事项一律照旧停下来等人拍板。
 
-### 配置生效优先级（后者覆盖前者）
+## 配置生效优先级（后者覆盖前者）
 
 ```mermaid
 flowchart LR

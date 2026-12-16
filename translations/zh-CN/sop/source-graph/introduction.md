@@ -5,14 +5,14 @@ description: Context Source Graph 是什么、为 AI Agent 读代码解决什么
 translation:
   locale: zh-CN
   artifact_ref: 21b1ee4b-5485-4486-8e5c-60598d6e8dea
-  source_digest: abf0297859f46df1886549c6ea168abf78593cb6a349d7bca29b251aee5289fd
-  translated_at: 2026-12-15T11:56:37.347Z
+  source_digest: 76a19f87d585963d068f32bdb90e394e942b9c820dbaec6842b1440247e83bb8
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # Source Graph 是什么
 
 <!-- context:section id="purpose" -->
-**Context Source Graph 让人、脚本与 AI Agent 无需克隆仓库，就能在精确 Git 提交上毫秒级搜索和阅读代码。** 每次查询直接读取预建索引，且每条结果都标明完整 commit SHA，确保引用 100% 可复现。
+**Context Source Graph 让人、脚本与 AI Agent 无需克隆仓库，就能在精确 Git 提交上毫秒级搜索和阅读代码。** 每次查询直接读取预建索引，且每条结果都标明完整 commit SHA，同一问题得到同样的证据。
 
 它开源、可自托管。现在即可打开匿名只读的[在线演示](https://context4ai.org/sourcegraph/)试跑——已索引 `context4ai/portal`（本站工作区）及 `context4ai/context`、`context4ai/sourcegraph`、`context4ai/agent-graph`。
 <!-- /context:section -->
@@ -38,7 +38,7 @@ AI Agent 回答代码问题很少需要整份克隆，只需要多轮短平快�
 <!-- context:section id="context" -->
 ## Context 的可选加速项
 
-不接 Source Graph，Context 照样开箱即用（自动回退到本地检出或稀疏部分克隆）。接入 Source Graph 是**纯粹的性能加速**——问答质量保持一致，而固定提交读码从秒级降到毫秒级（[选择 Context 读取代码的方式](connecting.md#choose-how-context-reads-code)）。
+不接 Source Graph，Context 照样开箱即用（自动回退到本地检出或稀疏部分克隆）。接入 Source Graph 是**纯粹的性能加速**——问答质量保持一致，而按固定提交读取代码会快得多（[选择 Context 读取代码的方式](connecting.md#choose-how-context-reads-code)）。
 
 Source Graph 也能独立服务于任意 MCP 客户端：只要实例上托管了团队的知识仓和源码仓，配一段检索提示词就能零安装直接问答（[在 Agent 中通过 MCP 查询](../querying-knowledge/querying-via-mcp.md)）。
 <!-- /context:section -->

@@ -4,7 +4,7 @@ description: Register a GitHub or custom Git repository with its branches,
   retention window, visibility and sync interval, supply tokens for private
   repositories, and split a monorepo into path groups.
 type: Guide
-timestamp: 2026-11-30T05:46:05.090Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Registering and Managing Repositories
 
@@ -109,6 +109,7 @@ For massive repos, set `index_mode: "monorepo"` to fetch and index only selected
 <!-- /context:section -->
 
 <!-- context:section id="snapshots" -->
+
 ## Snapshots and storage
 
 Web UI commit pickers show up to 20 observed snapshots. Every snapshot in a path group is either:
@@ -116,9 +117,9 @@ Web UI commit pickers show up to 20 observed snapshots. Every snapshot in a path
 - **Protected** — current branch heads, **Pinned snapshots** (set by managers/admins, up to 4096 full SHAs, does not auto-fetch absent SHAs), and commits in active jobs. Never evicted.
 - **Ordinary** — all other snapshots (including on-demand prepared SHAs), pruned by `policy.days` or `policy.count` after every sync/prep/index.
 
-Each repo defaults to a **100 GiB Storage budget** (configurable `1 GiB` – `10 TiB` across Git objects, index shards, and prep files). At 4096 snapshots or budget cap, Source Graph evicts the oldest unprotected snapshots in batches of ≤64 at safe points (released versions answer `REVISION_NOT_ELIGIBLE` and can be re-prepared anytime; running builds abort only above 120% budget — see [Ops: Day-to-Day Operations](operations.md#disk-and-storage)).
+Each repo defaults to a **100 GiB Storage budget** (configurable `1 GiB` – `10 TiB` across Git objects, index shards, and prep files). When a path group reaches 4096 snapshots or the repository reaches its budget, Source Graph evicts the oldest unprotected snapshots in batches of ≤64 at safe points (released versions answer `REVISION_NOT_ELIGIBLE` and can be re-prepared anytime; running builds abort only above 120% budget — see [Ops: Day-to-Day Operations](operations.md#disk-and-storage)).
 
-Hard errors occur only when **protected** snapshots fill capacity:
+Hard errors occur only when **protected** snapshots fill capacity or a running build exceeds 120% of the budget:
 
 | Error code | Cause | Fix |
 | --- | --- | --- |
@@ -126,4 +127,5 @@ Hard errors occur only when **protected** snapshots fill capacity:
 | `SNAPSHOT_LIMIT` | Protected snapshots reach 4096 in a path group | Unpin unneeded SHAs |
 
 *(Instance-wide disk reserve exhaustion returns `INSUFFICIENT_STORAGE` regardless of repo budget.)*
+
 <!-- /context:section -->

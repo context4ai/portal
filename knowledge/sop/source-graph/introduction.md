@@ -4,14 +4,16 @@ description: What Context Source Graph is, the problem it solves for AI Agents
   reading code, why it is optional for Context users, when it is worth
   connecting and how to start with the live demo or your own instance.
 type: Guide
-timestamp: 2026-11-30T05:46:05.090Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # What Is Source Graph
 
 <!-- context:section id="purpose" -->
-**Context Source Graph lets people, scripts, and AI Agents search and read code at an exact Git commit without cloning the repository.** Queries answer in milliseconds from prebuilt indexes, and every result carries its exact commit SHA so citations stay 100% reproducible.
+
+**Context Source Graph lets people, scripts, and AI Agents search and read code at an exact Git commit without cloning the repository.** Queries answer in milliseconds from prebuilt indexes, and every result carries its exact commit SHA, so the same question gets the same evidence.
 
 It is open source and self-hosted. Try the anonymous read-only [live demo](https://context4ai.org/sourcegraph/) right now — it indexes `context4ai/portal` (this site's workspace) plus `context4ai/context`, `context4ai/sourcegraph`, and `context4ai/agent-graph`.
+
 <!-- /context:section -->
 
 <!-- context:section id="problem" -->
@@ -33,11 +35,13 @@ An Agent answering a code question rarely needs a full clone — it needs a few 
 <!-- /context:section -->
 
 <!-- context:section id="context" -->
+
 ## Optional performance upgrade for Context
 
-Context works out of the box without Source Graph (falling back to local checkouts or sparse partial clones). Connecting Source Graph is a **pure speed upgrade** — answer quality stays identical, while commit-pinned code reads drop from seconds to milliseconds ([Choose how Context reads code](connecting.md#choose-how-context-reads-code)).
+Context works out of the box without Source Graph (falling back to local checkouts or sparse partial clones). Connecting Source Graph is a **pure speed upgrade** — answer quality stays identical, while commit-pinned code is read much faster ([Choose how Context reads code](connecting.md#choose-how-context-reads-code)).
 
 Source Graph also stands on its own: pair its MCP endpoint with a short retrieval prompt to query a team's knowledge + code with zero Context installation ([Querying Through MCP in Your Agent](../querying-knowledge/querying-via-mcp.md)).
+
 <!-- /context:section -->
 
 <!-- context:section id="when" -->

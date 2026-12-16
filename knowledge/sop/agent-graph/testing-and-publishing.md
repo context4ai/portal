@@ -4,7 +4,7 @@ description: Write deterministic graph tests for every Route that matters, run
   validation and tests in CI, build a reproducible bundle and ship it inside
   your own package.
 type: Guide
-timestamp: 2026-10-12T18:07:53.547Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Testing and Publishing
 
@@ -64,6 +64,7 @@ For dynamic or host-produced Resources, also test coexistence of all 3 resource 
 <!-- /context:section -->
 
 <!-- context:section id="ci" -->
+
 ## Running validation & build in CI
 
 Pin the `@c4a/agent-graph` version for reproducible CI:
@@ -75,7 +76,7 @@ npx @c4a/agent-graph@0.3.0 --manifest provider.yaml build dist/provider
 npx @c4a/agent-graph@0.3.0 --manifest dist/provider/manifest.json validate
 ```
 
-Failures exit non-zero with an `agent-graph.error.v1` JSON envelope (branch on `error.code`):
+Failures exit non-zero and, with `--format json`, print an `agent-graph.error.v1` envelope (branch on `error.code`):
 
 | Common code | Cause |
 | --- | --- |
@@ -84,6 +85,7 @@ Failures exit non-zero with an `agent-graph.error.v1` JSON envelope (branch on `
 | `test-path-missing` | Empty or nonexistent test path (never silently passes) |
 
 Validation also catches missing files, duplicate IDs, path escapes, missing Subgraph entries, invalid repeat targets, and recursion.
+
 <!-- /context:section -->
 
 <!-- context:section id="bundle" -->

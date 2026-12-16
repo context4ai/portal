@@ -4,7 +4,7 @@ description: How a knowledge workspace gets one version and one changelog entry
   per completed round, where readers see the history, and how to go back to an
   earlier version.
 type: Guide
-timestamp: 2026-11-15T02:10:58.658Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Versions, Changelog and Restoring
 
@@ -13,15 +13,17 @@ Every Context knowledge workspace carries its own SemVer version. Each completed
 <!-- /context:section -->
 
 <!-- context:section id="bump" -->
+
 ## Choosing the SemVer increment
 
 | What changed in this round | Version bump |
 | --- | --- |
-| **New modules or expanded knowledge coverage** | **Minor** (`0.x.0`) |
-| **Fixes, updates to existing modules, navigation tweaks, status updates** | **Patch** (`0.0.x`) |
-| **Explicit breaking/milestone release** | **Major** (`x.0.0`) — only on your explicit instruction |
+| **New modules or expanded knowledge coverage** | **Minor** |
+| **Fixes, updates to existing modules, navigation tweaks, status updates** | **Patch** |
+| **Explicit instruction from you** | **Major** — never chosen automatically |
 
 Workspaces start at `0.1.0` unless already higher or specified otherwise. Work in progress never bumps the version. Post-delivery knowledge-map-only adjustments (menu titles, order, grouping) record directly as a **Patch** version.
+
 <!-- /context:section -->
 
 <!-- context:section id="record" -->
