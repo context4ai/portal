@@ -4,7 +4,7 @@ description: How Context knowledge and Source Graph combine into version-pinned
   evidence — the evidence plugin attaches each section's sources, and the query
   Skill reads cited code at its recorded commit without a checkout.
 type: Guide
-timestamp: 2026-11-30T05:16:53.545Z
+timestamp: 2026-12-16T03:16:54.670Z
 ---
 # Evidence for Context
 
@@ -50,9 +50,10 @@ A workspace nested inside a larger repository needs an explicit choice: `--repos
 <!-- /context:section -->
 
 <!-- context:section id="query" -->
+
 ## How the query Skill uses Source Graph
 
-The `context-inspect-search` Skill reads Source Graph through a read-only MCP server the host names `context-sourcegraph`. `CONTEXT_QUERY_ACCESS_MODE` decides when:
+The `context-inspect-search` Skill reads Source Graph through a read-only knowledge-source MCP the host configures; the host chooses its name. `CONTEXT_QUERY_ACCESS_MODE` decides when:
 
 | Mode | Behavior |
 | --- | --- |
@@ -61,6 +62,7 @@ The `context-inspect-search` Skill reads Source Graph through a read-only MCP se
 | `local` | Local retrieval only; no MCP required |
 
 For remote knowledge, the Skill resolves a branch once and pins the returned full commit for every knowledge read in that answer. It searches within `knowledge/**`, reads the matching sections, and consumes the references the plugin already attached rather than rereading to request them; when a host does not enable plugins by default it asks for `plugins: [{"name":"context-evidence"}]` once.
+
 <!-- /context:section -->
 
 <!-- context:section id="code" -->

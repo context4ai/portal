@@ -75,6 +75,7 @@ requirements:
       targets:
         - source_ref: note:20261013/demo-deployment.md
         - source_ref: note:20261021/mcp-query.md
+        - source_ref: note:20261216/knowledge-source-mcp-0110.md
     exclusions:
       - scope:
           targets:

@@ -5,22 +5,20 @@ description: 如何在任意 Agent 运行时上把 Context 作为常驻的知识
 translation:
   locale: zh-CN
   artifact_ref: 0a27d0c5-3057-4806-a0a5-2e8de53b5321
-  source_digest: 67586211ba40fb322a6178f5e7744cf1c65b28fb05d2c5c71334fc104acc0b70
-  translated_at: 2026-11-07T13:55:43.910Z
+  source_digest: 8d45e566fd729f578fd3a4c0baf133512324ff5446ca9818cdeae9fd7c6bd4eb
+  translated_at: 2026-12-16T03:11:34.445Z
 ---
 
 # 构建知识服务
 
 <!-- context:section id="goal" -->
-**知识服务 Agent** 是一个常驻 Agent，它借助 Context Skills 生产、更新团队知识并据此回答问题，人在关键决策点上审核。它不是一个新的 Agent 平台：你只需拿一个现有的 Agent 运行时，为它配上 Context Skills 插件、Bot 提示词和远程检索。
+**知识服务 Agent** 是部署在现有 Agent 运行时上的常驻服务，借助 Context Skills 为全团队提供问答、知识生产与更新能力——关键决策点仍由人把关。
 
-同一套 Skill 在任何地方都能用——无论是托管的 Agent 运行时，还是 Claude Code、Codex、Cursor 这样的本地编码 Agent。常驻服务的价值在于团队共享的知识：生产过程需要大量检索和确认，问题也需要随时得到回答。小模块的知识直接放在其仓库的 `docs/` 下即可。
-
-运行时、入口和服务层由你提供；Context 提供 Skill 及其背后的工作流。本页介绍各部分如何组合、服务做什么、如何选择运行时，以及 Bot 提示词里该写什么。团队的日常使用见 [在团队聊天中使用 Bot](./using-the-bot-in-team-chat.md)。
+你提供**运行时、入口与会话 API**，Context 提供 **Skill 与背后工作流**。同样的 Skills 也能在 Claude Code、Codex、Cursor 等本地编码 Agent 中运行；单仓小模块的知识直接放在 `docs/` 即可，团队共享且需要随时问答的知识更适合常驻服务。团队日常使用见[在团队聊天中使用 Bot](./using-the-bot-in-team-chat.md)。
 <!-- /context:section -->
 
 <!-- context:section id="layers" -->
-## 各部分如何组合
+## 架构一览
 
 ```mermaid
 flowchart TB
@@ -31,59 +29,61 @@ flowchart TB
   base --> out["知识仓库、<br/>知识包、网站"]
 ```
 
-- **入口**是请求的来源：网站对话、团队聊天 Bot、定时任务和 API 调用。它们承载提问、生产或更新请求，以及例行巡检。
-- **服务层**是由你运行的会话 API。它负责鉴权和限流，为每个会话启动一个运行时，转发事件流，把结果渲染为网页消息或聊天卡片，并收集评价。
-- **Agent 运行时**为每个会话提供独立的隔离沙箱，运行系统提示词加你的 Bot 提示词，并根据用户的请求选择 Skill。
-- **Context Skills 插件**完成知识工作：生产、附来源的问答，以及同仓库文档。各个 Skill 及其对应的入口列在 [技能清单](../../product/reference/context/skills.md) 中。
-- **底层基础**是 `context` CLI 与 Agent Graph、Source Graph MCP 和 Git。它们推进和恢复工作流、按提交远程读取代码，并提交知识工作区。
-- **产出**——Git 中的知识仓库、知识包和文档站——在构建后一并发布。
+| 架构层 | 核心职责 |
+| --- | --- |
+| **入口层** | 网站对话、团队聊天 Bot、定时任务与 API，承载提问、生产与例行巡检 |
+| **服务层** | 你维护的会话 API：鉴权、限流、沙箱生命周期、事件流转发、网页/卡片渲染与评价收集 |
+| **Agent 运行时** | 每个会话独立隔离沙箱，运行系统提示词 + Bot 提示词并按意图加载对应 Skill |
+| **Context Skills 插件** | 执行知识生产、附出处问答与同仓文档维护（[技能清单](../../product/reference/context/skills.md)） |
+| **基础设施** | `context` CLI + Agent Graph、Source Graph MCP（远程按提交读代码）与 Git |
+| **交付产物** | Git 知识仓库、知识包与文档站同步构建发布 |
 <!-- /context:section -->
 
 <!-- context:section id="setup" -->
-## 搭建服务
+## 五步搭起知识服务
 
-1. **选择运行时**，它要为每个会话提供隔离沙箱；见下文 [选择运行时](#choosing-a-runtime)。
-2. **在运行时镜像中安装 Context**：`context` CLI 和 Context 插件，参见 [安装](../../product/getting-started/installation.md)。同时预装知识包和知识工作区，避免每个会话都重新安装和克隆——冷启动是首次回答慢的主要原因。
-3. **接入远程检索**，让 Agent 按提交读取代码，而不是在沙箱里克隆仓库；参见 [选择 Context 读取代码的方式](../source-graph/connecting.md#choose-how-context-reads-code)。
-4. **编写 Bot 提示词**，写明审核策略和检索顺序；见下文 [配置 Bot](#configuring-the-bot)。
-5. **通过服务层接入各个入口**，并决定谁可以做什么：公开访客提问，维护者负责生产、更新和发布。边界说明见 [在团队聊天中使用 Bot](./using-the-bot-in-team-chat.md)。
+1. **选择运行时：** 满足“每会话一隔离沙箱”（[选择运行时](#choosing-a-runtime)）。
+2. **把 Context 预装进镜像：** 安装 `context` CLI 与插件（[安装](../../product/getting-started/installation.md)），并**预装知识工作区和知识包**避免每次会话重新安装和克隆（冷启动是首次回答慢的头号元凶）。
+3. **接入远程代码检索：** 配置 Source Graph，让 Agent 免克隆按固定提交读代码（[选择 Context 读取代码的方式](../source-graph/connecting.md#choose-how-context-reads-code)）。
+4. **编写 Bot 提示词：** 写入审核策略与检索优先级（[配置 Bot](#configuring-the-bot)）。
+5. **接入入口与权限隔离：** 公开访客仅可提问；维护者才可执行生产、更新与发布（[在团队聊天中使用 Bot](./using-the-bot-in-team-chat.md)）。
 
-然后按团队实际的用法试一试：问一个你已知答案的问题，再请求一次小更新，并一路跟进到审核报告。
+上线前做两次冒烟测试：问一道已知答案的题，再跑一次小型更新直到走通审核报告。
 <!-- /context:section -->
 
 <!-- context:section id="flows" -->
-## 服务做什么
+## 服务承载的三条流程
 
-服务运行三条流程，都通过同一套 Skill 完成。
+三条流程共用同一套 Context Skills：
 
-- **生产。** Agent 先恢复知识工作区和来源版本来准备环境，识别出生产请求并做规划，采集来源（代码固定到提交，文档生成快照），编写每一节并附上来源引用，自动检查引用，再把 Diff 报告交给人审核。之后构建、发布，并归档一个附带 Changelog 条目的版本。
-- **提问。** 挂载插件和知识包后，Agent 识别出问题并检索知识——先查索引，再看页面正文和证据。知识不够时，通过 Source Graph 按提交读取原文。回答结论先行，并附来源。参见 [提问](../querying-knowledge/asking-questions.md)。
-- **更新。** 更新可以由聊天中的请求、回答时发现并经用户确认的缺口，或定时巡检触发。Agent 对比新旧来源版本找出受影响的文章，只修订这些部分及其引用，并把 Diff 报告交给人审核。发布后，它会报告变更的文章和新版本。参见 [更新知识](../updates-and-versions/updating-knowledge.md)。
+- **生产：** 恢复工作区与来源版本 → 规划 → 采集快照 → 撰写带引用正文 → 校验引用 → 提交 Diff 审核报告 → 构建发布并记录版本与 Changelog。
+- **提问：** 先检索已批准知识（索引 → 正文 → 证据），仅在存在实质缺口时通过 Source Graph 按提交回读原文件（[提问](../querying-knowledge/asking-questions.md)）。
+- **更新：** 由群聊请求、问答缺口确认或定时巡检触发，对比新旧版本仅修订受影响页面，提交审核后发布并汇报改动页与新版本号（[更新知识](../updates-and-versions/updating-knowledge.md)）。
 
-你要做的决策与在本地工作时相同：确认计划、审核 Diff 报告、同意发布——除非 Bot 的审核策略把其中一部分委托了出去。
+除 Bot 提示词显式委托的节点外，人工把关与本地使用完全一致。
 <!-- /context:section -->
 
 <!-- context:section id="runtime" -->
 ## 选择运行时
 
-任何为每个会话提供隔离沙箱的托管 Agent 运行时都可以。比较运行时时看这几点：
+按四项指标评估托管 Agent 运行时：
 
-- **沙箱启动时间。** 冷启动是首次回答耗时的主要来源。
-- **会话时长上限。** 生产会话往往运行很久。
-- **文件系统持久化。** 知识工作区和已安装的工具能否在会话之间保留。
-- **出网控制。** 沙箱可以访问哪些来源和服务。
+- **沙箱冷启动耗时** —— 决定首次问答响应速度。
+- **单会话时长上限** —— 生产/更新会话显著长于单轮问答。
+- **文件系统持久化** —— 工作区与工具能否跨会话保留。
+- **出网访问控制** —— 沙箱能访问哪些 Git 仓库、文档服务与 Source Graph 实例。
 
-让服务层基于通用的会话接口——创建会话、发送消息、读取事件流、结束会话——这样更换运行时不会影响 Skill。
+建议在服务层抽象出极简通用会话接口（`create` / `send` / `stream` / `end`），日后切换运行时无需改动任何 Context Skill。
 <!-- /context:section -->
 
 <!-- context:section id="configure" -->
 ## 配置 Bot
 
-Bot 提示词是 Bot 受信任的实例配置。用它来：
+**Bot 提示词**是受信任的实例级配置，用来设定三件事：
 
-- **设置审核策略。** Bot 设置作用于它运行的每个任务，优先于全托管模式和普通模式的默认值；例如，Bot 可以始终把审核报告发给人，同时在其配置的目标范围内直接发布而无需询问。参见 [全托管模式](../planning-and-production/managed-mode-and-review-policy.md)。
-- **设置检索顺序与访问方式。** 选择提问时先读知识工作区中已批准的知识、先读知识包，还是两者都读，以及代码是远程读取还是本地读取。参见 [提问](../querying-knowledge/asking-questions.md)。
-- **描述巡检。** 定时任务需要各自的提示词，写明巡检范围、没有变化时该做什么，以及哪些情况需要人来处理。参见 [定时更新](../updates-and-versions/scheduled-updates.md)。
+- **审核策略：** 对该 Bot 运行的每个任务生效，优先级高于默认与全托管规则（例如始终把 Diff 报告发给人审，但允许直接发布到已配置目标，见[全托管模式](../planning-and-production/managed-mode-and-review-policy.md)）。
+- **检索顺序与读码方式：** 决定问答先查工作区已批准知识、先查知识包还是两者皆查，以及代码走远程还是本地读取（[提问](../querying-knowledge/asking-questions.md)）。
+- **定时巡检规范：** 为定时任务配置独立提示词，写明范围、无变化处理与需人工介入情形（[设置例行更新](../updates-and-versions/scheduled-updates.md)）。
 
-可能出的问题：策略与审核者的实际工作方式不匹配。如果工作流需要一个人工决策，而策略说要跳过，Agent 会停下来报告这一不一致，而不会自行批准。
+> **冲突保护：** 如果工作流遇到必须人工确认的节点，而 Bot 提示词试图跳过它，Agent 会立即停下来报告策略不匹配，绝不越权自批。
 <!-- /context:section -->

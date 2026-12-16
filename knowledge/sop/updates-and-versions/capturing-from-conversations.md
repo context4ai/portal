@@ -9,7 +9,7 @@ timestamp: 2026-10-19T18:50:25.454Z
 # Capturing from Conversations
 
 <!-- context:section id="goal" -->
-Answers worked out in conversation are easy to lose. When a Q&A or troubleshooting session settles something worth keeping — or shows that the knowledge is missing or out of date — ask the Agent to capture it. What you bring becomes a source, the Agent plans which pages it affects, and the normal [update](updating-knowledge.md) turns it into reviewed knowledge.
+Hard-won answers from Q&A or debugging chats disappear unless captured. Whenever a conversation settles a lasting fact — or exposes missing/stale knowledge — ask the Agent to save it as a source and feed it into a standard reviewed [update](updating-knowledge.md).
 
 ```mermaid
 flowchart LR
@@ -22,22 +22,22 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="when" -->
-## When a question finds a gap
+## When a question exposes a gap
 
-When [asking a question](../querying-knowledge/asking-questions.md) shows that the knowledge is missing or stale, the Agent suggests an update: the affected page or gap, the proposed change and the sources involved. Nothing starts until you accept. Once you do, it carries the evidence it found into the selected knowledge workspace and the steps below run as usual.
+If [asking a question](../querying-knowledge/asking-questions.md) uncovers missing or stale pages, the Agent proposes a concrete update (affected page/gap, planned edit, sources involved) and waits for your go-ahead before carrying that evidence into the workspace.
 
-In team chat the same works with a knowledge Bot; see [Using the Bot in Team Chat](../knowledge-service-agent/using-the-bot-in-team-chat.md#saving-what-you-learned).
+The exact same loop works inside team chat via a knowledge Bot — see [Using the Bot in Team Chat](../knowledge-service-agent/using-the-bot-in-team-chat.md#saving-what-you-learned).
 <!-- /context:section -->
 
 <!-- context:section id="what" -->
-## What can become a source
+## What you can capture
 
-| You have | It becomes |
+| What you have | Saved as |
 | --- | --- |
-| The conclusions of this conversation | A [conversation summary](../registering-sources/notes.md), optionally linked to commits or merge requests |
-| Text you paste or an excerpt you hold | A [note](../registering-sources/notes.md) |
-| A new document | A [document](../registering-sources/document-directories.md) or [Lark](../registering-sources/lark-documents.md) source |
-| Specific code or a merge request | An update of the registered [repository](../registering-sources/code-repositories.md) to the merged commit |
+| **Conclusions from this chat** | [Conversation summary](../registering-sources/notes.md) (optionally linked to commits or MRs) |
+| **Pasted text or excerpt** | [Note](../registering-sources/notes.md) |
+| **New document** | [Document directory](../registering-sources/document-directories.md) or [Lark document](../registering-sources/lark-documents.md) source |
+| **Code change or merged MR** | Pin update on the registered [code repository](../registering-sources/code-repositories.md) |
 
 ```text
 That explanation of the retry limits is right. Save this conversation as a
@@ -46,19 +46,18 @@ summary linked to the merge request, and update the affected pages.
 <!-- /context:section -->
 
 <!-- context:section id="how" -->
-## What the Agent does
+## Three-step flow
 
-1. Saves the material. A conversation is summarized — the problem, confirmed decisions, reasons and open questions — never stored as a transcript.
-2. Proposes which existing pages to revise and whether a new page is warranted; a new page is confirmed with you first.
-3. Runs the update and brings the changed pages to review.
+1. **Save cleanly:** conversations are distilled into problem, confirmed decisions, rationale, and open questions — never raw transcripts.
+2. **Propose affected pages:** identifies existing pages to revise and asks confirmation before creating any brand-new page.
+3. **Update & review:** runs the normal update and presents changed pages for review.
 
-Saving a source alone starts no knowledge work, so you can save now and update later. A summary that arrives after the code was already processed can still update a page; the code is not processed again.
+Saving alone starts no workflow, so you can capture now and update later. A summary saved after code was already updated can still revise pages without re-processing the code.
 <!-- /context:section -->
 
 <!-- context:section id="boundaries" -->
-## Boundaries
+## Safety boundaries
 
-- Only material you supply or authorize is captured; the Agent does not scan its own history.
-- A linked merge request records an association; it does not prove the change was merged or tested.
-- Saving a conversation or approving knowledge does not approve any upstream change discussed in it.
+- **Explicit capture only:** the Agent never scans past chat history on its own.
+- **Links are associations, not proof:** linking an MR neither proves it was merged/tested nor approves any upstream code change.
 <!-- /context:section -->

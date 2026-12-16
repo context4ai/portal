@@ -9,9 +9,9 @@ timestamp: 2026-10-19T18:48:05.928Z
 # Built-in Indexers
 
 <!-- context:section id="goal" -->
-An **Indexer** is a Skill that tells the Agent how to investigate one kind of source and how to write source-grounded articles from it. There are four kinds of Indexer — **code, document, note and session** — and each kind can have several Skills. Context ships one Skill per kind, and a creator Skill writes new Indexers when you need one.
+An **Indexer** is a Skill that teaches the Agent how to investigate a specific kind of source and write grounded articles from it. Context ships four built-in Indexers — **code, document, note, and session** — plus an authoring Skill (`context-indexer-create`) for building your own specialists.
 
-This subsection covers Indexers from the reader's side: start here to see what the built-in ones already cover. Go on to [Choosing, Replacing and Disabling Indexers](providers-and-customization.md), [Creating an Indexer](creating-an-indexer.md) or [Writing Indexer Guidance](code-indexers.md) only when they do not fit your material.
+Start here to see what works out of the box; only move on to [Choosing, Replacing and Disabling Indexers](providers-and-customization.md), [Creating an Indexer](creating-an-indexer.md), or [Writing Indexer Guidance](code-indexers.md) when your material needs custom rules.
 
 ```mermaid
 flowchart LR
@@ -31,83 +31,73 @@ flowchart LR
 <!-- context:section id="at-a-glance" -->
 ## At a glance
 
-| Kind | Skill | Reads |
-| --- | --- | --- |
-| Code | `context-code-indexer` | Repository modules |
-| Document | `context-markdown-indexer` | Captured documents and same-repository docs |
-| Note | `context-note-indexer` | Saved notes, excerpts and observations |
-| Session | `context-sessions-indexer` | Saved conversation summaries |
-| Creator | `context-indexer-create` | Your request for a new Indexer |
-
-The Indexers work during planning and writing. The creator is an authoring assistant: it writes a new Indexer Skill for code, documents, notes or session summaries when you ask for one.
+| Kind | Skill | Reads | Role |
+| --- | --- | --- | --- |
+| **Code** | `context-code-indexer` | Repository modules | Planning & writing |
+| **Document** | `context-markdown-indexer` | Captured & same-repo docs | Planning & writing |
+| **Note** | `context-note-indexer` | Saved notes, excerpts & observations | Planning & writing |
+| **Session** | `context-sessions-indexer` | Saved conversation summaries | Planning & writing |
+| **Creator** | `context-indexer-create` | Plain-language request for a new Indexer | Authoring assistant |
 <!-- /context:section -->
 
 <!-- context:section id="code" -->
 ## Code: `context-code-indexer`
 
-- **What you get:** articles about an authorized module of a registered repository — its technology, the capability families it exposes, its contracts and integration points — grouped into reader topics that you confirm in the work-start report. Article outlines suit 16 kinds of module, from monorepo containers, web applications, component and SDK libraries and CLI tools to API services, event consumers, storage repositories, adapters, contract sources and generated sources.
-- **How it reads:** during planning it looks at the module's structure and representative source; while writing it reads the actual implementation and contracts each article needs. Partial counts are named as partial.
-- **What it will not do:** parse the whole repository, list every symbol or build a relationship graph during planning; write knowledge directly or modify your repository.
-- **Add a note or document instead when** the knowledge is business intent or rationale that the code does not show. Code establishes implemented behavior; notes and documents explain why.
+- **Produces:** Reader-focused articles for authorized modules — tech stack, capability families, contracts, and integration points — with outlines tailored to **16 module types** (monorepos, web apps, SDK/component libraries, CLIs, API services, event consumers, storage repos, adapters, contract/generated sources, etc.).
+- **Reads:** Structure + representative files during planning; exact implementation + contracts during writing (explicitly labeling partial counts).
+- **Won't do:** Parse the entire repo during planning, dump every symbol, write knowledge directly, or edit your repository.
+- **When to pair with notes/docs:** Code proves *implemented behavior*; add a note or document when you need *business intent or rationale*.
 <!-- /context:section -->
 
 <!-- context:section id="documents" -->
 ## Documents: `context-markdown-indexer`
 
-- **What you get:** articles organized around reader questions rather than source files, keeping the useful guidance, examples and limits of the original, with citations to the passages used. Article outlines suit 13 kinds of document, from domain references, product requirements and technical guides to runbooks, FAQs, decision records, incident reviews, test validation, release and migration guides, and documentation sites.
-- **How it reads:** planning starts from document titles, opening excerpts and heading outlines, with full reading where the grouping is unclear; writing reads the relevant full source. One heading does not mean one article.
-- **What it will not do:** produce knowledge from same-repository docs and Skills you only linked, unless you ask — those stay originals and serve as supporting evidence. See [Linking Existing Docs and Skills](../registering-sources/same-repository-docs.md).
-- **Add a note instead when** the knowledge lives in people's heads or chat rather than in a document; see [Notes and Conversation Summaries](../registering-sources/notes.md).
+- **Produces:** Reader-question-oriented articles preserving useful guidance, examples, limits, and passage citations across **13 document profiles** (domain references, PRDs, technical guides, runbooks, FAQs, ADRs, incident reviews, validation reports, migrations, doc sites).
+- **Reads:** Titles, opening excerpts, and heading outlines during planning (diving deeper when grouping is ambiguous); full relevant source during writing (one heading ≠ one article).
+- **Won't do:** Produce knowledge from linked same-repo docs/Skills unless explicitly asked ([Linking Existing Docs and Skills](../registering-sources/same-repository-docs.md)).
+- **When to use notes instead:** Knowledge that lives in chat or people's heads ([Notes and Conversation Summaries](../registering-sources/notes.md)).
 <!-- /context:section -->
 
 <!-- context:section id="notes" -->
 ## Notes: `context-note-indexer`
 
-- **What you get:** a note either strengthens an existing page or, when it answers an independent reader question, becomes its own article. It has nine reader profiles of its own (domain reference, product requirements, technical guide, user and developer guide, runbook, FAQ, decision record, incident review, test validation) and can also write in the style of each code and document profile, for example a note about an API service or a runbook.
-- **How it reads:** saved notes, excerpts and observations, read directly.
-- **What it will not do:** scan host history, fetch a URL you have not approved or alter evidence to fit a claim.
-- **Add a document or session summary instead when** the material is a maintained document (add it as a document source) or a conversation whose decisions you want kept (save a summary).
+- **Produces:** Strengthens an existing page or becomes a standalone article when answering an independent reader question, using **9 note profiles** plus all code and document profile styles.
+- **Reads:** Saved notes, excerpts, and observations directly.
+- **Won't do:** Scan host history, fetch unapproved URLs, or bend evidence to fit a claim.
+- **When to use docs/sessions instead:** Ongoing maintained documents → document source; multi-turn decisions → session summary.
 <!-- /context:section -->
 
 <!-- context:section id="sessions" -->
 ## Session summaries: `context-sessions-indexer`
 
-- **What you get:** from a saved conversation summary, the problem, the decisions actually reached, the reasons needed to understand them, the open questions and where they apply — with "proposed", "agreed", "implemented" and "verified" kept distinct. A summary need not concern code. A linked commit or merge request records what was discussed; it does not prove that a change merged, deployed or passed tests.
-- **How it reads:** a bounded summary prepared by the host or another tool, read directly.
-- **What it will not do:** scan chat history, load a full transcript or reconstruct a conversation from a diff.
-- **Add a note instead when** you only want to keep an excerpt or an observation rather than a conversation's decisions.
+- **Produces:** Problem statement, decisions actually reached, rationale, open questions, and scope — keeping *"proposed"*, *"agreed"*, *"implemented"*, and *"verified"* strictly distinct. A linked commit/MR records context only, not merge or test proof.
+- **Reads:** Bounded summaries prepared by the host or another tool.
+- **Won't do:** Scan chat history, load full transcripts, or reconstruct conversations from diffs.
+- **When to use notes instead:** Single excerpts or observations rather than conversation decisions.
 <!-- /context:section -->
 
 <!-- context:section id="creator" -->
 ## The creator: `context-indexer-create`
 
-`context-indexer-create` writes a reusable Indexer Skill in the directory you choose. Ask for it in plain language — it is not a slash command — and say explicitly that you want a new Context Indexer Skill for code, documents, notes or session summaries.
-
-It writes Skills only: it does not set up a knowledge workspace or start production. At the end it reports the files it created, the inputs it supports and its remaining limitations. See [Creating an Indexer](creating-an-indexer.md) for the full walkthrough.
+Writes a reusable Indexer Skill into the directory you specify. Trigger it in plain language (not a slash command) by explicitly asking for a new Context Indexer Skill for code, documents, notes, or session summaries. It writes Skills only — never initializes workspaces or runs production — and reports created files, supported inputs, and remaining limits ([Creating an Indexer](creating-an-indexer.md)).
 <!-- /context:section -->
 
 <!-- context:section id="installation" -->
-## How they are installed
+## Installation
 
-Installing the Context plugin (see [Installation](../../product/getting-started/installation.md)) makes all the built-in Indexers available to Claude Code, Codex and Cursor. The four Indexers are installed without a plugin prefix, so they keep the same names in every host. Restart or refresh the Agent host after installing.
+Installing the Context plugin ([Installation](../../product/getting-started/installation.md)) installs all built-in Indexers for Claude Code, Codex, and Cursor without a plugin prefix (same names on every host). Restart or refresh your Agent host afterward.
 <!-- /context:section -->
 
 <!-- context:section id="selection" -->
-## How the Agent chooses them
+## Automatic selection
 
-You do not call an Indexer directly; the Agent chooses the ones that fit your material when Context work starts. Ordinary coding and design conversations do not start it, so invoke Context explicitly or continue an active Context conversation. How the choice works, and how to replace or disable an Indexer, is described in [Choosing, Replacing and Disabling Indexers](providers-and-customization.md).
+You never invoke an Indexer by hand — the Agent selects matching Skills automatically whenever Context work runs (ordinary coding chats never trigger them). To steer, replace, or disable one, see [Choosing, Replacing and Disabling Indexers](providers-and-customization.md).
 <!-- /context:section -->
 
 <!-- context:section id="combining" -->
-## Several Indexers on one module
+## Combining several Indexers on one module
 
-Several Skills may examine different aspects of the same module, and their findings go into the same article rather than producing copies. Code establishes implemented behavior, while authorized notes or documents can explain business intent and rationale.
+Multiple Indexers can examine different facets of the same module and contribute to **one unified article** rather than duplicate pages (e.g., code proves behavior while notes/docs explain rationale). Supporting notes enrich existing pages; notes answering standalone questions earn their own page.
 
-A note that only supports an existing page is written into that page. A note that answers an independent reader question can become its own article.
-
-Next:
-
-- [Choosing, Replacing and Disabling Indexers](providers-and-customization.md) covers steering the choice in a workspace.
-- [Creating an Indexer](creating-an-indexer.md) and [Writing Indexer Guidance](code-indexers.md) cover writing your own.
-- [The Indexer System](../../architecture/knowledge/indexer-system.md) explains how Indexers fit into the production lifecycle.
+**Next:** [Choosing, Replacing and Disabling Indexers](providers-and-customization.md) · [Creating an Indexer](creating-an-indexer.md) · [Writing Indexer Guidance](code-indexers.md) · [The Indexer System](../../architecture/knowledge/indexer-system.md).
 <!-- /context:section -->

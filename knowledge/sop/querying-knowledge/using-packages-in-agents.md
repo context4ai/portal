@@ -8,47 +8,44 @@ timestamp: 2026-11-07T13:54:53.020Z
 # Using a Package in Your Agent
 
 <!-- context:section id="goal" -->
-A knowledge package is a plain folder of Markdown with a bundled query Skill, built from approved knowledge. It lets your Agent *use* the knowledge without the knowledge workspace that produced it — handy when you consume knowledge someone else maintains, or want answers in a project that has no workspace of its own.
+A **knowledge package** is a self-contained folder of approved Markdown plus a bundled query Skill. It lets your Agent consume team knowledge **without needing the workspace that built it** — ideal when reading another team's knowledge or working inside a project with no Context workspace of its own.
 
-This page is for people using a package. What a package contains and how it is built is in [Knowledge Packages](../outputs-and-sites/knowledge-packages.md).
+For package internals and build rules, see [Knowledge Packages](../outputs-and-sites/knowledge-packages.md).
 <!-- /context:section -->
 
 <!-- context:section id="share" -->
+## Making a package available to your Agent
 
-## Giving your Agent a package
+A package works right where it was built, from a global install, or from any folder your Agent host can read. Pick either setup:
 
-A package can be used where it was built, from a global installation, or from any folder your Agent host can read. There are two simple ways to make it available:
-
-- **Point the Agent at the folder** for the question at hand.
-- **Install the package's query Skill** into your host's Skills directory, so the Agent can reach the package in later tasks too.
+1. **One-off use:** point your Agent directly at the package folder for the current question.
+2. **Ongoing use:** install the bundled `context-knowledge-query` Skill into your host's Skills directory so it is available across future tasks.
 
 ```text
 Use the knowledge package in ./dist/billing-kb to answer questions in this
 project. Install its query Skill for this host.
 ```
 
-Every Context package ships the same `context-knowledge-query` Skill, so one installed copy serves all of them. It finds the packages it can reach: the package around it, a folder you name with `--root` or a collection with `--base`, directories listed in `CONTEXT_KNOWLEDGE_PACKAGES`, and packages recorded by your host's package manager when it supports them. After that, just ask your question — see [Asking Questions](asking-questions.md). You do not need to move files around.
+Because every Context package ships the exact same `context-knowledge-query` Skill, **one installed copy serves every package** the Agent can discover (the surrounding package, `--root` / `--base` paths, `CONTEXT_KNOWLEDGE_PACKAGES`, or host package-manager records). After that, just ask normally ([Asking Questions](asking-questions.md)) without copying files around.
 
-### Before you share a package
+### Before sharing a package with others
 
-If you build a package for others, tailor its search guide first: put your project's terminology, synonyms, common questions and preferred entry pages in `others/context/search-guide.md`, or explicitly accept the default when the package templates are reviewed. Leave the query Skill itself unchanged; Context keeps it identical across packages and replaces edited copies on build. See [Custom Output Templates](../outputs-and-sites/custom-output-templates.md).
-
+Tailor **`others/context/search-guide.md`** with your domain glossary, synonyms, common questions, and preferred entry pages (or explicitly accept the default template). Leave `context-knowledge-query/` itself unmodified — Context manages it centrally and replaces hand-edited copies on build ([Custom Output Templates](../outputs-and-sites/custom-output-templates.md)).
 <!-- /context:section -->
 
 <!-- context:section id="query" -->
+## How your Agent navigates a package
 
-## What your Agent does with it
+The query Skill enforces **navigate first, search second**:
 
-The bundled query Skill makes the Agent navigate before it searches. It first lists the packages it can read and, unless you named one, picks those whose index and search guide match the question. It then works out what kind of question you asked — a lookup, an explanation, a procedure, a rule, a relationship, a detail or a coverage question — opens the matching index and follows links to the likely page. It reads only the sections it needs and cites the page and heading it answered from; titles and descriptions help it choose where to look but never support a claim on their own.
-
-When the indexes do not narrow things down, it searches the packages for exact names, error strings or several terms at once. Search results are only leads: the Agent opens the page before answering. When the packages lack evidence, it says so and tells you what it checked.
-
+1. Lists discoverable packages and matches your question against each package's index and search guide (unless you named a specific package).
+2. Classifies your question (lookup, explanation, procedure, rule, relationship, detail, or coverage), opens the matching directory index, and follows links to target pages.
+3. Reads only the needed sections and cites visible page titles and headings (titles/descriptions guide navigation but never prove claims on their own).
+4. Falls back to keyword search for exact symbols, error strings, or multi-term queries when indexes don't narrow scope — treating hits strictly as leads to open and verify. If the package lacks evidence, it says so plainly and lists what it checked.
 <!-- /context:section -->
 
 <!-- context:section id="sources" -->
+## Following citations back to original sources
 
-## Going back to the sources
-
-Package pages keep their source citations. When a page's text does not settle a question, the query Skill follows its Sources entries itself: repository links at their recorded commit through the tools your host allows, document links at the current document. For code evidence read remotely, `/c4a:context-inspect-search` can follow those citations to the original documents and code at their recorded versions. See [Asking Questions](asking-questions.md) and [Choose how Context reads code](../source-graph/connecting.md#choose-how-context-reads-code).
-
+Every packaged page preserves its **Sources** section. When page prose alone can't settle a detail, the query Skill follows repository links at their recorded commit (via authorized host tools) and document links at the current document. For remote read-only code tracing without local clones, `/c4a:context-inspect-search` can follow citations straight through Source Graph — see [Asking Questions](asking-questions.md) and [Choose how Context reads code](../source-graph/connecting.md#choose-how-context-reads-code).
 <!-- /context:section -->

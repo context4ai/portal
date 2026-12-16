@@ -10,7 +10,7 @@ timestamp: 2026-10-19T18:48:05.928Z
 # Choosing, Replacing and Disabling Indexers
 
 <!-- context:section id="goal" -->
-Read this page when the built-in Indexers do not quite fit: you want a team's specialist Indexer used for some material, a built-in Indexer replaced, or one stopped altogether. Start from [Built-in Indexers](community-indexers.md) to see what the shipped Indexers already cover; how the workflow uses Indexers internally is described in [The Indexer System](../../architecture/knowledge/indexer-system.md).
+Use this guide when built-in Indexers aren't quite enough — you want to apply a specialist Indexer to specific material, swap out a built-in Indexer, or disable one completely. See [Built-in Indexers](community-indexers.md) for defaults and [The Indexer System](../../architecture/knowledge/indexer-system.md) for lifecycle internals.
 
 ```mermaid
 flowchart TD
@@ -23,74 +23,68 @@ flowchart TD
 <!-- /context:section -->
 
 <!-- context:section id="selection" -->
-## How the Agent chooses
+## How the Agent picks Indexers
 
-You do not pick Indexers by hand. When a stage is planned, the Agent looks at the Skills installed and enabled in your Agent host, picks the ones that fit the actual material and reader task, and uses their guidance for planning and writing. A Skill's name is only a hint; the Agent decides whether it fits the material in front of it.
+At planning time, the Agent inspects every enabled Skill in your host and picks the ones matching the actual material and reader task (a Skill's name is only a hint). It always:
 
-The Agent always:
+- skips Skills you have **disabled** in the host;
+- honors any **explicit replacement** you requested.
 
-- leaves out Skills you have disabled in the host;
-- follows an explicit replacement you have asked for, such as your own Indexer standing in for a built-in one.
-
-The work-start report shows which Skills the Agent intends to use, so you can correct the choice before writing starts; see [Confirming the Work-Start Report](../planning-and-production/start-reports.md).
+Check the **Indexing guidance** line in the [Work-Start Report](../planning-and-production/start-reports.md) to verify or override the choice before writing begins.
 <!-- /context:section -->
 
 <!-- context:section id="install-vs-select" -->
-## Installing is not selecting
+## Installing ≠ selecting
 
-Installing an Indexer in your host makes it discoverable; it does not switch it on for every knowledge workspace. What a workspace keeps long term is its purpose, reader goals, coverage and authorized sources — not a list of Indexers. Each time work is planned, the Agent chooses again from the Skills the host makes available, for the material in front of it.
-
-So after installing a new Indexer, say in your request which material should use it when that matters to you, and check the Indexing guidance line of the work-start report. Disabling a Skill in the host takes it out of the next choice.
+Installing an Indexer makes it *discoverable*, not permanently bound to every workspace. Workspaces store purpose, audience, coverage, and sources — **not** an Indexer list — so selection happens fresh at each planning step. When a specific Skill matters, mention it in your request and verify the work-start report; disable unwanted Skills directly in the host.
 <!-- /context:section -->
 
 <!-- context:section id="combine" -->
-## Several Indexers on one module
+## Combining Indexers on one module
 
-Several Indexers can explain different aspects of one module, and their findings support the same article. A different source type alone does not call for another page. Two patterns are common:
+Different source types do not require separate pages — multiple Indexers feed into the same article:
 
-- **Different Indexers for different sources or modules.** Each source or module gets the Indexer that suits it — for example the Code Indexer for a service and the Note Indexer for the notes its on-call engineers keep.
-- **Two Indexers on the same module.** The general `context-code-indexer` explains the module's structure, and a specialist for the module's framework, or notes that explain business intent, add what the structure does not show.
+- **By source or module:** e.g., Code Indexer for a service + Note Indexer for its on-call notes.
+- **Layered on one module:** General `context-code-indexer` for structure + a framework specialist or business-intent notes for domain context.
 <!-- /context:section -->
 
 <!-- context:section id="replace" -->
 ## Replacing a built-in Indexer
 
-You can replace a built-in Indexer for part of a workspace — for example, your team's on-call Q&A Indexer instead of the Note Indexer for a range of notes.
-
-1. Install and enable the new Skill in your host; see [Creating an Indexer](creating-an-indexer.md).
-2. Continue the workspace through `/c4a:context` and state the replacement explicitly:
+1. Install and enable your custom Skill ([Creating an Indexer](creating-an-indexer.md)).
+2. Continue the workspace via `/c4a:context` and state the swap explicitly:
 
    ```text
    For the notes under oncall/, use oncall-qa-indexer instead of the Note Indexer. Keep the current choice for all other sources.
    ```
 
-3. Ask the Agent which Indexers it actually chose and for which material, then check the pages it writes.
-4. When nobody needs the old Skill any more, disable it in the host.
+3. Ask which Indexers were selected for each source, then verify the written pages.
+4. Once no workspace needs the old Skill, disable it in your host.
 
-Keep the Context plugin installed while you do this. It also carries the production, planning, question and creation entries, and the other built-in Indexers still serve the rest of your sources.
+> Keep the **Context plugin** installed — it still provides core workflow entries and the remaining built-in Indexers.
 <!-- /context:section -->
 
 <!-- context:section id="steer" -->
-## At a glance
+## Quick reference
 
-| You want to | Do this |
+| Goal | Action |
 | --- | --- |
-| Add a specialist | Create it with [Creating an Indexer](creating-an-indexer.md) and install it where your host can see it, then say in your request which material should use it. |
-| Prefer your team's Indexer over a built-in one for some material | State the replacement explicitly in the workspace, as in "Replacing a built-in Indexer" above. |
-| Stop an Indexer from being used | Disable the Skill in your Agent host. |
-| Adjust the guidance for one task | Say so in the task. The choice applies to that task only and does not change the Skill. |
+| **Add a specialist** | Create via [Creating an Indexer](creating-an-indexer.md), install in host, and specify target material in your request |
+| **Override a built-in Indexer** | State the replacement explicitly in `/c4a:context` (step 2 above) |
+| **Stop an Indexer completely** | Disable the Skill in your Agent host |
+| **One-off tweak for a single task** | State the adjustment in that task (doesn't alter the Skill) |
 
-When a structural fact is missing from what the Agent can see in code, writing guidance cannot create it; that calls for a parser. See [Code Extraction](../../architecture/knowledge/code-extraction.md).
+> If a structural fact isn't visible in code at all, writing guidance can't invent it — you need a parser ([Code Extraction](../../architecture/knowledge/code-extraction.md)).
 <!-- /context:section -->
 
 <!-- context:section id="where" -->
 ## Where custom Indexers live
 
-| Location | Visible to |
+| Install location | Visible to |
 | --- | --- |
-| A repository's `.claude`, `.cursor` or `.agents` directory | Anyone opening that repository in the matching host; no plugin namespace |
-| A user-level directory: `~/.agents/skills` (Codex, Cursor) or `~/.claude/skills` (Claude Code) | All your projects on that machine; the shipped Indexers are installed here too |
-| A plugin you distribute | Everyone who installs the plugin |
+| **Repo `.claude/`, `.cursor/`, or `.agents/`** | Anyone opening that repo in the matching host (no plugin namespace) |
+| **User `~/.agents/skills` (Codex/Cursor) or `~/.claude/skills` (Claude Code)** | All your projects on that machine (same place built-in Indexers live) |
+| **Distributed plugin** | Everyone who installs the plugin |
 
-Keep the Skill portable and use your usual installation channel.
+Keep every custom Skill portable and distribute it through your normal channel.
 <!-- /context:section -->

@@ -4,48 +4,51 @@ description: 把知识包交给你的 Agent 使用，了解提问时 Agent 会�
 translation:
   locale: zh-CN
   artifact_ref: e9c6dca7-c6c3-40f5-8439-726ad9262b15
-  source_digest: 537685d16e936ff33dee97ec258b961d36b2f2d701e75ed1f7aee9054a8f2c38
-  translated_at: 2026-11-07T13:55:43.910Z
+  source_digest: a22a2e89e33122e00d34846c2685a037c775f768b1d3c952c7a5d9cf65524e9c
+  translated_at: 2026-12-15T11:56:37.347Z
 ---
 
 # 在 Agent 中使用知识包
 
 <!-- context:section id="goal" -->
-知识包是一个由 Markdown 组成的普通文件夹，附带一个查询 Skill，由已批准的知识构建而成。它让你的 Agent 无需生产它的知识工作区也能*使用*这些知识——当你使用别人维护的知识，或想在一个没有自己知识工作区的项目中获得回答时，这会很方便。
+**知识包**是一个包含已批准 Markdown 与内置查询 Skill 的自包含目录，让你的 Agent **无需拥有生产该知识的工作区**即可消费团队知识——非常适合阅读其他团队的知识，或在没有独立 Context 工作区的项目中直接问答。
 
-本页面向使用知识包的人。知识包包含什么以及如何构建，见 [知识包](../outputs-and-sites/knowledge-packages.md)。
+知识包内部结构与构建规范见[知识包](../outputs-and-sites/knowledge-packages.md)。
 <!-- /context:section -->
 
 <!-- context:section id="share" -->
-## 把知识包交给你的 Agent
+## 把知识包交给 Agent
 
-知识包可以在构建位置使用，也可以通过全局安装使用，或放在 Agent 宿主能读取的任意文件夹中。有两种简单的方式让它可用：
+知识包既可直接在构建位置使用，也可全局安装或放在宿主可读的任意目录。两种接入方式任选其一：
 
-- **让 Agent 指向该文件夹**，用于当前的问题。
-- **把知识包的查询 Skill 安装**到宿主的 Skills 目录，这样 Agent 在之后的任务中也能找到这个知识包。
+1. **临时使用：** 针对当前问题直接把知识包目录告诉 Agent。
+2. **长期使用：** 把随包附带的 `context-knowledge-query` Skill 安装到宿主的 Skills 目录，供后续所有任务复用。
 
 ```text
 使用 ./dist/billing-kb 中的知识包回答这个项目里的问题。
 为当前宿主安装它的查询 Skill。
 ```
 
-每个 Context 知识包都带有相同的 `context-knowledge-query` Skill，因此安装一份即可服务所有知识包。它会找到能访问的知识包：它所在的知识包、你用 `--root` 指定的文件夹或用 `--base` 指定的集合、`CONTEXT_KNOWLEDGE_PACKAGES` 中列出的目录，以及宿主包管理器（如果支持）记录的知识包。之后直接提问即可——参见 [提问](asking-questions.md)。你不需要移动文件。
+由于每个 Context 知识包携带完全相同的 `context-knowledge-query` Skill，**安装一份即可服务所有可发现的知识包**（当前所在包、`--root`/`--base` 目录、`CONTEXT_KNOWLEDGE_PACKAGES` 或宿主包管理器记录的包）。安装后无需搬移文件，直接提问即可（[提问](asking-questions.md)）。
 
-### 分享知识包之前
+### 对外分享知识包前
 
-如果你为他人构建知识包，请先定制它的检索指南：把项目的术语、同义词、常见问题和首选入口页面写进 `others/context/search-guide.md`，或者在知识包模板审核时明确接受默认模板。查询 Skill 本身请保持不变；Context 会让它在各知识包中保持一致，并在构建时替换被修改的副本。参见 [定制输出模板](../outputs-and-sites/custom-output-templates.md)。
+请先在 **`others/context/search-guide.md`** 中补充项目术语、同义词、常见问题与首选入口页（或在模板审核时明确接受默认模板）。请勿手改 `context-knowledge-query/` 本身——它由 Context 统一维护，构建时会覆盖修改过的副本（[定制输出模板](../outputs-and-sites/custom-output-templates.md)）。
 <!-- /context:section -->
 
 <!-- context:section id="query" -->
-## Agent 会如何使用它
+## Agent 如何浏览知识包
 
-随包提供的查询 Skill 让 Agent 先浏览再搜索。它会先列出能读取的知识包，如果你没有指定，就挑选索引和检索指南与问题相符的那些。然后它会判断你提的是哪类问题——查找、解释、操作流程、规则、关系、细节还是覆盖范围——打开对应的索引，沿链接找到可能的页面。它只阅读需要的章节，并引用作答所依据的页面和标题；标题和描述帮助它决定去哪里找，但本身绝不能作为结论的依据。
+内置查询 Skill 强制执行**先导航，再搜索**：
 
-当索引无法缩小范围时，它会在这些知识包中搜索精确的名称、错误字符串或同时搜索多个词。搜索结果只是线索：Agent 会先打开页面再作答。当这些知识包缺少证据时，它会如实说明，并告诉你它检查了哪些内容。
+1. 列出可读取的知识包，除非你明确指定，否则按各包索引与检索指南匹配问题；
+2. 判定问题类型（查找、原理解释、操作流程、规则、关系、细节或覆盖面），打开对应目录索引并顺链接定位目标页；
+3. 只读取必要章节并引用可见页面标题与小节标题（标题与摘要仅作寻路提示，绝不单独作为论断依据）；
+4. 仅当索引无法收敛时，才对精确符号、报错字符串或多关键词执行全文搜索——并把命中结果严格当作线索先开页核实再作答；若缺少证据则如实说明并列出已查范围。
 <!-- /context:section -->
 
 <!-- context:section id="sources" -->
-## 回到来源
+## 沿引用回溯原始来源
 
-知识包页面保留了来源引用。当页面正文不足以回答问题时，查询 Skill 会自行沿其 Sources 条目查找：仓库链接通过宿主允许的工具按记录的提交读取，文档链接打开当前文档。需要远程读取代码证据时，`/c4a:context-inspect-search` 可以沿这些引用，追溯到记录版本下的原始文档和代码。请参阅 [提问](asking-questions.md) 和 [选择 Context 读取代码的方式](../source-graph/connecting.md#choose-how-context-reads-code)。
+包内每页都完整保留 **Sources** 章节。正文不足以定论时，查询 Skill 会自行沿引用回查（通过宿主授权工具读取固定提交代码，或打开原文档）。如需在无本地克隆下远程追溯固定版本代码，`/c4a:context-inspect-search` 可直接通过 Source Graph 回溯——见[提问](asking-questions.md)与[选择 Context 读取代码的方式](../source-graph/connecting.md#choose-how-context-reads-code)。
 <!-- /context:section -->

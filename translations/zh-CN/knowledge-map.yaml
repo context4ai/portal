@@ -15,12 +15,6 @@ entries:
   getting-started/installation:
     title: 安装
     source_digest: 5f885121c5681f5c8dd186e2fa072c2adb8d23f5b7a27a070c7563775b93c7eb
-  getting-started/knowledge-workspace:
-    title: Context 知识工作区
-    source_digest: 23971590ac8c37aa34a018a19c2e858329eec4ba76ccb9816f3927e60dc4b13b
-  getting-started/large-projects:
-    title: 复杂任务
-    source_digest: 4c570da8bcbe249687387e373b6ebaf3b2df22cbd716a28d4b761af996d0287d
   getting-started/quick-start:
     title: 快速开始
     source_digest: a9691e144560208a4c85276afbfc280ee471d5101a3e1957da00fbb0cfd0932e
@@ -34,8 +28,8 @@ entries:
     title: 指南
     source_digest: a3abdaa119eddbce82c4ddd20010352dec7ae5b37edd7592b9fb19aad0c30830
   guides-agentgraph:
-    title: Agent Graph
-    source_digest: 72d53e8adbd472c9d7f5804e9a8610d2c63c779f064f9e81d958edee74b823a3
+    title: Agent Graph（开发者）
+    source_digest: 099c1ef9a82dbc8b5dceaa34490cf521f2c84548de1ae717cda769f2a83f3086
   guides-agentgraph/authoring-graphs:
     title: 编写 Graph
     source_digest: c6cc5da713acb7e8cc4f8982bcdb6dee974a429d5b66ea370cc02a1db97b1175
@@ -51,9 +45,6 @@ entries:
   guides-indexers:
     title: 定制 Indexer
     source_digest: 8a53e6f517b67ee38d018e07edcb72fb981e39628681a906ab6856e8ed2aa911
-  guides-indexers/code-indexers:
-    title: 编写 Indexer 指引
-    source_digest: 3bc9cb23757f68818d07c4d160e2e01c8952e69c73cc9105985ee1e76a5eae8d
   guides-indexers/community-indexers:
     title: 内置 Indexer
     source_digest: 718da7500fe0548beac45ccca7de67418fdcef01f4421a945c9403aa6768b18e
@@ -70,14 +61,11 @@ entries:
     title: 定制输出模板
     source_digest: 435a38e619d9aa365ab5814c899e1e497ec5c5bc3d65e7a04db1be1ef528d7fd
   guides-outputs/documentation-sites:
-    title: 文档站
-    source_digest: e6fc4f6bbaa837ef901e0be2d493a7ce7dddd3b6fc5aa3f14fbf0483c07903d6
+    title: 文档站与 LLM Docs
+    source_digest: 38f7c2eb9873679f3df9f2c5168c957fe406b003c7b071e223a5bdb81a750998
   guides-outputs/knowledge-packages:
     title: 知识包
     source_digest: e07155cf111054426ee53df80affa343cfc4e6820b77f08e450ceb0c170cb2e3
-  guides-outputs/llm-docs:
-    title: LLM Docs
-    source_digest: a260fe94ff286a8dc3d9f38a1b5c371d38b09a33c42b1cb71616bcd20d2843ae
   guides-outputs/multilingual-sites:
     title: 多语言站点
     source_digest: 046da654edeb37265e841385773a7dc8efd38446cf57896f305fc471480de7e0
@@ -85,11 +73,8 @@ entries:
     title: 页面与主题定制
     source_digest: 4225d283634d2d39958dabdfcff8734b89495481f716e15f990956e399c11c75
   guides-practices:
-    title: 实践与测评
-    source_digest: eb49120b37915ed6d68ab2493c19be0b46e181e223a05d8e91b1d54c761ea126
-  guides-practices/anthropic-wiki:
-    title: 知识测评 vs Anthropic Wiki
-    source_digest: db4543bcebd4546f98c09d3a5ce4731a73c05959f77a21d56346af237bcd5900
+    title: 实践与选型
+    source_digest: e5360c1554b3c54c7d6c65faf3633272e871d2b7eadb13604da186065ca006f1
   guides-practices/best-practices:
     title: 最佳实践
     source_digest: e6c55f371fd36367890e2dd5f92a5bdc7b1cdac1d0bc29e3e1120a31ce0718ce
@@ -99,15 +84,6 @@ entries:
   guides-practices/evaluating-your-knowledge-base:
     title: 评测知识库效果
     source_digest: 527eb4e55d0b5f99a5c317535708226cca59315ed883cf72464271ccf8e7e03e
-  guides-practices/evaluation-standard:
-    title: 测评评分与计时标准
-    source_digest: 9b89b6b7af639eedb398e126cf86a8b51b5f8fa51f8f7cb53b654b056516706a
-  guides-practices/knowledge-retrieval:
-    title: 知识测评 vs LLM-Wiki
-    source_digest: 82e9e17ab9b55a8c40ceb4f95bfa04602a0889af4d0b1cbe5169c3ad7f38dc56
-  guides-practices/operational-knowledge:
-    title: 把运维手册写成知识
-    source_digest: 4f5d12170a54c725344aed5838cccf57f306d229d9bf3fc12f8a7fe011b86724
   guides-production:
     title: 规划与生产
     source_digest: 50d5cde41bff94d834d45b312347e17070e77f54e8dce2d72ad30dd754ec3779
@@ -162,30 +138,36 @@ entries:
   guides-service/building-a-knowledge-service:
     title: 搭建知识服务
     source_digest: 5c18c2eccc563a1633c0714166b7574acc57b45c8a56c26c31c720bb21b3ef94
+  guides-service/operational-knowledge:
+    title: 把运维手册写成知识
+    source_digest: 4f5d12170a54c725344aed5838cccf57f306d229d9bf3fc12f8a7fe011b86724
   guides-service/using-the-bot-in-team-chat:
     title: 在团队聊天中使用
     source_digest: 187f1189f8917077fea435bd1bab5018957d221e7a6b663976eee0f75cb1ff22
   guides-sourcegraph:
     title: Source Graph
     source_digest: feeef398bc8e969bbba120bc05eb2a3d7117dc0799bb65000b74b44c2f21ef5e
-  guides-sourcegraph/authentication-and-access-control:
-    title: 运维：登录与权限
-    source_digest: 2208bf2aafbb89df5e52bfc9ce621355c9bdb02885f54bee7b2a695261448df5
+  guides-sourcegraph-ops:
+    title: Source Graph 自部署与运维
+    source_digest: 6d50c60d6cee161897cca635eeb732f7d33dc35f32e9ecfa57b688115b0d8993
+  guides-sourcegraph-ops/authentication-and-access-control:
+    title: 登录与权限
+    source_digest: f0b9a79d18204698804170577630a34bfa6701e88b93733e95c2670b73ea9331
+  guides-sourcegraph-ops/operations:
+    title: 日常运维
+    source_digest: 34efaf62361f68deb8763926cff111dcddcae662392243c17bfb9a99a4646260
+  guides-sourcegraph-ops/self-hosting:
+    title: 部署
+    source_digest: fa74c4923277f74278f15cf040a5b4d91fa21d0030d406d064828ec3bafe6a84
   guides-sourcegraph/connecting:
     title: 连接 Agent 与工具
     source_digest: 9d5590e8f492387f42873e35e8722b7f2b3e679c0941e59114106fbbd312bdf7
   guides-sourcegraph/introduction:
     title: Source Graph 是什么
     source_digest: 7a42fbbe87c1eddf1f1594056150cf506eda55e23a13825cde3eef41fc37bea4
-  guides-sourcegraph/operations:
-    title: 运维：日常运维
-    source_digest: de48850c9c72a3edc7f5d8cea309ea6865c85077a321baacc0bd40c9bd155f39
   guides-sourcegraph/registering-repositories:
     title: 登记与管理仓库
     source_digest: aa954f7c7b59d00e0da0096b9795aaf0655cc328b2f3b30ed06c58cf67286691
-  guides-sourcegraph/self-hosting:
-    title: 运维：部署
-    source_digest: 84f5c341aa2c6172243d2f9fdb0ea91a2428976bd779abe73ad44a66fc331d2e
   guides-sources:
     title: 添加来源
     source_digest: f177d2e699b46bf45f2af50e574c69c4f452730513d4c9c99a71988607359bec
@@ -252,6 +234,15 @@ entries:
   hiw-agentgraph/why-graph-engineering:
     title: Graph Engineering 设计原则
     source_digest: 9cced22d04b6085b7e03e7d012d9af06c575b96ecff3104ef208dbabf65c43b7
+  hiw-benchmarks:
+    title: 测评与基准
+    source_digest: cd711ad28f81a6894ef2c20ed9884cf9c2fa98d6e1a68132e0751e18fb561ef2
+  hiw-benchmarks/anthropic-wiki:
+    title: 知识测评 vs Anthropic Wiki
+    source_digest: db4543bcebd4546f98c09d3a5ce4731a73c05959f77a21d56346af237bcd5900
+  hiw-benchmarks/knowledge-retrieval:
+    title: 知识测评 vs LLM-Wiki
+    source_digest: 82e9e17ab9b55a8c40ceb4f95bfa04602a0889af4d0b1cbe5169c3ad7f38dc56
   hiw-context:
     title: Context 架构
     source_digest: a35230c247600d4eac46f65570713e2098cdd1f1455e7f13145456135bd71a85
@@ -330,9 +321,18 @@ entries:
   reference-context/cli-commands:
     title: CLI 命令
     source_digest: 3209c2db29c20315c678f63957497a98f904f2b7fbfa105f8086ce09dda1b792
+  reference-context/code-indexers:
+    title: 编写 Indexer 指引
+    source_digest: 3bc9cb23757f68818d07c4d160e2e01c8952e69c73cc9105985ee1e76a5eae8d
+  reference-context/evaluation-standard:
+    title: 测评评分与计时标准
+    source_digest: 9b89b6b7af639eedb398e126cf86a8b51b5f8fa51f8f7cb53b654b056516706a
   reference-context/knowledge-collections:
     title: 知识分类
     source_digest: cc491b0a9152c9a42495c40e7e7d932f15165e88906420bff06dfad3ebfea578
+  reference-context/knowledge-workspace:
+    title: Context 知识工作区
+    source_digest: 23971590ac8c37aa34a018a19c2e858329eec4ba76ccb9816f3927e60dc4b13b
   reference-context/package-templates:
     title: 包模板
     source_digest: dfbb95aab37e1f21b074e7422d1fc1e90598ee1de67ab284f2cbb88d2e50bfc3

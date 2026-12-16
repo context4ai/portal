@@ -9,7 +9,7 @@ timestamp: 2026-11-30T05:12:17.324Z
 # Code Repositories
 
 <!-- context:section id="goal" -->
-A registered repository is a **source boundary**: the code the Agent may read and cite while writing knowledge. Registration pins the repository to one commit, so every citation points at code that will not shift underneath it. It does not decide what to write; that comes later, in the [work-start report](../planning-and-production/start-reports.md).
+A registered repository defines a **pinned source boundary**: the exact commit the Agent may read and cite while drafting knowledge, ensuring citations never drift underneath approved pages. Registration does not decide what to write — that happens in the [work-start report](../planning-and-production/start-reports.md).
 
 ```mermaid
 flowchart LR
@@ -23,72 +23,76 @@ flowchart LR
 <!-- context:section id="ask" -->
 ## Ask the Agent
 
-Name the checkout and the part of it the readers need. Plain language is enough:
+Name the local checkout and which area readers care about:
 
 ```text
 Use ../payments-service as a code source. Readers need the refund flow;
 skip the legacy admin module.
 ```
 
-When your request already names exact local modules, the Agent does not ask you to repeat them or to supply remote URLs: it finds each one on disk and reads the repository's remote and current commit from the checkout. It asks only when a name is ambiguous, nothing matches, or picking a match would widen the scope you gave.
+If you name exact local modules, the Agent won't ask you to repeat them or supply remote URLs — it locates each on disk and reads the remote URL and current commit automatically. It asks only when a name is ambiguous, nothing matches, or choosing a match would widen your stated scope.
 <!-- /context:section -->
 
 <!-- context:section id="recorded" -->
 ## What gets recorded
 
-Context records the repository, the module you chose and the commit it read. Every citation in the resulting pages points at that commit, so readers can open exactly the code a statement was based on. Code needs no separate capture step: the Agent reads the checkout at the pinned commit. Several repositories and documents added together share one registration date.
+Context records the repository remote, selected module, and pinned commit SHA. Every citation in generated pages points directly at that commit so readers can inspect the exact lines behind each claim. Code needs no capture step because the Agent reads the checkout at the pinned commit. Sources registered together share one registration date.
 
-The options behind this are listed in the [CLI Commands](../../product/reference/context/cli-commands.md) reference.
+Full CLI flags: [CLI Commands](../../product/reference/context/cli-commands.md).
 <!-- /context:section -->
 
 <!-- context:section id="monorepo" -->
-## Monorepos: pick packages, not the whole tree
+## Monorepos: pick specific packages, not the whole tree
 
-Context never widens a boundary on its own from the current directory, package names or Git remotes. When a monorepo has several packages, the Agent shows their paths and asks which ones should become sources, then registers each chosen package separately, as described below.
+Context **never** widens a repository boundary on its own from your working directory, package names, or Git remotes. For a multi-package monorepo, the Agent lists package paths, asks which ones belong in scope, and registers each chosen package as its own source.
 
-Choose the packages explicitly; filtering files later cannot select a package. Discuss obsolete or unrelated areas before indexing them — unnecessary code costs reading time and tokens — but do not drop a directory merely because its name looks old.
+Choose packages explicitly — later file filters cannot select a package. Trim obsolete or unrelated code up front to save reading time and tokens, but don't skip a folder purely because its name sounds old.
 <!-- /context:section -->
 
 <!-- context:section id="package-scope" -->
-
 ## How a package is registered
 
-Each chosen package is registered by its directory inside the repository, so the Agent reads only that directory and every citation points into it. The Agent records that directory in one of three ways:
+Each selected package is registered by its **repository-relative directory** (`.` means the whole repo), so the Agent reads only that subtree and every citation stays inside it. Three registration forms are supported:
 
-- it points at the package directory of a local checkout, and Context works out the repository, the current commit and the directory from there;
-- it points at the checkout's root and names the package directory relative to that root; or
-- it gives only the repository's remote and the commit to pin, together with the package directory, so a package can be registered before anyone has a checkout of it.
+1. Point at a **package directory** inside a local checkout — Context infers repo, commit, and relative directory automatically.
+2. Point at the **checkout root** and specify the relative package directory.
+3. Supply only the **remote URL, pinned commit SHA, and package directory** — useful before anyone has a local checkout.
 
-Context checks the pinned commit before it writes the registration. Reading from a checkout, the checkout must have the commit; a commit only its origin has is fetched once, and one neither has, such as a mistyped SHA, is refused. When repositories are read through Source Graph ([Updating Knowledge](../updates-and-versions/updating-knowledge.md)), Source Graph must be able to read the commit, or a branch or tag of the remote must point at it — then the update prepares it later. Otherwise the registration is refused, also when Source Graph cannot be reached or still needs authorization. An older commit that no branch or tag points at can still be registered on request, with a warning.
+**Commit verification rules:**
 
-The directory is always relative to the repository root, and `.` means the whole repository. Context refuses a directory that lies outside the repository. When a local path already points inside a package, that path decides the scope: naming a different directory as well is rejected rather than silently choosing one of them. Several packages of one repository can share one checkout. The options behind each form are in the [CLI Commands](../../product/reference/context/cli-commands.md) reference.
+- **Local checkout:** The commit must exist locally (or be fetched once from `origin`); nonexistent/mistyped SHAs are rejected.
+- **Via Source Graph** ([Updating Knowledge](../updates-and-versions/updating-knowledge.md)): Source Graph must be able to read the commit, or a remote branch/tag must point to it so an update can prepare it later — otherwise registration is rejected (including when Source Graph is unreachable or unauthorized). An older unreachable-by-branch commit can still be registered on explicit request, with a warning.
 
+Directories outside the repo are rejected. If a local path already points inside a package, naming a conflicting directory is rejected rather than silently picking one. Multiple packages from one repo can share a single checkout. See [CLI Commands](../../product/reference/context/cli-commands.md).
 <!-- /context:section -->
 
 <!-- context:section id="parsers" -->
 ## How the code is read
 
-You do not configure parsing per repository; it is part of the selected Indexer. The Indexer looks at languages, manifests, entry points, routes and contracts, then uses the smallest set of parsers that answers the readers' questions. Community parsers cover TypeScript/JavaScript, Go, Rush monorepos, Thrift, Protobuf, Markdown/MDX, API contracts, stylesheets and SQL schemas. See [Code Extraction](../../architecture/knowledge/code-extraction.md) for how parser results become pages.
+You don't configure parsers per repository — the selected Indexer inspects languages, manifests, entry points, routes, and contracts, then invokes the minimal set of parsers needed to answer reader questions. Built-in parsers cover **TypeScript/JavaScript, Go, Rush monorepos, Thrift, Protobuf, Markdown/MDX, API contracts, stylesheets, and SQL schemas**. See [Code Extraction](../../architecture/knowledge/code-extraction.md).
 <!-- /context:section -->
 
 <!-- context:section id="clones" -->
-
 ## Checkouts on another machine
 
-Git keeps only what is needed to find the code again — the remote, the pinned commit and the module paths — not the checkout itself. When the knowledge workspace is opened elsewhere and a task needs that code, the Agent offers three choices:
+Git stores only the remote, pinned commit, and module paths — never the source checkout itself. When you open the workspace on another machine and need code access, the Agent offers three options:
 
-1. point it at an existing local checkout;
-2. name a bounded directory it may search for a matching checkout; or
-3. let Context clone the registered repository into the workspace's temporary area.
+1. Point to an **existing local checkout**.
+2. Name a **bounded directory** to search for a matching checkout.
+3. Let Context **clone the registered repository** into the workspace's temporary area.
 
-A clone always uses the registered commit, so existing knowledge stays reproducible. It is shallow, and partial where Git supports it; when every registered module is bounded to a package directory, only those directories are checked out; file contents the knowledge cites are downloaded later, when an update needs them. A long clone or fetch keeps going while Git still reports progress, stops after about five minutes without progress and after 30 minutes at most, and its failure names the source without showing credentials. In ordinary mode the Agent asks before cloning (in [Fully Managed Mode](../planning-and-production/managed-mode-and-review-policy.md) it restores repositories within your selected scope without asking); it never searches an unspecified disk root or substitutes another branch or a similar repository.
+**Clone behavior & safeguards:**
 
+- Always checks out the **exact registered commit** for reproducibility.
+- Uses **shallow + partial clones** (when Git supports it): if every registered module is scoped to a package directory, only those directories are checked out; cited file contents are fetched lazily when an update needs them.
+- **Timeouts & security:** Continues as long as Git reports progress, aborts after ~5 minutes of stall or 30 minutes max, and reports failures by source name without leaking credentials.
+- In ordinary mode the Agent asks before cloning (in [Fully Managed Mode](../planning-and-production/managed-mode-and-review-policy.md) it restores in-scope repos automatically). It never scans an unspecified disk root or substitutes another branch or similar repo.
 <!-- /context:section -->
 
 <!-- context:section id="later" -->
-
 ## When the code moves on
 
-Registration keeps its commit until you decide otherwise. Moving it with `context source add repo <date> --module <name> --ref <sha>` changes only the registration: when existing knowledge was processed at the old commit, the command's `next` hint and the workspace Route both point to `context update --pending`, which processes the new commit. To bring knowledge up to a newer commit, ask for an update: the Agent prepares the new version, compares it with what existing pages cite, and asks which pages need changes. The knowledge moves to the new commit only after the selected revisions are approved and the outputs rebuilt. See [Updating Knowledge](../updates-and-versions/updating-knowledge.md).
+A registered repository stays pinned to its commit until you decide to move it. Running `context source add repo <date> --module <name> --ref <sha>` updates only the registration: when existing knowledge was built from the old commit, both the command's `next` hint and the workspace Route guide you to `context update --pending` to process the new commit.
 
+To bring pages up to date, simply ask for an update: the Agent prepares the new commit, diffs it against what approved pages actually cite, and asks which pages to revise. Knowledge moves to the new commit only after selected revisions are approved and outputs rebuilt. See [Updating Knowledge](../updates-and-versions/updating-knowledge.md).
 <!-- /context:section -->

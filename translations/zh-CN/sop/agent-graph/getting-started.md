@@ -4,72 +4,66 @@ description: 用最新版 CLI，在大约十分钟内创建、校验、测试、
 translation:
   locale: zh-CN
   artifact_ref: 3eab390f-44a1-49e0-a4d5-317b4705b6b9
-  source_digest: 4bd1d5343437b0e21c808904228a219b21d40e2f014a29656d860718d0b0559c
-  translated_at: 2026-10-19T19:47:45.248Z
+  source_digest: cbd0dfca7363625069d324bac95f79853f8886e7972846412449e6707605f8ac
+  translated_at: 2026-12-15T11:56:37.347Z
 ---
 
 # Agent Graph 快速上手
 
 <!-- context:section id="choose" -->
-大约十分钟后，你会得到一个可运行的入门 Provider：它能通过校验和 Graph 测试，能为 Agent 的下一步返回 Route，会记录一次 Run，并能构建成可随你自己的包一起发布的可迁移产物包。
+约 10 分钟内，使用 Node.js 20+ 与 `npx @c4a/agent-graph@latest`（免预装），完成一个入门 **Agent Graph Provider** 的初始化、校验、测试、评估、运行与打包。
 
-本教程适合新建 Skill 或工作流。执行这些命令只会创建一个 Provider 开发项目，本身不会接入任何 Skill，也不会改变 Agent 的工作方式。如果你要改进现有 Skill，或在产品中嵌入 Agent Graph，请先在 [Agent Graph 是什么](introduction.md) 中选择对应路径。
-
-你需要 Node.js 20 或更高版本。每条命令都通过 `npx @c4a/agent-graph@latest` 运行最新版 CLI，因此无需事先安装任何东西。
+> 本教程从零新建一个 Provider 开发项目（不改动任何现有 Agent 宿主）。如果要迁移已有 Skill 或嵌入产品，请先在[Agent Graph 是什么](introduction.md)选择对应路径。
 <!-- /context:section -->
 
 <!-- context:section id="init" -->
-## 1. 创建 Provider
+## 1. 初始化入门 Provider
 
 ```bash
 npx @c4a/agent-graph@latest init ./example-provider --id example-provider
 cd example-provider
 ```
 
-生成的项目是一个完整而最小的 Provider：
-
-| 文件 | 说明 |
+| 生成文件 | 用途 |
 | --- | --- |
-| `provider.yaml` | Provider 清单：ID、版本、Graph 列表和 Code Catalog |
-| `graphs/main.yaml` | 一个 Graph，入口为 `default`，包含 Action 节点 `work` 和 Terminal（终止节点）`done` |
-| `actions/work.yaml` | 一个 Agent Action（`runner: agent`、`effect: write`），绑定到下面的 Skill |
-| `skills/getting-started/SKILL.md` | 一个轻量 Skill，其元数据绑定 Provider、Graph `main` 和 Entry `default` |
-| `resources/procedure.md` | Route 要求 Agent 读取的流程 |
-| `codes.yaml` | 声明原因码 `route.main.work` 的 Code Catalog |
-| `tests/main.yaml` | 一个 Graph 测试，断言入门 Route 处于可执行状态 |
+| `provider.yaml` | Provider 清单：ID、版本、Graph 列表与 Code Catalog |
+| `graphs/main.yaml` | 包含入口 `default`、Action 节点 `work` 与终止节点 `done` |
+| `actions/work.yaml` | 绑定到下方 Skill 的 Agent Action（`runner: agent`、`effect: write`） |
+| `skills/getting-started/SKILL.md` | 声明 Provider / Graph `main` / Entry `default` 的轻量 Skill |
+| `resources/procedure.md` | 当前 Route 要求 Agent 必读的流程文件 |
+| `codes.yaml` | 声明 `route.main.work` 原因码的 Code Catalog |
+| `tests/main.yaml` | 确定性 Graph 入门测试 |
 
-不会创建任何运行时目录。Run 文件存放在哪里由宿主决定；协议不预留任何目录。
+*（协议不预留运行时目录，Run 状态文件存放位置由宿主决定。）*
 <!-- /context:section -->
 
 <!-- context:section id="validate" -->
-## 2. 校验与测试
+## 2. 校验结构并跑 Graph 测试
 
 ```bash
 npx @c4a/agent-graph@latest validate --format json
 npx @c4a/agent-graph@latest test tests --format json
 ```
 
-校验会检查 JSON Schema、相对路径是否留在 Provider 内、ID 与引用、入口、显式的 Terminal、边的端点、Subgraph 调用、递归、动态资源物化器以及重复的身份标识。它从不执行 Action。对于入门项目，它报告 `"state":"valid"`，包含 1 个 Graph、2 个节点和 1 条边；测试运行报告 `"state":"passed","total":1,"failed":0`。
+`validate` 检查 JSON Schema、路径边界、ID/引用、入口、Terminal、边、Subgraph、递归、物化器与重复 ID，绝不执行任何 Action（输出 `"state":"valid"`，1 Graph / 2 nodes / 1 edge）；`test` 验证路由结果（`"state":"passed","total":1,"failed":0`）。
 <!-- /context:section -->
 
 <!-- context:section id="evaluate" -->
-## 3. 找到当前 Route
+## 3. 评估并解析当前 Route
 
 ```bash
 npx @c4a/agent-graph@latest evaluate main --format json
 ```
 
-Evaluation 包含一个稳定的 `statusCode`、一个 `revision` 摘要、一个 `primaryRoute`、精简的备选项和诊断。对于入门项目，主 Route 是 `work` 节点，带有 `reasonCode: route.main.work`、`availability: immediate` 以及目录提示 “The requested work is ready to perform.”。不会内联任何 Skill 或流程正文。
-
-使用同一次 Evaluation 中的两个值来解析该 Route：
+Evaluation 返回稳定的 `statusCode`、`revision` 摘要、`primaryRoute`（`work`、`reasonCode: route.main.work`、`availability: immediate`）、精简备选项与诊断——**绝不**内联 Skill 或流程正文。用同一次 Evaluation 的两个字段解析具体执行计划：
 
 ```bash
 npx @c4a/agent-graph@latest route main <route-id> --revision <revision> --format json
 ```
 
-Route 返回选中的节点及其调用路径、Action、一个空的 `commandPlan`（Agent Action 不运行命令）、必需的资源——Skill 和 `resources/procedure.md`，每项都以绝对文件路径给出，带有内容摘要和 `readState: read-required`——以及 `afterAction: {evaluate: true, recordNode: "main/work"}`。如果期间某个 Provider 文件或输入发生了变化，CLI 会拒绝这个过期的修订号（revision），而不是返回一个不匹配的计划。
+`route` 返回选中节点、Action、空的 `commandPlan`（Agent Action 不跑命令）、必读资源（`SKILL.md` 与 `resources/procedure.md` 的绝对路径、摘要与 `readState: read-required`）以及 `afterAction: {evaluate: true, recordNode: "main/work"}`。若两次调用间文件或输入变化，旧 revision 会被直接拒绝。
 
-由于 Skill 已经绑定了 Provider、Graph 和 Entry，仅凭 Skill 也能完成同样的 Evaluation：
+也可直接凭已绑定 Skill 执行评估：
 
 ```bash
 npx @c4a/agent-graph@latest --skill ./skills/getting-started/SKILL.md evaluate --format json
@@ -77,34 +71,34 @@ npx @c4a/agent-graph@latest --skill ./skills/getting-started/SKILL.md evaluate -
 <!-- /context:section -->
 
 <!-- context:section id="run" -->
-## 4. 用 Run 跟踪长任务
+## 4. 用 Run 跨轮跟踪执行
 
 ```bash
 npx @c4a/agent-graph@latest run start main --state ./runtime/run.json --workspace "$PWD"
-# ... the Agent reads the required resources and does the work ...
+# ... Agent reads required resources and performs the work ...
 npx @c4a/agent-graph@latest run record main/work completed --state ./runtime/run.json
 npx @c4a/agent-graph@latest run status --manifest ./provider.yaml --state ./runtime/run.json --format json
 ```
 
-记录时使用 `afterAction.recordNode` 给出的确切键。`run record` 会提醒你，记录的 Outcome 并不能证明 Facts；`run status` 会再次评估：对于入门项目，它现在返回 `statusCode: complete` 和 `outcome: completed`。在真实的 Graph 中，历史上的 `completed` 不能覆盖缺失的 Fact 检查；下一次 Evaluation 可能会转向校验或恢复。见 [运行与恢复](../../architecture/agent-graph/runs-and-recovery.md)。
+记录时严格使用 `afterAction.recordNode` 键名。牢记：记录下来的 Outcome 不能代替外部 Facts——在真实 Graph 中，缺少事实验证时下一次评估仍会导向校验或恢复（[运行与恢复](../../architecture/agent-graph/runs-and-recovery.md)）。
 <!-- /context:section -->
 
 <!-- context:section id="build" -->
-## 5. 构建可迁移的产物包
+## 5. 构建可迁移产物包
 
 ```bash
 npx @c4a/agent-graph@latest build ./dist/provider --format json
 npx @c4a/agent-graph@latest --manifest ./dist/provider/manifest.json validate
 ```
 
-产物包只包含可达的 Provider 文件、一个规范化的 `provider.yaml`，以及一个 `manifest.json`，其中记录每个文件的摘要、Graph 依赖索引和整体摘要。测试不会被打包，也不会写入源机器上的任何绝对路径，因此产物包可以随你自己的包一起分发。
+`build` 只收集运行时可达文件、规范化 `provider.yaml` 与带逐文件摘要的 `manifest.json`——不含测试与本机绝对路径，可直接放进你的 npm 包或插件分发。
 <!-- /context:section -->
 
 <!-- context:section id="next" -->
 ## 下一步
 
-- 把入门项目扩展为带有 Facts、Gate、恢复和循环的真实工作流：[编写 Graph](authoring-graphs.md)。
-- 在 CI 中覆盖每个分支并分发产物包：[测试与发布](testing-and-publishing.md)。
-- 了解你刚才运行的内容背后的评估模型：[核心模型](../../architecture/agent-graph/core-model.md)。
-- 浏览仓库 `examples/` 目录中可运行的模式，例如 `review-gate`、`facts-recovery`、`fact-driven-batch`、`monitoring-loop` 和 `subgraphs`。
+- 加入 Facts、人工 Gate、恢复与循环：[编写 Graph](authoring-graphs.md)
+- 接入 CI 测试与发布流程：[测试与发布](testing-and-publishing.md)
+- 深入评估语义：[核心模型](../../architecture/agent-graph/core-model.md)
+- 参考仓库 `examples/` 可运行范例：`review-gate`、`facts-recovery`、`fact-driven-batch`、`monitoring-loop`、`subgraphs`
 <!-- /context:section -->

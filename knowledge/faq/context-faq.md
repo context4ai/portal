@@ -7,24 +7,24 @@ timestamp: 2026-10-19T19:58:33.381Z
 # FAQ
 
 <!-- context:section id="central-or-local" -->
-
 ## Does a small module need a central knowledge base?
 
-Not necessarily. A central knowledge base suits knowledge that many people share and use remotely: the team registers its repositories, documents and meeting notes once, and its Bot, documentation site and each member's coding Agent all read the same reviewed knowledge.
+**Not necessarily.** Choose based on who uses the knowledge:
 
-Content for a small module or a single maintainer can stay in the repository's `docs/`, where it keeps evolving with the code. Registered as repository content, it stays at its original location: Context references it instead of producing it again or copying it into knowledge. See [Linking Existing Docs and Skills](../sop/registering-sources/same-repository-docs.md).
+- **Central knowledge base:** Best when many people or tools share knowledge remotely — register repositories, docs, and meeting notes once so your team's Bot, documentation site, and every developer's coding Agent read the same reviewed source.
+- **Same-repo `docs/`:** Best for a small module or single maintainer. Register it as **repository content** so it stays in `docs/` evolving with the code; Context links to it directly instead of regenerating or copying it. See [Linking Existing Docs and Skills](../sop/registering-sources/same-repository-docs.md).
 
 <!-- /context:section -->
 
 <!-- context:section id="quality" -->
 ## Knowledge is written by AI. How is quality kept, and does it bloat?
 
-People decide the direction; the Agent handles the detail.
+**People steer direction and approval; Context enforces traceability and compression:**
 
-- In the review report, a person judges whether the categories, update scope and granularity are right. Nothing is published before its Diff report is approved.
-- Every conclusion records its source (file, line and version), and citations are checked before anything is written into knowledge.
-- During production and updates the Agent cross-checks sources. It often finds upstream documents that lag behind the code, corrects the knowledge from the code, and can also write the correction back upstream when asked.
-- Knowledge compresses sources around questions and keeps only what answers them. When a knowledge base grows, ask the Agent to reorganize its directories and titles.
+- **Mandatory human review:** You verify categories, update scope, and granularity in the Diff review report — nothing publishes before approval.
+- **Verified citations:** Every claim records its source (file, line, and version), and citations are checked before pages enter `knowledge/`.
+- **Cross-checking against code:** During production and updates, the Agent checks docs against code, corrects knowledge from the code when docs drift, and can write fixes back upstream when asked.
+- **Built-in compression & reorganization:** Indexers compress sources around concrete reader questions rather than copying prose. As the knowledge base grows, ask the Agent to reorganize directories and titles.
 
 See [Evidence Chains and Index First](../architecture/knowledge/evidence-chains.md) and [Knowledge for Agents](../architecture/knowledge/knowledge-for-agents.md).
 <!-- /context:section -->
@@ -32,13 +32,19 @@ See [Evidence Chains and Index First](../architecture/knowledge/evidence-chains.
 <!-- context:section id="package-vs-wiki" -->
 ## How is a knowledge package different from an LLM Wiki?
 
-A knowledge package is a container; it does not prescribe how content is written. Context ships default Indexers and writing patterns, and a team can customize its own production skills and the skills a package hands to Agents.
+A knowledge package is a **structured container**, not a fixed writing format — Context provides default Indexers and patterns, and teams can plug in their own production and query skills.
 
-Compared with an LLM Wiki that has only pages, a package also carries an index, evidence chains and an Agent-facing query entry. Iterations of the knowledge base maintain these directories, so nobody syncs them by hand. See [Packages and Sites](../architecture/context/packages-and-sites.md).
+Unlike a plain LLM Wiki that contains only pages, a knowledge package bundles:
+
+- A structured **index** and **evidence chains** back to exact sources
+- An **Agent-facing query entry** for fast, low-token retrieval
+- **Automatic upkeep** across iterations so nobody syncs indexes by hand
+
+See [Packages and Sites](../architecture/context/packages-and-sites.md).
 <!-- /context:section -->
 
 <!-- context:section id="maintainer-steps" -->
 ## The update process looks long. What does a maintainer actually handle?
 
-Only review. Committing the Context knowledge workspace, building the package and publishing the site run quietly by default; the maintainer is interrupted only for the Diff review, a permission problem, or an objection. Once the Diff report is reviewed on the website, the process continues on its own.
+**Only review.** Committing the knowledge workspace, building the package, and publishing the site run quietly by default. You are interrupted only for the Diff review, a permission issue, or an objection — once you approve the Diff report, the rest finishes on its own.
 <!-- /context:section -->

@@ -9,7 +9,7 @@ timestamp: 2026-10-12T16:07:52.846Z
 # Writing Back Upstream
 
 <!-- context:section id="goal" -->
-Production cross-checks sources, and documentation lagging behind code is the normal case. By default the Agent corrects the knowledge from the code facts, so the knowledge is right but the original document stays stale. If you want the originals fixed too, ask the Agent to collect the differences as it goes and handle them together at the end.
+Documentation lagging behind code is normal. During production and updates, Context cross-checks docs against code and corrects your knowledge from code facts — leaving the original upstream document stale unless you also ask the Agent to log discrepancies and reconcile them at the end.
 
 ```mermaid
 flowchart LR
@@ -22,9 +22,9 @@ flowchart LR
 <!-- /context:section -->
 
 <!-- context:section id="setup" -->
-## Ask for it once
+## Enable it once
 
-Add the instruction at the start of a task, or permanently in the `AGENTS.md` of the Context knowledge workspace:
+Include this instruction at the start of a task — or add it permanently to your workspace's `AGENTS.md`:
 
 ```text
 When a revision is caused by documentation lagging behind the code, record it
@@ -34,25 +34,31 @@ upstream document and either revise it or give a concise suggestion for me
 to decide on.
 ```
 
-Upstream documents then catch up promptly, and knowledge and originals do not drift apart for long.
+That keeps upstream documents synchronized with code and prevents long-term drift.
 <!-- /context:section -->
 
 <!-- context:section id="judge" -->
-## Is the original actually wrong?
+## Verifying the upstream doc is truly wrong
 
-Before proposing an upstream edit, the Agent distinguishes three cases:
+Before proposing any upstream change, the Agent separates three distinct cases:
 
-| Case | What happens |
+| Situation | Action |
 | --- | --- |
-| The knowledge misunderstood correct source text | Only the local page is corrected |
-| A confirmed decision has not reached the document | The decision can be saved as a local note while the upstream change is considered |
-| The conclusion is still uncertain | It is not written anywhere as fact |
+| **Knowledge misread accurate source text** | Fix only the local knowledge page |
+| **Confirmed decision hasn't reached the doc yet** | Save locally as a note while considering an upstream edit |
+| **Conclusion is still uncertain** | Never write it as fact locally or upstream |
 <!-- /context:section -->
 
 <!-- context:section id="write" -->
-## Making the edit
+## Authorizing and applying the remote edit
 
-Neither approving knowledge nor fully managed mode authorizes a remote write. For each edit, the Agent shows the exact document, the affected passage, the before/after text, the reason and the knowledge it affects, and uses an authorization you have already given for that concrete edit or asks for one. It rereads the passage just before writing, adapts only within the authorized scope if someone else changed it, writes with its document tool and reads the result back.
+> **Explicit per-edit authorization required:** Neither approving knowledge nor [fully managed mode](../planning-and-production/managed-mode-and-review-policy.md) ever authorizes a remote write.
 
-The returned document then feeds the normal capture and update flow, so the local snapshot reflects what is really upstream. If the remote edit succeeded but the local build failed, the Agent resumes the local delivery rather than editing again. It does not post comments, notify groups or change permissions; when it lacks permission, it leaves you a concrete suggestion.
+For every upstream edit, the Agent presents the exact document, target passage, before/after text, rationale, and affected knowledge pages, proceeding only with your explicit authorization for that concrete edit:
+
+1. Re-reads the live passage immediately before writing (adapting strictly inside your authorized scope if someone else edited it concurrently).
+2. Writes via its document tool and reads the updated passage back.
+3. Feeds the updated document through normal capture and update so the local snapshot matches upstream. (If the remote write succeeded but local rebuild failed, it resumes locally instead of editing upstream twice.)
+
+The Agent never posts comments, notifies chat groups, or modifies permissions — and whenever it lacks write permission, hands you a concise, ready-to-send suggestion for the doc owner.
 <!-- /context:section -->

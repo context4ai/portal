@@ -9,87 +9,85 @@ timestamp: 2026-10-19T18:48:05.928Z
 # Starting a New Task and Saving Your Work
 
 <!-- context:section id="goal" -->
-A knowledge workspace keeps two kinds of state: the lasting results — approved pages, sources and configuration — and the progress of the task you are working on. This page covers both ends of a task: clearing out an old, unfinished task so you can start fresh, and saving finished work to Git.
+Every Context workspace separates two layers of state: **durable assets** (approved pages, sources, config) and **in-progress task state**. This guide covers both ends of a round: clearing out an abandoned task for a clean start, and committing finished work cleanly to Git.
 
-Ask for a fresh start when an earlier task was abandoned or interrupted and you want to begin something new without it:
+To clear an abandoned or interrupted task:
 
 ```text
 Prepare this workspace for the next task.
 ```
 
-A clear request like this is enough; the Agent tells you what will be discarded and asks only when the target is unclear or something would be lost that you have not agreed to.
+The Agent shows what will be discarded and asks only if the target is ambiguous or unapproved data would be lost.
 <!-- /context:section -->
 
 <!-- context:section id="capture" -->
-If you only want to add documents without starting any knowledge work, you do not need a fresh start: the Agent registers them, reports what was captured and stops, leaving existing tasks, drafts and approved pages untouched. See [Choosing How to Add Material](../registering-sources/source-batches.md).
+> **Just adding documents?** You don't need a fresh start — the Agent registers and captures them and stops, leaving existing tasks, drafts, and approved pages untouched ([Choosing How to Add Material](../registering-sources/source-batches.md)).
 <!-- /context:section -->
 
 <!-- context:section id="scope" -->
-## What the Agent checks first
+## What the Agent checks before clearing
 
-The Agent looks at the current work, anything still running, uncommitted changes and the registered sources, and tells you which unfinished drafts and queued updates will be discarded. If a writer is still running, it waits for the result first. A workspace whose status cannot be read is investigated, not assumed to be empty.
+The Agent inspects active tasks, running writers (waiting for any active writer to finish first), uncommitted changes, and registered sources, then lists which unfinished drafts and queued updates would be cleared. If workspace status cannot be read, it investigates instead of assuming the workspace is empty.
 
-Registered sources are not part of a task. A fresh start does not change which sources are registered, and leaving a source out of one task never deletes it or its evidence.
+Registered sources live outside tasks — clearing a task **never** unregisters a source or deletes its evidence.
 <!-- /context:section -->
 
 <!-- context:section id="end" -->
-## What is discarded and what is kept
+## What gets cleared vs. always kept
 
-| Discarded | Always kept |
+| Cleared on fresh start | Always preserved |
 | --- | --- |
-| Unfinished production steps, drafts, review state and queued updates | Approved pages, source records and snapshots, project configuration, repository checkouts and existing outputs |
+| Unfinished production steps, unapproved drafts, temporary review state, queued updates | Approved pages (`knowledge/`), source records & snapshots, project config (`src/`), repo checkouts, saved source baselines, and existing `dist/` outputs |
 
-The Agent first shows you exactly what would be removed and goes ahead once you agree. Reports, unique material, unknown files and modified checkouts are kept unless you agree to lose them. Repository checkouts are kept too, because removing them means a slow clone on the next update, and so are the saved source baselines that let later updates tell moved text from changed text.
+The Agent previews exact removals before acting. Reports, unique files, unknown files, and locally modified checkouts are never removed without your agreement. Checkouts and saved baselines stay intact to avoid slow re-clones and preserve moved-line tracking on future updates.
 
-Ask for a fresh start after a round has finished, not in the middle of one: recording the version, building and retries still need the current task. A successful round already cleans up its own drafts and review state.
+> Only ask for a fresh start **between rounds**, never mid-round while version recording, builds, or retries still need active task state (a finished round cleans up its own temporary state automatically).
 <!-- /context:section -->
 
 <!-- context:section id="sources" -->
-## Making sure sources are usable
+## Checking that sources are ready
 
-| Source | What the Agent does |
+| Source kind | Preparation check |
 | --- | --- |
-| Repositories | Reuses a matching local checkout, or clones a missing one at its registered commit when you allow it — never a newer one. Modules that share a repository and commit are cloned once. A checkout you changed yourself is never reset. |
-| Lark documents | Checks the stored text and attachments and repairs them. If the live document differs from the saved snapshot, that is an [update](../updates-and-versions/updating-knowledge.md) for you to decide, not a repair. |
-| Notes, conversation summaries, local files | Keeps the saved content and checks it is in place. Lost originals are never reconstructed from generated knowledge. |
+| **Repositories** | Reuses matching local checkouts or clones missing ones at the **registered commit** (never a newer commit) once permitted; shared repo+commit modules clone once; user-modified checkouts are never reset |
+| **Lark documents** | Verifies and repairs stored text/attachments; if the live doc differs from the saved snapshot, that's an [update](../updates-and-versions/updating-knowledge.md) for you to decide, not a repair |
+| **Notes, conversation summaries, local files** | Verifies saved files are intact; lost originals are never reconstructed from generated pages |
 <!-- /context:section -->
 
 <!-- context:section id="finish" -->
-## When the workspace is ready
+## Ready state
 
-The workspace is ready when no task is left, nothing is running, the configuration loads and the selected sources are at their registered versions. The Agent reports anything that blocks this, with the next step, and then stops — it does not start writing or re-capture everything. To go back to an older version instead, see [Versions, Changelog and Restoring](../updates-and-versions/versions-and-changelog.md).
+A workspace is ready when no task remains, nothing is running, config loads cleanly, and selected sources sit at their pinned versions. Any blocker is reported with its exact next step, then the Agent stops without starting writing or re-capturing. To roll back to an earlier version instead, see [Versions, Changelog and Restoring](../updates-and-versions/versions-and-changelog.md).
 <!-- /context:section -->
 
 <!-- context:section id="commit-when" -->
-## Saving your work to Git
+## Saving finished work to Git
 
-When a round ends — after you have confirmed the results — the Agent commits the knowledge workspace to Git. In a project [planned in stages](../planning-and-production/planning-large-projects.md), the approved plan settles how work is committed across stages.
-
-To commit at another time, just ask:
+At the end of a confirmed round, the Agent commits the workspace to Git automatically (staged projects follow the commit rules in their approved [PLAN](../planning-and-production/planning-large-projects.md)). To commit manually anytime:
 
 ```text
 Commit the knowledge workspace now.
 ```
 
-If there is no Git repository yet, the Agent agrees with you where it should be before creating one; if nothing changed, it tells you no commit is needed.
+If no Git repo exists yet, the Agent confirms where to initialize it first; if nothing changed, it skips creating an empty commit.
 <!-- /context:section -->
 
 <!-- context:section id="select" -->
-### Which files are included
+### Which files enter Git
 
-The commit holds the lasting state of the knowledge: configuration, source records and snapshots, approved pages, translations and the changelog. Build output, temporary task progress and repository checkouts are left out — outputs can be rebuilt and checkouts restored from the source records. The full list is in [The Context Knowledge Workspace](../../product/getting-started/knowledge-workspace.md).
+Commits include **durable state only**: configuration, source records and snapshots, approved pages, translations, and changelog. Reproducible `dist/` outputs, temporary `.tmp/` task state, and repository checkouts stay excluded ([The Context Knowledge Workspace](../../product/getting-started/knowledge-workspace.md)).
 
-When the workspace sits inside a larger repository, only the workspace's files are committed; other changes you have made, staged or not, are left as they are.
+When a workspace lives inside a larger repository, **only workspace files are committed** — your other staged or unstaged changes remain untouched.
 <!-- /context:section -->
 
 <!-- context:section id="commit" -->
-### The commit message and problems
+### Commit messages and Git errors
 
-The Agent summarizes the actual change in a message that follows your repository's conventions. If Git identity, hooks, signing, conflicts or permissions get in the way, it tells you what is wrong rather than working around it.
+The Agent summarizes actual changes following your repo's commit conventions. If Git identity, hooks, signing, conflicts, or permissions block the commit, it reports the exact issue rather than bypassing safeguards.
 <!-- /context:section -->
 
 <!-- context:section id="verify" -->
-### Checking the commit
+### Post-commit verification
 
-The Agent finishes with the commit ID and a short description of what changed, after checking that the commit contains the intended files and nothing unrelated was touched. If a hook changed the result, it says so. It does not push, publish or create a remote repository unless you ask for that too.
+After verifying the commit contains only intended files (and noting if any Git hook altered files), the Agent reports the commit SHA and a short summary. It **never** pushes, publishes, or creates a remote repo unless explicitly asked.
 <!-- /context:section -->

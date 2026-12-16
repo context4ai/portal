@@ -9,7 +9,7 @@ timestamp: 2026-10-28T03:53:56.231Z
 # Custom Output Templates
 
 <!-- context:section id="goal" -->
-Every knowledge package is rendered from a **package template** in your knowledge workspace, by default `src/package-templates/kb/`. The template supplies the package entry page, the query Skill and any instructions for Agents; the build renders it and adds the selected approved pages. The generated default is a usable generic starting point. Customize it when your package needs project terminology, curated navigation, routing rules or task-specific Skills, for example:
+Every knowledge package renders from a **package template** in your workspace (default: `src/package-templates/kb/`), which supplies the entry page, query Skill, and Agent instructions while the build injects selected approved pages. The generated default works out of the box; customize it when you need domain terminology, curated entry navigation, routing hints, or additional task-specific Skills:
 
 > Rename the query Skill to `android-query` and group the entry page by module.
 
@@ -26,12 +26,11 @@ flowchart LR
 <!-- context:section id="review" -->
 ## Accept or edit before the first build
 
-A newly generated template must be accepted as is or edited before the first build. The Agent asks you to confirm: accept the generic default, or edit files under `src/package-templates/` (yourself or by asking the Agent). Context records which template files you accepted; it does not judge the template's prose.
+Before your very first build, the Agent asks you to either **accept the default template as-is** or **tailor files under `src/package-templates/`** (by hand or via the Agent). Context records which template files you accepted without judging your wording.
 <!-- /context:section -->
 
 <!-- context:section id="layout" -->
-
-## What the template contains
+## Template layout and required files
 
 ```text
 src/package-templates/
@@ -51,16 +50,19 @@ src/package-templates/
     └── llms.txt
 ```
 
-A knowledge package template must contain at least one `SKILL.md` and `wikis/index.md`; a template with only `AGENTS.md` is rejected. Each rendered Skill lives at `skills/<skill-name>/SKILL.md` with a matching `name` in its front matter; Context never derives Skill names from the package name. Add another Skill only when you want behavior beyond knowledge lookup.
+**Hard layout rules:**
 
+- Must include at least one `SKILL.md` and `wikis/index.md` (`AGENTS.md` alone is rejected).
+- Every rendered Skill sits at `skills/<skill-name>/SKILL.md` with a matching `name` in front matter (Context never derives Skill names from the package name).
+- Add a second Skill only when you need capabilities beyond standard knowledge lookup.
 <!-- /context:section -->
 
 <!-- context:section id="entry" -->
-## The entry page and navigation
+## Entry page and directory indexes
 
-`wikis/index.md` is the package's entry page. Tell readers what the package covers, who it is for and how to query it. Every selected root — `wikis/`, `guides/`, `rules/`, `feats/` — always gets an index. By default, small directories fold into their nearest generated ancestor index, and a directory gets its own `index.md` only when it would expose more than 50 entries to its parent; you can ask for one index per directory or a different threshold.
+`wikis/index.md` is the package front door — summarize coverage, audience, and how to query. Every active root (`wikis/`, `guides/`, `rules/`, `feats/`) gets a generated index. By default, small subdirectories fold into their nearest ancestor index, receiving their own `index.md` only when exposing **> 50 entries** to their parent (configurable per package).
 
-For curated navigation, loop over the built-in variables in `wikis/index.md`:
+Build custom navigation in `wikis/index.md` with Handlebars variables:
 
 ```handlebars
 {{#each knowledgeGroups}}
@@ -71,37 +73,35 @@ For curated navigation, loop over the built-in variables in `wikis/index.md`:
 {{/each}}
 ```
 
-| Variable | Gives you |
+| Variable | Provides |
 | --- | --- |
-| `{{displayName}}`, `{{packageName}}` | Package display name and name |
-| `{{knowledgeCount}}`, `{{knowledgeTimestamp}}` | Number of selected pages and the latest timestamp |
-| `{{knowledgeItems}}` | Selected page metadata for loops |
-| `{{knowledgeGroups}}` | Pages grouped by root and first directory |
-| `{{knowledgeTreeNodes}}`, `{{knowledgeTree}}` | Nested tree, or its Markdown preview |
-| `{{wikisRoot}}` … `{{featsRoot}}` | Package-relative root paths, for links inside Skills |
+| `{{displayName}}`, `{{packageName}}` | Package display name and identifier |
+| `{{knowledgeCount}}`, `{{knowledgeTimestamp}}` | Selected page count and latest timestamp |
+| `{{knowledgeItems}}` | Flat list of selected page metadata |
+| `{{knowledgeGroups}}` | Pages grouped by root and first-level directory |
+| `{{knowledgeTreeNodes}}`, `{{knowledgeTree}}` | Nested tree structure or Markdown tree preview |
+| `{{wikisRoot}}` … `{{featsRoot}}` | Package-relative root paths for Skill links |
 
-The complete list, with loops, conditionals and helpers, is in [Template Variables](../../product/reference/context/template-variables.md). Your own values can be passed to the template as custom variables.
+Full helpers, conditionals, and custom variable passing: [Template Variables](../../product/reference/context/template-variables.md).
 <!-- /context:section -->
 
 <!-- context:section id="skill" -->
+## Customizing search without breaking the shared query Skill
 
-## The query Skill
+The default `context-knowledge-query` Skill is **managed by Context** and identical across packages so one installation serves all packages — `context build` automatically refreshes older or hand-edited copies of it, so edits inside `context-knowledge-query/` won't persist.
 
-The default `context-knowledge-query` Skill carries the structure-first query discipline and a search fallback, and it is the same in every Context package so one installed copy can serve them all. Context manages it: `context build` replaces a template copy that is older or edited, so changes made inside it do not survive.
+Instead, put all package-specific tuning inside **`others/context/search-guide.md`** (project glossary, synonyms, common questions, preferred entry pages per task), which the Skill reads before searching. If you genuinely need custom query logic, add a separate Skill under its own directory and `name` alongside the shared one.
 
-Tune search for your package in `others/context/search-guide.md` instead: project terminology and synonyms, common questions and the preferred entry page for each kind of task. The Skill reads this guide before it searches. A package that needs its own query Skill adds it under a different directory and `name`, so it installs beside the shared one.
-
-Workspaces created with the earlier `skills/knowledge-query/` template are migrated on the next build: Context replaces it with `context-knowledge-query` in the same language, adds the search guide when it is missing and reports the replacement. Move any package-specific wording the old Skill carried into the search guide.
-
+> **Upgrading from older `skills/knowledge-query/`:** On the next build, Context replaces it with `context-knowledge-query` in the same language, scaffolds `search-guide.md` if missing, and reports the upgrade so you can move any custom hints into `search-guide.md`.
 <!-- /context:section -->
 
 <!-- context:section id="rules" -->
-## Rules the build enforces
+## Four rules enforced on every build
 
-- **No second knowledge source.** Template prose that describes coverage, scope, known gaps or limits must be backed by approved knowledge, the package inventory or rendered structure data; otherwise the build reports it. Facts belong in approved pages.
-- **No collisions.** Template files are rendered first; a rendered path may not land on a selected page or a generated index. Rename the template file or exclude that page from the package.
-- **Valid links.** Links in every root index and generated child index must resolve inside the package; broken ones are reported.
-- **Fix at the source.** Repair the template, the approved page or the package declaration and rebuild; never patch `dist/`.
+1. **No second source of truth:** Template prose stating coverage, scope, gaps, or limits must be backed by approved knowledge, the inventory, or rendered structure data — put facts in approved pages.
+2. **No path collisions:** Templates render first and may not collide with any selected page or generated index (rename the template file or exclude the page).
+3. **Valid internal links:** Every link in root and child indexes must resolve inside the package.
+4. **Fix at the source:** Always edit templates, approved pages, or `src/index.ts` and rebuild — never patch `dist/`.
 
-These checks cover structure, not whether the selected knowledge is meaningful for your readers — look through the output yourself. The template API is in [Package Templates](../../product/reference/context/package-templates.md).
+Automated checks verify structure, not reader usefulness — always inspect built output yourself. Full API: [Package Templates](../../product/reference/context/package-templates.md).
 <!-- /context:section -->

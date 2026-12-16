@@ -9,40 +9,42 @@ timestamp: 2026-11-24T21:42:41.958Z
 # Reading Review Reports
 
 <!-- context:section id="goal" -->
-Nothing the Agent writes becomes knowledge until you approve it in review. The Agent opens one HTML report for the whole current batch of drafted pages and waits for your answer. This report decides both the scope and the quality of what gets published, so it is worth reading with three questions in mind.
+Nothing the Agent drafts enters `knowledge/` until you approve it in review. Context opens one interactive HTML **review report** for the entire current batch of drafted pages and waits for your decision. Because this gate controls both scope and quality, inspect every report with three questions in mind: structure, content, and scope.
 <!-- /context:section -->
 
 <!-- context:section id="layout" -->
+## Inside the review report
 
-## What is in the report
+![Knowledge Review Report layout](../../assets/guides/review-report.png)
 
-| Part | What it shows |
+| Part | What you see |
 | --- | --- |
-| Change overview | The batch at a glance, with the existing navigation and the expected file tree of the knowledge workspace |
-| Navigation | Where each page will sit, and every navigation change the batch makes — including menu entries for pages outside the batch. Pages without a placement are flagged so the Agent can place them before asking you |
-| Planned retirement | When the batch also retires pages: which pages go, how the menu changes, and any draft that still links to them (those drafts are revised before you are asked to approve) |
-| Revision proposals | For pages kept as written: each proposed revision above its page, with the original passage, the revised text, whether the original was wrong from the start or went stale, and the code it rests on. See [Keeping Pages as Written](keeping-pages-as-written.md) |
-| Pages | Each draft's title, path, summary and full rendered content, including diagrams and source citations. New pages are marked *New*; changed pages show the changed blocks next to the previous text |
-| Revision notes | A note box per page; typing in it marks the page for revision |
+| **Change overview** | Batch summary alongside current navigation and expected workspace file tree |
+| **Navigation** | Where each page will sit plus every menu change in the batch (including entries for pages outside the batch); unplaced pages are flagged so the Agent can place them before asking you |
+| **Planned retirement** | When the batch retires pages: which pages are removed, menu updates, and any drafts still linking to them (repaired before approval) |
+| **Revision proposals** | For [pages kept as written](keeping-pages-as-written.md): each proposed fix shown above the page with original text, revised text, *wrong vs. went stale*, and supporting code |
+| **Pages** | Full rendered Markdown (diagrams + citations), title, path, and summary; new pages carry a *New* badge and modified pages display inline diffs against prior text |
+| **Revision notes** | A per-page note box — typing in it marks that page for revision |
 
-**Previous** and **Next** (or the `-` and `+` keys) step from one page to the next. Opening a page marks it READ in your browser. Read counts and notes are local conveniences, not approval. The revision counter lists every page with notes, and **Copy** exports them as plain text with article IDs and titles for pasting into the conversation.
+**Quick navigation & notes:**
 
-The report opens in your workspace's language; switch with the language button, and your browser remembers the choice. Every approved batch keeps its own copy of the report under `.tmp/review-reports/` in the knowledge workspace — whether you confirmed it or, in a [fully managed](../planning-and-production/managed-mode-and-review-policy.md) run, the Agent reviewed instead of you — so earlier batches can still be read after later batches and after delivery.
-
+- Step between pages with **Previous / Next** (or `-` / `+` keys). Opening a page marks it **READ** locally in your browser (read counts and notes are convenience helpers, never approval).
+- Click **Copy** in the revision counter to export all notes with article IDs and titles as plain text, ready to paste into chat.
+- Switch display language with the language button (saved per browser). Every approved batch keeps its archived report under `.tmp/review-reports/` — whether approved by you or reviewed by the Agent in [fully managed mode](../planning-and-production/managed-mode-and-review-policy.md).
 <!-- /context:section -->
 
 <!-- context:section id="three-checks" -->
-## Three things to judge
+## Three things to verify
 
-1. **Structure**: Are the topics, directories and pages divided the way readers will look for them?
-2. **Content**: Do the pages carry the intended purpose, depth and style? Can a reader actually complete the promised task with them?
-3. **Scope**: Is related material missing that should be included, or is something here that should be dropped?
+1. **Structure:** Are topics, directories, and page boundaries organized the way readers actually look for answers?
+2. **Content:** Do pages deliver the intended depth, accuracy, and tone so a reader can complete the promised task?
+3. **Scope:** Is anything essential missing, or did unrelated material sneak in?
 
-Citations and placements alone do not prove a page is useful. Spot-check a few pages against their sources, especially defaults, conditions and steps.
+> **Tip:** Valid citations and clean menus don't guarantee usefulness on their own — spot-check a few pages against their sources, especially defaults, boundary conditions, and command steps.
 <!-- /context:section -->
 
 <!-- context:section id="answer" -->
-## Answering
+## How to respond
 
 ```mermaid
 flowchart LR
@@ -55,32 +57,32 @@ flowchart LR
   fix2 --> ok
 ```
 
-Reply in the conversation; no review code or magic phrase is needed.
+Reply in plain language — no special review codes required:
 
-| You say | What happens |
+| What you say | What happens |
 | --- | --- |
-| Approve, or continue | The presented batch is approved |
-| Revision notes only | The Agent repairs those pages, checks the result and shows an updated report |
-| Notes plus "approve after fixing" | The Agent repairs, verifies the fix, and approves only the agreed pages without asking again |
-| "Fix it and show me" | Editing only; it waits for your decision on the new report |
+| **Approve / continue** | Approves the entire presented batch |
+| **Revision notes only** | Agent fixes annotated pages, re-verifies, and shows an updated report |
+| **Notes + "approve after fixing"** | Agent repairs, verifies the fix, and approves only the agreed pages without asking again |
+| **"Fix it and show me"** | Edits only; pauses for your confirmation on the refreshed report |
 
-Silence, an ignored card or read progress is never approval. Rejecting a page leaves it out of this batch; it does not retire an already approved article.
+> Silence, an ignored message, or clicking READ never counts as approval. Rejecting a draft omits it from this batch — it never retires an already approved page.
 <!-- /context:section -->
 
 <!-- context:section id="required" -->
-## Planned articles must come back
+## Planned articles must return
 
-Rejecting a page that was part of the agreed plan does not cancel it. The current stage cannot finish while a planned article stays rejected; the Agent turns your feedback into a revision and brings the page back to review. To drop an article on purpose, ask the Agent to change the plan instead.
+Rejecting an article that belongs to the approved plan does not delete it from the plan — the current stage cannot close while a planned page remains rejected. The Agent converts your feedback into a revision and brings it back to review. To intentionally drop a planned article, ask the Agent to update the plan instead.
 <!-- /context:section -->
 
 <!-- context:section id="partial" -->
-## Taking part of a batch now
+## Approving part of a batch early
 
-You can approve the pages that are ready while others go back for repair. Approval alone does not rebuild the outputs; to see the approved pages published before the rest are finished, ask for them to be published early. The Agent applies the approved pages and rebuilds the outputs for them, as long as they do not link to pages still pending, and then returns to the remaining review.
+You can approve ready pages while sending others back for edits. Approval alone does not rebuild outputs — if you want already-approved pages published before the rest finish, ask for an early publish. As long as approved pages don't link to still-pending pages, Context applies them, rebuilds outputs, and then resumes reviewing the remaining drafts.
 <!-- /context:section -->
 
 <!-- context:section id="after" -->
 ## After approval
 
-Approval writes the pages into the knowledge workspace. The approved pages are then applied and checked, without rewriting their prose, and the outputs (package and site) are rebuilt. Nothing is published before approval.
+Approved pages are applied to `knowledge/` and verified without rewriting your approved prose, then all configured outputs (knowledge package and site) rebuild automatically. Nothing is ever published before approval.
 <!-- /context:section -->

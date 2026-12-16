@@ -9,8 +9,7 @@ timestamp: 2026-11-30T05:16:53.545Z
 # Updating Knowledge
 
 <!-- context:section id="goal" -->
-
-Every approved page records which source version it was written from. When a repository moves on or a document is edited, an **update** compares the new version with the one the pages were written from, revises only the affected pages and then records the new version as processed. Unaffected pages are left alone.
+Every approved page records the exact source version it was written from. When code advances or a document changes, an **update** diffs the new version against the recorded baseline, revises **only affected pages**, and advances the baseline once approved — leaving unaffected pages untouched.
 
 ```mermaid
 flowchart LR
@@ -21,87 +20,88 @@ flowchart LR
   rev --> build["Approved pages applied,<br/>outputs rebuilt"]
 ```
 
-If you have already moved a repository's pin with `context source add repo --ref <sha>` — Context checks that commit first and refuses one it cannot find, such as a mistyped SHA — the Agent processes it with `context update --pending`, which needs no other input. Only pages whose cited text changed are asked about one by one; every other page that cites the repository can still be revised in the same decision when an addition affects it, and the new commit is recorded once that decision and its revisions are done. When the source checkout does not have that commit yet, it is fetched first; if it cannot be fetched, the update stops and asks for the commit to be checked out instead of treating every citation as missing. In a partial clone, the update also downloads the contents of cited files the clone does not have yet, in one request per source; if they cannot be downloaded, it stops and names the source, the number of files and the reason. Reading from checkouts, only `--pending` uses the network: an update with an explicit input file reads what the checkouts already have and says so when a commit or contents are missing, and checking status or verifying never fetches anything. When repositories are read [through Source Graph](#without-checkout), those commands read the registered commits from it instead.
-
+**Moving a pin ahead of time (`context update --pending`):** If you already moved a repo pin with `context source add repo --ref <sha>` (Context verifies the SHA first and rejects mistyped/missing commits), the Agent processes it via `context update --pending` with no extra input file. Pages whose cited text changed are evaluated one by one (while other pages citing the repo can also join if an addition affects them). If a checkout lacks the commit or cited files in a partial clone, `--pending` fetches them once — and stops clearly if unreachable instead of falsely marking citations missing. For checkout reads, **only `--pending` touches the network** (`status`, `verify`, and explicit-input updates stay offline; with [Source Graph](#without-checkout), those commands read registered commits remotely instead).
 <!-- /context:section -->
 
 <!-- context:section id="ask" -->
+## Asking for an update
 
-## Ask for the update
-
-Name the scope — a whole repository, some modules or specific documents — and, when it matters, the version:
+Name the scope (whole repo, specific modules, or documents) and target version when relevant:
 
 ```text
 billing-service has moved to the release-2.4 merge. Locate the affected knowledge
 and update it. Only the invoicing and refunds modules.
 ```
 
-For a single page whose text is wrong, a [revision](../review-and-revision/revising-a-page.md) is the better tool. To have sources checked on a schedule instead of asking each time, [set up routine updates](scheduled-updates.md). If other work is still unfinished in the knowledge workspace, the Agent tells you and asks whether to finish or roll it back before starting an independent update.
-
+- Fixing a single inaccurate page? Use [Revising a Page](../review-and-revision/revising-a-page.md) instead.
+- Want recurring checks? [Set Up Routine Updates](scheduled-updates.md).
+- If unfinished work exists in the workspace, the Agent flags it and asks whether to finish or roll it back before starting a fresh update.
 <!-- /context:section -->
 
 <!-- context:section id="acquire" -->
-## How the new version is chosen
+## How the new version is determined
 
-Context does not watch platforms for changes; the Agent uses its own Git and document tools once, for the scope you named.
+Context never polls external platforms on its own — the Agent inspects Git or document tools once for the scope you named:
 
-- For a branch or merge request, it works out the target branch, whether the change is merged and the actual commit on that branch. An unmerged proposal is not the mainline, and a squash or rebase can produce a different commit than the feature branch.
-- Intervening commits that touch the registered modules are included; reverts are real changes.
-- A new commit that leaves the registered modules unchanged can conclude "no knowledge change".
-- If the old version is no longer available after a force push or history cleanup, the Agent says so and compares the current material with the approved knowledge instead.
-- For documents, a read failure, a deletion and a move are reported differently; none of them is a reason to retire a page.
+- **Branches / PRs / MRs:** resolves the target branch, merge status, and exact mainline commit (an unmerged proposal is never mainline, and squash/rebase creates a distinct commit SHA).
+- **Intervening commits & reverts:** all intervening commits touching registered modules are included; reverts count as real changes; commits leaving registered modules untouched can conclude *"no knowledge change."*
+- **Rewritten history:** if a force push removed the old baseline commit, the Agent says so and compares current sources directly against approved pages.
+- **Documents:** read failures, deletions, and moves are distinguished clearly — none automatically retires a page.
 <!-- /context:section -->
 
 <!-- context:section id="submit" -->
+## How affected pages are identified
 
-## Which pages change
+1. **Changed citations:** Context finds pages whose cited text changed at the new version (citations whose text merely shifted lines auto-track via diff line mapping without prompting).
+2. **Uncited changed files:** Grouped by directory so brand-new modules, APIs, or configs aren't missed.
+3. **Coherent rewrites, not append-only logs:** The match list is a starting point, not a forced rewrite list. Revised pages describe the **current state** cleanly without *"updated on…"* notes (history belongs in the [changelog](versions-and-changelog.md)). Lasting uncited changes go into an existing page or a newly proposed page confirmed with you first.
 
-The Agent first finds the pages whose cited text no longer matches at the new version; citations whose text only moved follow it automatically and are not asked about. For a repository citation it also gets the lines the source diff moved the old text to, which saves working out new line numbers. Changed files that no page cites are listed as well, grouped by directory, so new modules, interfaces or settings are not missed. That list is a starting point, not a list of pages that must change: the Agent reads the change and each page, keeps what is still right and revises what changed. A revised page is rewritten to describe the current state as one coherent article, rather than collecting "updated" notes; the change history belongs in the [changelog](versions-and-changelog.md). Lasting knowledge from those uncited changes goes into an existing page, or, for a genuinely new topic, into a proposed new page, shown to you for confirmation before it is written.
-
-If you name no modules, the whole registered source is in scope.
-
+If you omit module names, the entire registered source is in scope.
 <!-- /context:section -->
 
 <!-- context:section id="review" -->
+## Reviewing and completing the update
 
-## Review and finishing
+Changed pages open in the [review report](../review-and-revision/reading-review-reports.md) with inline before/after diffs. Revised pages **cannot** keep citations from the updated source that the new version no longer confirms — even inside untouched paragraphs (submission lists every invalid citation and any dropped citations at once).
 
-Changed pages appear in the review report with their changed blocks next to the previous text. Approve, comment or ask for changes as in [Reading Review Reports](../review-and-revision/reading-review-reports.md). A revised page cannot keep a citation of the updated source that the new version no longer confirms, even in a paragraph the update did not rewrite; the Agent sees every such problem of a page at once, and the submission result lists the citations a section no longer carries.
+**When the new version becomes official:** Only after all selected revisions are approved, applied, and rebuilt (or when the Agent confirms no page needs edits) — never early during fetch or mid-batch, ensuring interrupted updates resume cleanly.
 
-The update is finished when every selected revision is approved, the approved pages are applied and the outputs rebuilt — or when the Agent concludes that nothing needs to change. Only then is the new version recorded as processed. It is not recorded when the new version is fetched or after the first approved page, so an interrupted update can resume without losing track of what remains.
+**Automatic upkeep on unchanged pages:**
 
-On pages that were kept as they are, citations whose text merely moved in the new version are updated automatically, so verification no longer reports them. This also works in a fresh clone or on another machine: the cited text is read from the previously processed commit and is used only if it still matches. If cited text actually changed or can no longer be confirmed, the Agent lists those pages when the update finishes; their citations still point to the previous locations. Pages citing the project's own docs or Skills (same-repository content) are listed too when that text changed, even though their citations are updated to the current text — verification will not flag them later, so check them from the list. Correct each listed page that needs it with a [revision](../review-and-revision/revising-a-page.md). Finishing the update also leaves the knowledge structure current, so verification does not ask you to run Close again.
-
+- Citations whose text simply moved auto-update across machines (reading prior text from the previous commit only when it still matches).
+- If a kept page's cited text actually changed or can't be verified — or if cited same-repository docs/Skills changed — the Agent lists those pages at the end so you can inspect and fix any that need [revision](../review-and-revision/revising-a-page.md).
+- Completing the update refreshes `knowledge/structure.yaml` automatically so `verify` won't ask for another Close.
 <!-- /context:section -->
 
 <!-- context:section id="only-needed" -->
-## Only the sources the update needs
+## Only required sources are touched
 
-Unrelated repositories do not need to be checked out for an update. A note, a document-only change, a wording fix or a navigation change needs no code at all. When required code is missing, the Agent restores only that repository at its recorded commit; see [Code Repositories](../registering-sources/code-repositories.md#checkouts-on-another-machine).
+Unrelated repositories never need local checkouts. Note edits, doc-only updates, wording tweaks, and map changes require zero code checkouts; missing required repos restore only at their pinned commit ([Code Repositories](../registering-sources/code-repositories.md#checkouts-on-another-machine)).
 <!-- /context:section -->
 
 <!-- context:section id="several-sources" -->
-## Refreshing several sources together
+## Refreshing multiple sources together
 
-When several registered sources have moved on — for example in a [routine update](scheduled-updates.md) — the Agent does not update them all at once. It sizes the changes first without moving any pin, listing the changed files of each repository and leaving out tests, lock files, generated output and third-party code. A large repository, a monorepo or one with many relevant changes gets a batch of its own; the other sources are grouped by the requirement whose pages cite them most, and a source shared by several requirements moves once, in one batch.
+When many sources moved (e.g., during a [routine update](scheduled-updates.md)), the Agent batches cleanly instead of updating everything in one giant sweep:
 
-The batches then run one at a time, each through the update flow on this page: the Agent moves only that batch's pins, re-captures its changed documents and starts one update for them. Every batch but the last is reviewed, applied and rebuilt without recording a version, so the next batch can start right away; the last batch records the one version and changelog entry of the whole refresh. A batch with many affected pages delivers checked pages in groups while the rest stay pending.
+1. **Size first without moving pins:** lists changed files per repo (ignoring tests, lock files, generated output, and third-party dirs). Large repos/monorepos get their own batch; smaller sources group by primary requirement (shared sources move once).
+2. **Execute one batch at a time:** moves only that batch's pins, re-captures its docs, reviews, applies, and rebuilds — holding version recording until the **final batch** so the entire refresh lands as one clean version and changelog entry. Large affected batches deliver checked pages in groups while the rest remain pending.
 
-You can also ask for corrections only: the pages are corrected where they are wrong, no new topics are added, and the additions left out are listed in the result.
+Ask for **corrections only** anytime to fix wrong facts without adding new topics (omitted additions are listed in the summary).
 <!-- /context:section -->
 
 <!-- context:section id="without-checkout" -->
-## Updating without a checkout
+## Updating without local checkouts (Source Graph)
 
-When the registered repositories are also registered on a [Source Graph](../source-graph/introduction.md) site, the Agent can read them there instead of cloning them. Updates, revisions, submission checks, verification and status then need no checkout, and the result is the same as from one: Context reads each cited file at the registered commit and checks it against its Git object ID, and compares commits by their changed paths. Choose how repositories are read with `CONTEXT_SOURCE_MODE` (or `--source-mode` on a command):
+When registered repos are also hosted on [Source Graph](../source-graph/introduction.md), updates, revisions, submission checks, `verify`, and `status` work **without cloning** (reading cited files at pinned commits verified by Git object ID and diffing changed paths). Control access via `CONTEXT_SOURCE_MODE` (or `--source-mode`):
 
-| Mode | What happens |
+| Mode | Behavior |
 | --- | --- |
-| `local` | The default: checkouts only, exactly as before; nothing is sent to Source Graph |
-| `remote` | Every repository is read from Source Graph. One it cannot serve — not registered there, a path group that does not contain the registered directory, a commit it cannot read yet — is left out of the update and listed with its reason, and keeps its previous version |
-| `auto` | Source Graph first, per repository; one it cannot serve is read from its checkout |
+| `local` *(default)* | Local checkouts only; nothing sent to Source Graph |
+| `remote` | Every repo read from Source Graph; any repo Source Graph cannot serve (unregistered, path group excludes dir, commit unreadable) is skipped with its reason and keeps its prior version |
+| `auto` | Source Graph first per repo; seamlessly falls back to local checkout if unavailable |
 
-The first command that needs Source Graph asks for authorization once. The Agent calls the `authorize_cli` tool of the Source Graph MCP server it already uses and hands the one-time code to `context source sourcegraph-auth`, which exchanges it for a temporary read-only token kept in the workspace's temporary files — never printed and never committed — and reused until it expires. On a development machine or in CI, `SOURCEGRAPH_URL` and `SOURCEGRAPH_API_TOKEN` can be set instead.
+> **One-time authorization per workspace session:** The first command needing Source Graph asks for authorization once. The Agent calls `authorize_cli` on the Source Graph MCP server it already uses and passes the one-time code to `context source sourcegraph-auth`, storing a temporary read-only token inside `.tmp/` (never printed, never committed, reused until expiry). On dev machines or in CI, set `SOURCEGRAPH_URL` and `SOURCEGRAPH_API_TOKEN` instead.
 
-When the newly registered commit is not readable yet, `context update --pending` asks Source Graph to prepare it and waits a bounded time. When only the previously processed commit is gone, the update still runs, but changes no page cites are reported as unknown rather than absent. Writing a new page and parsing code still need a checkout, and in a remote mode `status`, `verify` and revisions contact Source Graph.
+If a newly pinned commit isn't readable yet, `context update --pending` asks Source Graph to prepare it within a bounded wait. If only the old baseline commit disappeared, the update still runs while reporting uncited changes as unknown rather than absent. Note that drafting brand-new code pages and running code parsers still require a local checkout, and in remote modes `status`, `verify`, and revisions contact Source Graph.
 <!-- /context:section -->

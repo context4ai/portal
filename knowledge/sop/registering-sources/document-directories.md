@@ -9,7 +9,7 @@ timestamp: 2026-11-25T02:35:51.926Z
 # Document Directories
 
 <!-- context:section id="goal" -->
-Use a document source when the material is local Markdown: one file, several files or a documentation folder. Unlike a code repository, a document source is **captured**: Context takes a reproducible snapshot, and pages cite that snapshot rather than the live folder.
+Use a **document source** for local Markdown — a single file, selected files, or a documentation folder. Unlike code repositories, document sources are **captured**: Context saves a reproducible snapshot, and approved pages cite that snapshot rather than a moving live folder.
 
 ```mermaid
 flowchart LR
@@ -21,53 +21,56 @@ flowchart LR
 <!-- context:section id="ask" -->
 ## Ask the Agent
 
-Say which documents to ingest, not just which folder you happen to be in:
+Specify which documents to ingest — not just your current working folder:
 
 ```text
 Ingest ../docs/user-guide as product documentation. Only the getting-started
 and billing chapters.
 ```
 
-Run instructions, handbooks, plans or lists of tasks you hand the Agent are treated as guidance for the task, not as sources, unless you explicitly ask to ingest them. If it is unclear which documents to capture, the Agent asks once instead of capturing your instructions.
+> **Instructions vs. sources:** Run handbooks, task lists, or plans you hand the Agent are treated as task instructions — not sources — unless you explicitly ask to ingest them. If anything is ambiguous, the Agent asks once instead of accidentally capturing your prompt docs.
 <!-- /context:section -->
 
 <!-- context:section id="register" -->
-## What the Agent confirms
+## Two snapshot choices to make up front
 
-Registering reads no content yet. The Agent records the folder or files you named and, when you limit the scope, only the chapters or patterns you asked for — in the example above, `getting-started` and `billing`. It then sets the source up for capture and tells you what was registered.
+Registering reads no document bodies yet — it records the folder/files and any chapter filters (e.g., `getting-started` and `billing`), preparing the source for capture.
 
-Two choices shape the snapshot, so make them before pages cite the source:
+Decide two snapshot options **before** pages start citing the source (changing either later shifts snapshot paths like a file rename):
 
-- **Keep folders.** By default a document source keeps only file names. Ask the Agent to keep the folder structure when it matters — for example `guides/` and `reference/` both have a `setup.md` — and the snapshot keeps the folders together with the images and small data files the documents link to.
-- **Structured files as documents.** Markdown is read by default. If pages should cite small JSON or YAML files as text, name those extensions and they are captured as documents too. Images are kept as assets, not as citations.
+| Option | Default | When to change it |
+| --- | --- | --- |
+| **Keep folder structure** | Flattens to file names only | Turn on when paths matter (e.g., both `guides/` and `reference/` contain `setup.md`); preserves folders alongside linked images and small data files |
+| **Structured files as documents** | Plain Markdown only | Add extensions (such as `.json`, `.yaml`) when pages should cite small structured files as text (images remain assets, never text citations) |
 
-Changing either choice later moves paths in the snapshot, so pages citing the source then need the same treatment as a renamed file.
-
-If the knowledge workspace already has custom source settings, the Agent makes a focused change to include the new folder and tells you what it changed. For the full set of registration options, see the [CLI Commands](../../product/reference/context/cli-commands.md) reference.
+If your workspace already has custom source settings, the Agent makes a minimal targeted edit and reports what changed. Full flags: [CLI Commands](../../product/reference/context/cli-commands.md).
 <!-- /context:section -->
 
 <!-- context:section id="capture" -->
-## Capture
+## Capturing the snapshot
 
-Capture reads the documents, so it needs your permission in the current conversation. Asking to capture, ingest or read the named documents grants it; merely mentioning them or asking only to register them does not, so in that case expect a question first. The Agent then captures the documents, reports the outcome and continues until every document in the request is done.
+Because capture reads file contents, it requires your authorization in the current conversation:
 
-A linked image that is missing, lies outside the source, collides with another file or is larger than 5 MB does not stop the capture: the link stays as written and the Agent reports it as an asset gap, so you can fix the original or accept the gap.
+- Asking to **capture, ingest, or read** the named documents grants permission.
+- Merely mentioning them or asking only to **register** them does not — expect a confirmation prompt first.
 
-Capture creates the snapshot; it does not classify, summarize or approve anything. Context keeps the snapshot intact, and the Agent never edits it by hand.
+**Asset gaps don't block capture:** If a linked image is missing, outside the source boundary, collides in name, or exceeds **5 MB**, capture keeps going, leaves the link as written, and reports an asset gap so you can fix the source or accept the gap.
+
+Capture produces an immutable evidence snapshot — it never summarizes, classifies, or approves content, and the Agent never hand-edits snapshots.
 <!-- /context:section -->
 
 <!-- context:section id="sites" -->
-## Documentation sites
+## Local documentation site folders (MDX / sidebars)
 
-Capture reads plain Markdown by default. If the folder turns out to be a documentation site — MDX pages, sidebars or a site configuration — the Agent tells you and asks before changing how it reads the folder. Route metadata and static component text are kept as evidence.
+Capture assumes plain Markdown by default. If the directory is actually a documentation site (MDX files, sidebar configs, site config), the Agent informs you and asks before changing its capture mode, preserving route metadata and static component text as evidence.
 
-If a page is only a shell that loads its content at runtime, the Agent says so and asks for the rendered site or its data source instead of inventing the body.
+If a page is only an empty runtime shell that fetches content dynamically, the Agent flags it and asks for the rendered site or underlying data source instead of inventing content.
 <!-- /context:section -->
 
 <!-- context:section id="later" -->
 ## When the documents change
 
-Pages keep citing the snapshot they were written from. When the folder changes, ask for an update: the Agent captures the new version and asks which pages need changes. See [Updating Knowledge](../updates-and-versions/updating-knowledge.md).
+Approved pages keep citing their original snapshot until you ask for an update: the Agent captures the new version and surfaces which pages are affected ([Updating Knowledge](../updates-and-versions/updating-knowledge.md)).
 
-If the documents are published by another team as versions — a documentation repository or a released knowledge package — or the folder is about to be archived, see [Published and Archived Collections](versioned-external-content.md).
+Working with versioned docs published by another team — or a collection about to be archived? See [Published and Archived Collections](versioned-external-content.md).
 <!-- /context:section -->

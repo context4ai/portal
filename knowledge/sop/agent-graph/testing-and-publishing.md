@@ -4,12 +4,12 @@ description: Write deterministic graph tests for every Route that matters, run
   validation and tests in CI, build a reproducible bundle and ship it inside
   your own package.
 type: Guide
-timestamp: 2026-10-12T18:07:53.547Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # Testing and Publishing
 
 <!-- context:section id="tests" -->
-A graph test supplies a state — `facts`, `outcomes` and `authorities` — and asserts what the Evaluation and Route must be. It never runs a command or calls a model, so it is fast, deterministic and safe in CI.
+A **graph test** feeds a synthetic state (`facts`, `outcomes`, `authorities`) into the evaluator and asserts the exact Evaluation and Route — **zero LLM calls, zero shell execution**, making it fast, deterministic, and CI-safe.
 
 ```yaml
 schema: agent-graph.test.v1
@@ -26,37 +26,29 @@ expect:
   primaryNode: check-publication
 ```
 
-Outcome keys use the same `<graph>/<node>` form as `afterAction.recordNode`.
+Outcome keys match `afterAction.recordNode` (`<graph>/<node>`). Always assert on **schema fields and reason codes**, never on human prose:
 
 | Assertion group | `expect` fields |
 | --- | --- |
-| Status and selection | `statusCode`, `primaryNode`, `primaryReasonCode`, `alternativeNodes`, `availability`, `outcome` |
-| What the Route runs | `command`, `handler`, `recordNode` |
-| What the Route loads | `requiredResources`, `recommendedResources` |
-| Gates | `gateResolution`, `inspectionCommand`, `inspectionHandler`, `inspectionSkill`, `inspectionInputSchema`, `resolutionCommand`, `resolutionHandler`, `resolutionSkill`, `resolutionInputSchema` |
-| Diagnostics | `diagnosticsInclude` |
-
-Assert on schema fields and codes, never on human descriptions.
+| **Status & routing** | `statusCode`, `primaryNode`, `primaryReasonCode`, `alternativeNodes`, `availability`, `outcome` |
+| **Execution target** | `command`, `handler`, `recordNode` |
+| **Loaded context** | `requiredResources`, `recommendedResources` |
+| **Gates** | `gateResolution`, `inspectionCommand`, `inspectionHandler`, `inspectionSkill`, `inspectionInputSchema`, `resolutionCommand`, `resolutionHandler`, `resolutionSkill`, `resolutionInputSchema` |
+| **Diagnostics** | `diagnosticsInclude` |
 <!-- /context:section -->
 
 <!-- context:section id="matrix" -->
-## What to cover
+## Minimum coverage matrix
 
-For each production Graph, write a case for:
+Cover every production Graph across these cases:
 
-- the initial Route, and its stable reason code;
-- every branch Outcome;
-- the user Gate and the explicitly delegated Gate;
-- missing required Facts;
-- fact-backed completion, and claimed completion without proof (`unverified`);
-- partial and failed batch recovery;
-- `join: all` and `join: any` where used;
-- repeat continuation and terminal stopping;
-- Subgraph child Routes and parent continuation;
-- primary and alternative ranking where several Routes are legal;
-- every diagnostic expected to block execution.
+- initial Route + stable `reasonCode`, plus every branch Outcome;
+- user Gate vs. explicitly delegated Gate (`session-authority`);
+- missing required Facts, fact-backed completion, and claimed-but-unproven (`unverified`) completion;
+- `partial` / `failed` batch recovery, `join: all` / `join: any`, repeat continuation & terminal stop;
+- Subgraph child Routes & parent continuation, primary/alternative ranking, and every blocking diagnostic.
 
-The weekly-report Graph from [Authoring Graphs](authoring-graphs.md) needs seven cases to reach that bar:
+Example 7-case matrix for the weekly-report Graph ([Authoring Graphs](authoring-graphs.md)):
 
 | Case | State | Expected |
 | --- | --- | --- |
@@ -68,11 +60,14 @@ The weekly-report Graph from [Authoring Graphs](authoring-graphs.md) needs seven
 | Unproven publish | approved, `report/publish: completed`, no URL | `actionable`, `check-publication` |
 | Done | approved, `publication.url` | `complete`, `outcome: completed` |
 
-If a Provider uses dynamic or host-produced Resources, also cover coexistence of the three resource protocols, rejection of bad host input before dispatch, inline and managed-resource results, handler or schema mismatches, stale revisions and recovery of persisted results.
+For dynamic or host-produced Resources, also test coexistence of all 3 resource protocols, bad-input rejection pre-dispatch, inline vs. managed results, handler/schema mismatches, stale revisions, and persisted recovery.
 <!-- /context:section -->
 
 <!-- context:section id="ci" -->
-## Run it in CI
+
+## Running validation & build in CI
+
+Pin the `@c4a/agent-graph` version for reproducible CI:
 
 ```bash
 npx @c4a/agent-graph@0.3.0 --manifest provider.yaml validate
@@ -81,43 +76,38 @@ npx @c4a/agent-graph@0.3.0 --manifest provider.yaml build dist/provider
 npx @c4a/agent-graph@0.3.0 --manifest dist/provider/manifest.json validate
 ```
 
-Pin the version for reproducible automation. Failures exit non-zero and, with `--format json`, print an `agent-graph.error.v1` envelope; branch on `error.code`. Typical codes while authoring:
+Failures exit non-zero and, with `--format json`, print an `agent-graph.error.v1` envelope (branch on `error.code`):
 
-| Code | Cause |
+| Common code | Cause |
 | --- | --- |
-| `graph-flow-cycle` | An ordinary edge closes a loop; use a `repeat` edge |
-| `route-reason-code-missing` | A node's `reasonCode` is not declared in the Code Catalog |
-| `test-path-missing` | The test path does not exist — an empty or missing path is an error, not a vacuous pass |
+| `graph-flow-cycle` | Ordinary edge forms a loop — use a `repeat` edge instead |
+| `route-reason-code-missing` | Node's `reasonCode` isn't declared in the Code Catalog |
+| `test-path-missing` | Empty or nonexistent test path (never silently passes) |
 
-Validation separately catches missing files, duplicate IDs, paths that escape the Provider, missing Subgraph entries, invalid repeat targets and recursion.
+Validation also catches missing files, duplicate IDs, path escapes, missing Subgraph entries, invalid repeat targets, and recursion.
+
 <!-- /context:section -->
 
 <!-- context:section id="bundle" -->
-## The bundle
+## Reproducible bundles
 
-`build` loads and validates everything reachable, then copies only what the runtime needs: Graphs, referenced Actions and their entries, schemas and declared `files`, the directories of referenced Skills, static and dynamic Resource definitions with their content, materializer Actions, and the Code Catalog with its documents. Tests and unrelated files stay out.
-
-`manifest.json` records every file digest, catalogs, the same-Provider Graph dependency index and an overall digest. It has no timestamp, so unchanged inputs give the same digest — building the weekly-report Provider twice yields an identical `sha256:` digest. The builder refuses to overwrite referenced sources and rejects any file that contains the source Provider's absolute path. Loading the bundle verifies the overall and per-file digests, the Provider identity, and that no reachable file is missing or extra.
+`build` copies only runtime-reachable files (Graphs, Actions, schemas, declared `files`, referenced Skill directories, Resources + materializers, Code Catalog — excluding tests and unrelated files) and writes a deterministic `manifest.json` with per-file + overall `sha256:` digests and no timestamps. It rejects source overwrites or leaked machine-specific absolute paths, and bundle loading verifies every digest and identity.
 <!-- /context:section -->
 
 <!-- context:section id="ship" -->
-## Ship it
+## Shipping checklist
 
-A Provider project normally depends on `@c4a/agent-graph` and publishes its built bundle inside its own package — a plugin, CLI or product. It can also copy the CLI's single-file `dist/agent-graph.mjs` next to the bundle for a no-install entry; that file validates and routes on Node.js 20+ and is the same implementation, not a second one.
+Ship the built bundle inside your package/plugin (or colocate the single-file `dist/agent-graph.mjs` for a zero-install Node.js 20+ entry). Before publishing, verify:
 
-Whichever way you install it — from source, a link, a packed tarball or a registry — the Provider should return the same Graph, Action and Resource identities. Only absolute `filePath` values differ, and Route IDs change whenever relevant definitions or inputs change.
-
-Before releasing, check that:
-
-1. no test, fixture or bundle contains credentials, business data or machine-specific paths;
-2. built digests match the installed files;
-3. `path:` Skill bindings still resolve after relocation, and `provider:` bindings resolve through a clean registry;
-4. dynamic view materialization writes only to the explicit cache;
-5. host-produced Resources never execute inside Agent Graph, and their results survive serialization and recovery validation.
+1. zero credentials, business data, or machine-specific paths in tests, fixtures, or bundles;
+2. built digests match installed files;
+3. `path:` Skill bindings survive relocation and `provider:` bindings resolve on a clean registry;
+4. dynamic view materializers write only to the explicit cache;
+5. host-produced Resources never execute inside Agent Graph and survive serialization/recovery.
 <!-- /context:section -->
 
 <!-- context:section id="security" -->
 ## Security boundary
 
-Validation proves structure, not safety. Provider authors and the hosts that install them must review Action commands, effects, scripts and resources as executable supply-chain content. `effect: read` is a declaration, not a sandbox, and `external` effects should normally sit behind an explicit Gate or product policy. For the exact commands and SDK functions, see [CLI and SDK](../../product/reference/agent-graph/cli-and-sdk.md).
+> **Validation proves structure, not safety.** Review every Action command, script, effect, and resource as executable supply-chain code. `effect: read` is a declaration — not a sandbox — and `external` effects should sit behind explicit Gates or host policy. Full API details: [CLI and SDK](../../product/reference/agent-graph/cli-and-sdk.md).
 <!-- /context:section -->

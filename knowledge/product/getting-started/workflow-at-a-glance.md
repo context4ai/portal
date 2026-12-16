@@ -3,56 +3,66 @@ title: The Workflow at a Glance
 description: The five steps of a Context task, the two decisions that are yours,
   and why you can stop and resume at any point.
 type: Wiki
-timestamp: 2026-12-01T16:20:23.935Z
+timestamp: 2026-12-16T03:10:47.677Z
 ---
 # The Workflow at a Glance
 
 <!-- context:section id="steps" -->
-## Five steps
+## Five steps, two human decisions
 
-Read this page before installing to know what a Context task looks like. Installation happens once per machine beforehand ([Installation](installation.md)); after that, every task — one document set or several repositories — follows the same five steps. You talk to the Agent; the Agent follows the workflow the CLI returns.
+Install Context once per machine ([Installation](installation.md)). After that, every Context task — whether one document folder or several repositories — runs through the same five steps. You steer in plain language; the Agent executes the workflow steps returned by the CLI.
 
 ```mermaid
 flowchart LR
   s1["1 Initialize"] --> s2["2 Research and plan"]
-  s2 -->|"you confirm the<br/>work-start report"| s3["3 Produce"]
+  s2 -->|"Decision 1: confirm<br/>work-start report"| s3["3 Produce"]
   s3 --> s4["4 Review"]
   s4 -->|revise| s3
-  s4 -->|you approve| s5["5 Build and commit"]
+  s4 -->|"Decision 2: approve"| s5["5 Build and commit"]
 ```
 
-| Step | What you do | What happens |
+| Step | What you do | What happens behind the scenes |
 | --- | --- | --- |
-| 1 Initialize | Ask `/c4a:context` to create a Context knowledge workspace in a directory | The CLI creates the workspace and the guidance in `AGENTS.md` |
-| 2 Research and plan | Describe the knowledge, its sources and its intended form, then answer the Agent's questions | The Agent registers sources, investigates them and presents a **work-start report**: confirmed configuration and scope, the planned content, and the expected package or site layout — **your first decision** |
-| 3 Produce | Wait, or ask for a local preview at any time | The Agent writes articles bound to source evidence and reports progress against the task count |
-| 4 Review | Read the review report and approve, reject or ask for revisions — **your second decision** | Approved pages become durable Markdown under `knowledge/` |
-| 5 Build and commit | Confirm the package and other outputs | Context verifies and builds; the Agent commits the knowledge workspace to Git |
+| **1. Initialize** | Ask `/c4a:context` to create a workspace in a directory | CLI creates the knowledge workspace and writes Agent instructions to `AGENTS.md` |
+| **2. Research & plan** | Describe your knowledge goals, sources, and outputs, and answer clarifying questions | Agent registers sources, investigates them, and delivers a **work-start report** (confirmed scope, planned pages, expected outputs) — **your first decision** |
+| **3. Produce** | Wait, or request a local preview anytime | Agent writes pages bound to source evidence and reports progress against total task count |
+| **4. Review** | Inspect the review report and approve, reject, or annotate pages — **your second decision** | Approved pages land as durable Markdown under `knowledge/` |
+| **5. Build & commit** | Confirm the package and site outputs | Context verifies citations and builds the outputs; the Agent commits the knowledge workspace to Git |
 
-[Quick Start](quick-start.md) walks through each step with example requests.
+Want concrete prompts for each step? Walk through [Quick Start](quick-start.md).
 <!-- /context:section -->
 
 <!-- context:section id="loop" -->
-## You can stop and resume at any time
+## Stop and resume at any time
 
-Each step is chosen from the knowledge workspace's actual state, not from the conversation. After every action the CLI observes the knowledge workspace again and returns the current step, its required reading and the exact commands. If you close the conversation and invoke `/c4a:context` later, it resumes where the work actually is. See [Workflow Execution](../../architecture/context/workflow-execution.md).
+Every next step is derived from the **workspace's actual state**, never from chat memory. After each action, the CLI re-observes the workspace and returns the exact step, required reading, and commands. If you close the conversation and invoke `/c4a:context` days later, it picks up precisely where the work left off. See [Workflow Execution](../../architecture/context/workflow-execution.md).
 <!-- /context:section -->
 
 <!-- context:section id="durations" -->
+
 ## Expected time and token cost
 
-Production is the longest step: on average each writing task takes about a minute. Ask for a preview whenever you want to see pages in a browser. The work-start report and the review report are the two moments where your judgment shapes the result most; the Guides section on review explains what to look for.
+Production is the longest phase, averaging **about one minute per writing task**. You can ask for a browser preview at any point while pages are being drafted. Your highest-leverage input happens at the **work-start report** and the **review report**.
 
-Token cost, from experience: a knowledge base of about 200 documents used roughly 600M input tokens (about 97% served from cache) and 6M output tokens. At Opus 5.5 API prices that averages $1–2 per document. This is the estimated cost of the first build; with a subscription quota (for example a Claude or GPT Max 20 plan) it drops to about 20%. In practice, you can do the first build locally and push the knowledge repository, then run later additions and iterations remotely. Once the knowledge base exists, updating a page costs about $0.1–0.2 each time, and answering a question averages $0.2–0.3; the [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md) shows how answering cost compares.
+**Ballpark token and dollar cost (from real production runs):**
+
+| Activity | Typical cost / usage |
+| --- | --- |
+| **Initial build (~200 docs)** | ~600M input tokens (~97% cache hit) + ~6M output tokens; roughly **$1–2 per document** at Opus 5.5 API rates, dropping to **~20%** on a subscription plan (e.g., Claude or GPT Max 20) |
+| **Updating a single page** | ~**$0.1–0.2** per update |
+| **Answering a question** | ~**$0.2–0.3** on average (see comparison in [Knowledge Evaluation vs LLM-Wiki](../../architecture/benchmark/knowledge-retrieval.md)) |
+
+> **Cost-saving practice:** Run the initial build locally, push the knowledge workspace to Git, and run incremental additions and updates remotely thereafter.
+
 <!-- /context:section -->
 
 <!-- context:section id="lanes" -->
-## Production, updates and questions
+## Three ways you reuse the same workspace
 
-The five steps describe a first production round. Two other paths reuse the same knowledge workspace:
+The five steps above cover initial production. Two more paths build on the exact same workspace:
 
-- **Updates.** Building completes the currently approved state; it does not freeze the knowledge workspace. When sources change, a new round reopens only the affected knowledge. See [Keeping Knowledge Current](../../architecture/knowledge/keeping-knowledge-current.md).
-- **Questions.** `/c4a:context-inspect-search` answers questions from knowledge packages or approved knowledge in the knowledge workspace and traces each answer back to its sources.
+- **Updates:** Building completes the currently approved state without freezing the workspace. When code or docs change, a new round reopens only affected pages ([Keeping Knowledge Current](../../architecture/knowledge/keeping-knowledge-current.md)).
+- **Questions:** `/c4a:context-inspect-search` answers questions from knowledge packages or approved workspace knowledge, tracing every claim back to its sources.
 
 Next: [Installation](installation.md).
 <!-- /context:section -->

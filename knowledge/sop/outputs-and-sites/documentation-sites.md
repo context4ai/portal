@@ -1,22 +1,22 @@
 ---
 title: Documentation Sites
 description: How to add a documentation website to a knowledge package, what
-  readers get, how navigation and homepage cards are set up, and how to preview
-  and deploy the site.
+  readers get (including built-in LLM Docs), how navigation and homepage cards
+  are set up, and how to preview and deploy the site.
 type: Guide
 timestamp: 2026-11-30T05:12:17.324Z
 ---
 # Documentation Sites
 
 <!-- context:section id="goal" -->
-A Context documentation site is a static website built from the same approved knowledge as your knowledge package. Once it is turned on, every build writes the package and a sibling website folder. You preview the website locally and upload it to any static host.
+A Context **documentation site** is a zero-backend static website compiled from the exact same approved knowledge as your knowledge package. Once enabled, every build outputs both the package and a sibling website folder (complete with built-in LLM Docs) ready for local preview or any static host.
 
 ```mermaid
 flowchart LR
   map["Knowledge map"] --> build["Build"]
   approved["Approved knowledge"] --> build
   ext["Site customizations<br/>(optional)"] --> build
-  build --> site["Website folder"]
+  build --> site["Website folder<br/>(with built-in llms.txt)"]
   site --> preview["Local preview"]
   site --> host["Your static host"]
 ```
@@ -25,78 +25,92 @@ flowchart LR
 <!-- context:section id="enable" -->
 ## What to ask for
 
-| You ask for | The Agent does |
+| You want | What the Agent does |
 | --- | --- |
-| Package and website | Builds both from one package declaration |
-| Package only | Turns the website off and rebuilds; the old website folder is deleted |
-| Add a website later | Turns the website on, places any pages that are not yet in navigation, and rebuilds |
-| Website only for sharing | Builds the package too, and shares only the website folder |
+| **Package + website** | Builds both from one package declaration |
+| **Package only** | Disables the site, rebuilds, and deletes the old website folder |
+| **Add a website later** | Enables the site, places any unmapped pages into navigation, and rebuilds |
+| **Website only for sharing** | Builds the package too, and shares only the website folder |
 
-A typical request:
+Example request:
 
 > Add a documentation site titled "Project knowledge" in English, hosted under `/docs/`, with a link to our repository on the homepage.
 
-The Agent sets the site title, language, address prefix and homepage for you. The address prefix only changes the site's URLs, not its output folder. The website folder is named after the package, minus one trailing `-kb`: `project-kb` builds `dist/project-kb/` and `dist/project-site/`. Every option the Agent can set is listed under Site options in [Project API](../../product/reference/context/project-api.md).
+The Agent configures title, language, URL prefix, and homepage cards in `src/index.ts`. The URL prefix changes links only — not the output folder name, which derives from the package name minus one trailing `-kb` (e.g., `project-kb` emits `dist/project-kb/` and `dist/project-site/`). Full options: [Project API](../../product/reference/context/project-api.md).
 <!-- /context:section -->
 
 <!-- context:section id="features" -->
-## What the site offers
+## Built-in site features
 
-- **Homepage** — every top-level section of the knowledge map as a card with a short preview of its pages, plus resource cards.
-- **Navigation** — sections in the top bar; the left sidebar shows only the current section's pages. Each section's landing page shows its groups as cards.
-- **Search** — local search, opened with the search button or Cmd/Ctrl+K; no search service needed.
-- **Theme** — light and dark. The site opens in light mode until the reader switches, and remembers that choice; see [Customizing Pages and Themes](page-and-theme-customization.md).
-- **Missing pages** — an unknown address shows a 404 page in the reader's language with a link back home.
-- **Diagrams** — Mermaid rendered in the browser with fit, 100%, zoom, full-screen and source controls. An invalid diagram shows its source with a notice instead of blocking publication.
-- **Provenance** — each page ends with its sources: repository entries link to the recorded revision, document entries to their registered URL. Inline code that names a cited repository file or directory links to that path at the recorded revision.
-- **Source map** — on by default, each page ends with a map instead of a plain list: the page's sections in the middle, the documents they cite around them, grouped by where each one comes from. Hovering highlights what a section or document links to, clicking a document opens the cited lines, and a List view shows the same documents with their line ranges; narrow screens show only the list. Below it, other pages citing the same documents are linked. The map is computed during the build from the recorded references, so no extra step is needed; `site.sourceMap: false` returns the plain list.
-- **LLM Docs and Changelog** — the site can link the plain-text [LLM Docs](llm-docs.md) produced by the same build, and the knowledge base's changelog.
+![Article Footer Source Map](../../assets/guides/site-source-map.png)
 
-Code samples and raw HTML are displayed as content, never executed.
+- **Homepage & navigation:** Top-level knowledge-map sections appear in the top bar and as homepage cards; the left sidebar scopes strictly to the current section, and section landing pages render subgroups as cards.
+- **Local search:** Instant offline search via the search button or `Cmd/Ctrl+K` — zero external search service required.
+- **Light & dark themes:** Opens in light mode until toggled, persisting the choice across pages ([Customizing Pages and Themes](page-and-theme-customization.md)).
+- **Friendly 404:** Unknown paths render a localized 404 page with a link back home.
+- **Interactive Mermaid diagrams:** Rendered in-browser with fit, 100%, zoom, full-screen, and raw-source controls (invalid diagrams show source with a notice rather than failing the build).
+- **Inline provenance & Source Map footer:** Enabled by default (`site.sourceMap: false` restores a plain list). Each article ends with an interactive **Source Map** placing page sections in the center surrounded by cited sources grouped by origin — hover to highlight connections, click a source to jump to exact pinned lines, switch to List view (auto-selected on narrow screens), and browse related articles citing the same sources. Inline code naming a cited repo file/directory also links straight to that pinned revision.
+- **Built-in LLM Docs & Changelog:** Automatically generated plain-text [LLM Docs](#llm-docs) and the workspace changelog link directly from the site.
+
+Code samples and raw HTML always render as safe content and are never executed.
 <!-- /context:section -->
 
 <!-- context:section id="navigation" -->
 ## Navigation comes from the knowledge map
 
-The knowledge map decides the sidebar. Each entry points to a page by its identity, so renaming a label or moving a page to another group never changes its URL, and one page can appear in several places while keeping one URL. Every selected page needs a place in the map before the build; if some are missing, the Agent places them or asks you where they belong. Groups can stay empty while their pages are still planned.
+`src/knowledge-map.yaml` drives the sidebar. Every entry references a page by stable identity — renaming a label or moving a page **never changes its URL**, and one page can be cross-listed in multiple menus while keeping one canonical URL. All selected pages must be placed before building (empty groups are allowed while pages are still planned).
 
-The sidebar keeps the order you give the map at every level. Articles and directories can sit side by side in that order: a section can open with an overview and a quick start, followed by a Guides directory and a Reference directory. Each section's landing page follows the same order, showing every directory as a card and gathering consecutive articles that sit outside a directory into one shared card at their place in the sequence. To change the order, ask the Agent to reorder the entries; see [Reorganizing at Scale](../review-and-revision/reorganizing-at-scale.md). Context versions before 0.7.82 always listed directories ahead of their sibling articles, whatever order the map gave.
+**Exact ordering at every level:** Articles and child directories can interleave freely in any order (e.g., an overview and quick start followed by Guides and Reference folders). Section landing pages preserve the exact same order, rendering directories as cards and grouping consecutive loose articles into a shared card at their position. *(Note: Context versions prior to `0.7.82` always placed directories ahead of sibling articles.)* See [Reorganizing at Scale](../review-and-revision/reorganizing-at-scale.md).
 
-You can also ask the Agent for extra links in the top bar (for example a link back to a documentation home), items in the More menu (for example release notes kept outside the map), icon links, or a different target for the site title. Links that start with `/` point to the same domain, so a site under `/docs/` can link to a sibling application. The exact settings are in [Project API](../../product/reference/context/project-api.md).
+**Extra links & hidden groups:**
 
-Some content belongs in a knowledge package but not in the site's menus, such as detailed material that only Agents need. Ask the Agent to place it under a hidden group in the knowledge map. A hidden group and everything under it stay out of the sidebar, the top navigation and the "All articles" list, yet its pages still count as placed, keep their URLs when the site selects them and stay in package navigation and LLMS. Link to them from an entry article on the site. To leave those pages off the website entirely, the Agent also excludes them from the website package; see [Knowledge Packages](knowledge-packages.md).
+- Ask the Agent for extra top-bar links, **More** menu items (such as out-of-map release notes), icon links, or a custom title link target (paths starting with `/` resolve on the same origin — handy when sharing a domain under `/docs/`). See [Project API](../../product/reference/context/project-api.md).
+- To keep Agent-only material out of website menus without removing it from packages or LLM Docs, place it in a **hidden group** in the knowledge map (link it from an entry page on the site, or exclude its paths from the website package to omit it from the site entirely; see [Knowledge Packages](knowledge-packages.md)).
 <!-- /context:section -->
 
 <!-- context:section id="home-cards" -->
 ## Homepage resource cards
 
-Resource cards point readers to places beyond the site, such as the repository that maintains this knowledge. A card opens a link, offers a command to copy, or both, and a featured card also appears among the actions at the top of the homepage.
+Resource cards point readers beyond the docs (e.g., to the knowledge repository) with an outbound link, a copyable command, or both; featured cards also appear among top-of-homepage actions.
 
-The values come from real sources, never from guesses: settings you have confirmed, the workspace's repository remotes, or real deployment results. Unknown destinations are left out, with no invented links and no empty placeholder cards. Changing the cards means a rebuild; the hosted site changes the next time you deploy.
+Values come strictly from verified sources — your confirmed settings, workspace Git remotes, or real deployment outputs — never invented links or empty placeholders. Updating cards requires a rebuild and redeploy.
+<!-- /context:section -->
+
+<!-- context:section id="llm-docs" -->
+## Built-in LLM Docs (and standalone text bundles)
+
+Every documentation site build automatically writes plain-text **LLM Docs** inside the website folder (matching its URL prefix) so models, retrieval pipelines, and readers can consume raw approved Markdown directly:
+
+| File | What it contains |
+| --- | --- |
+| `llms.txt` | Index preserving the knowledge map's grouping, order, and cross-listed placements |
+| `llms-full.txt` | All selected approved pages concatenated once in first-placement order |
+| `llms/pages/<identity>.txt` | One raw Markdown file per approved page |
+| `llms/index.html` | Website landing page linking index, full text, and the knowledge map |
+
+LLM Docs stay in the workspace's primary language even on multilingual sites. Text files include a UTF-8 BOM so browsers detect encoding when hosts omit charset headers (serve as `text/plain; charset=utf-8`). Any page or map change rebuilds both the site and LLM Docs together; a failed build preserves prior output.
+
+**Need plain text without a website?** Ask for a **standalone LLM text package** in the [work-start report](../planning-and-production/start-reports.md) or anytime later (*"Also build an LLM text package for this knowledge."*). It emits `llms.txt` (from its own template), `llms-full.txt`, and per-page text files under `dist/`, and can coexist alongside a [knowledge package](knowledge-packages.md). Declaration details: [Project API](../../product/reference/context/project-api.md).
 <!-- /context:section -->
 
 <!-- context:section id="build" -->
+## Previewing locally
 
-## Previewing
-
-Ask the Agent to preview the site:
+Ask in plain language:
 
 > Build the site and open a local preview.
 
-The Agent serves the website folder through a local HTTP server. The website is generated in a staging folder first, so a failed build keeps the previous package and site. The Agent's completion report lists the package, the website and LLM text separately — each as generated, failed or not selected — with navigation coverage and the preview URL it checked.
+The Agent builds into a staging folder first (preserving previous outputs if anything fails) and serves the site over a local HTTP server. The completion summary reports **package**, **website**, and **LLM text** separately (`generated`, `failed`, or `not selected`), along with navigation coverage and the verified local preview URL.
 
-The build also checks the internal links and anchors in your custom pages and fails, listing each one, when a link has no target; see [Customizing Pages and Themes](page-and-theme-customization.md) for how heading anchors are formed.
-
-A build does not re-read your source repositories, so you can build and deploy without them checked out. Before deploying, the Agent still checks whether cited sources have changed, moved or gone missing, and tells you if any pages need an update.
-
+The build also validates all internal links and heading anchors inside custom pages and fails with an exact list if any target is missing ([Customizing Pages and Themes](page-and-theme-customization.md)). Because builds don't re-read source repos, you can build and deploy without local checkouts — though before deploying, the Agent still checks whether cited sources moved, changed, or went missing.
 <!-- /context:section -->
 
 <!-- context:section id="deploy" -->
-## Deploying
+## Deploying to static hosting
 
-Deploy the **contents of the website folder** with your chosen static hosting tool. Context's build includes no hosting service, login or deployment step. After every successful website build the Agent tells you which folder to deploy and, if you have authorized a target, uses a compatible deployment Skill. Only the website folder is published — never sources, private workspace state or the whole package — and success is reported only after the hosted URL is checked.
+Deploy only the **contents of the website folder** using your static host of choice (Context includes no built-in hosting service, login, or automatic deployment). After a successful build, the Agent names the exact folder to deploy — and if you authorized a target, runs a compatible deployment Skill, reporting success only after verifying the live URL. **Never deploy** `sources/`, private workspace state, or the full package folder.
 
-Once the site is live, ask the Agent to record its public address in the package, so query Skills can link answers to site pages. The address is an access hint, not proof of publication, and rebuilds keep it.
+Once live, ask the Agent to record the site's public URL in the package so query Skills can link answers directly to hosted pages (stored as an access hint and preserved across rebuilds).
 
-To change pages, slots and colors, see [Customizing Pages and Themes](page-and-theme-customization.md); for other languages, [Multilingual Sites](multilingual-sites.md).
+Next: [Customizing Pages and Themes](page-and-theme-customization.md) · [Multilingual Sites](multilingual-sites.md).
 <!-- /context:section -->
